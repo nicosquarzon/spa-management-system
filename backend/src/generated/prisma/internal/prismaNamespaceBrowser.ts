@@ -142,6 +142,7 @@ export const UserScalarFieldEnum = {
   user_id: 'user_id',
   username: 'username',
   password: 'password',
+  google_sub: 'google_sub',
   created_at: 'created_at',
   active: 'active',
   group_id: 'group_id',
@@ -289,7 +290,8 @@ export type PersonOrderByRelevanceFieldEnum = (typeof PersonOrderByRelevanceFiel
 
 export const UserOrderByRelevanceFieldEnum = {
   username: 'username',
-  password: 'password'
+  password: 'password',
+  google_sub: 'google_sub'
 } as const
 
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]

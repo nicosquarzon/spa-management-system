@@ -42,6 +42,7 @@ export type UserMinAggregateOutputType = {
   user_id: number | null
   username: string | null
   password: string | null
+  google_sub: string | null
   created_at: Date | null
   active: boolean | null
   group_id: number | null
@@ -52,6 +53,7 @@ export type UserMaxAggregateOutputType = {
   user_id: number | null
   username: string | null
   password: string | null
+  google_sub: string | null
   created_at: Date | null
   active: boolean | null
   group_id: number | null
@@ -62,6 +64,7 @@ export type UserCountAggregateOutputType = {
   user_id: number
   username: number
   password: number
+  google_sub: number
   created_at: number
   active: number
   group_id: number
@@ -86,6 +89,7 @@ export type UserMinAggregateInputType = {
   user_id?: true
   username?: true
   password?: true
+  google_sub?: true
   created_at?: true
   active?: true
   group_id?: true
@@ -96,6 +100,7 @@ export type UserMaxAggregateInputType = {
   user_id?: true
   username?: true
   password?: true
+  google_sub?: true
   created_at?: true
   active?: true
   group_id?: true
@@ -106,6 +111,7 @@ export type UserCountAggregateInputType = {
   user_id?: true
   username?: true
   password?: true
+  google_sub?: true
   created_at?: true
   active?: true
   group_id?: true
@@ -203,6 +209,7 @@ export type UserGroupByOutputType = {
   user_id: number
   username: string
   password: string
+  google_sub: string | null
   created_at: Date
   active: boolean
   group_id: number
@@ -236,6 +243,7 @@ export type UserWhereInput = {
   user_id?: Prisma.IntFilter<"User"> | number
   username?: Prisma.StringFilter<"User"> | string
   password?: Prisma.StringFilter<"User"> | string
+  google_sub?: Prisma.StringNullableFilter<"User"> | string | null
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
   active?: Prisma.BoolFilter<"User"> | boolean
   group_id?: Prisma.IntFilter<"User"> | number
@@ -248,6 +256,7 @@ export type UserOrderByWithRelationInput = {
   user_id?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  google_sub?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   active?: Prisma.SortOrder
   group_id?: Prisma.SortOrder
@@ -260,6 +269,7 @@ export type UserOrderByWithRelationInput = {
 export type UserWhereUniqueInput = Prisma.AtLeast<{
   user_id?: number
   username?: string
+  google_sub?: string
   person_id?: number
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
@@ -270,12 +280,13 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   group_id?: Prisma.IntFilter<"User"> | number
   group?: Prisma.XOR<Prisma.PermissionGroupScalarRelationFilter, Prisma.PermissionGroupWhereInput>
   person?: Prisma.XOR<Prisma.PersonNullableScalarRelationFilter, Prisma.PersonWhereInput> | null
-}, "user_id" | "username" | "person_id">
+}, "user_id" | "username" | "google_sub" | "person_id">
 
 export type UserOrderByWithAggregationInput = {
   user_id?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  google_sub?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   active?: Prisma.SortOrder
   group_id?: Prisma.SortOrder
@@ -294,6 +305,7 @@ export type UserScalarWhereWithAggregatesInput = {
   user_id?: Prisma.IntWithAggregatesFilter<"User"> | number
   username?: Prisma.StringWithAggregatesFilter<"User"> | string
   password?: Prisma.StringWithAggregatesFilter<"User"> | string
+  google_sub?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   active?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   group_id?: Prisma.IntWithAggregatesFilter<"User"> | number
@@ -303,6 +315,7 @@ export type UserScalarWhereWithAggregatesInput = {
 export type UserCreateInput = {
   username: string
   password: string
+  google_sub?: string | null
   created_at?: Date | string
   active?: boolean
   group: Prisma.PermissionGroupCreateNestedOneWithoutUsersInput
@@ -313,6 +326,7 @@ export type UserUncheckedCreateInput = {
   user_id?: number
   username: string
   password: string
+  google_sub?: string | null
   created_at?: Date | string
   active?: boolean
   group_id: number
@@ -322,6 +336,7 @@ export type UserUncheckedCreateInput = {
 export type UserUpdateInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  google_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group?: Prisma.PermissionGroupUpdateOneRequiredWithoutUsersNestedInput
@@ -332,6 +347,7 @@ export type UserUncheckedUpdateInput = {
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  google_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.IntFieldUpdateOperationsInput | number
@@ -342,6 +358,7 @@ export type UserCreateManyInput = {
   user_id?: number
   username: string
   password: string
+  google_sub?: string | null
   created_at?: Date | string
   active?: boolean
   group_id: number
@@ -351,6 +368,7 @@ export type UserCreateManyInput = {
 export type UserUpdateManyMutationInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  google_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
@@ -359,6 +377,7 @@ export type UserUncheckedUpdateManyInput = {
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  google_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.IntFieldUpdateOperationsInput | number
@@ -390,6 +409,7 @@ export type UserCountOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  google_sub?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   active?: Prisma.SortOrder
   group_id?: Prisma.SortOrder
@@ -406,6 +426,7 @@ export type UserMaxOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  google_sub?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   active?: Prisma.SortOrder
   group_id?: Prisma.SortOrder
@@ -416,6 +437,7 @@ export type UserMinOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  google_sub?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   active?: Prisma.SortOrder
   group_id?: Prisma.SortOrder
@@ -505,6 +527,7 @@ export type UserUncheckedUpdateOneWithoutPersonNestedInput = {
 export type UserCreateWithoutGroupInput = {
   username: string
   password: string
+  google_sub?: string | null
   created_at?: Date | string
   active?: boolean
   person?: Prisma.PersonCreateNestedOneWithoutUserInput
@@ -514,6 +537,7 @@ export type UserUncheckedCreateWithoutGroupInput = {
   user_id?: number
   username: string
   password: string
+  google_sub?: string | null
   created_at?: Date | string
   active?: boolean
   person_id?: number | null
@@ -552,6 +576,7 @@ export type UserScalarWhereInput = {
   user_id?: Prisma.IntFilter<"User"> | number
   username?: Prisma.StringFilter<"User"> | string
   password?: Prisma.StringFilter<"User"> | string
+  google_sub?: Prisma.StringNullableFilter<"User"> | string | null
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
   active?: Prisma.BoolFilter<"User"> | boolean
   group_id?: Prisma.IntFilter<"User"> | number
@@ -561,6 +586,7 @@ export type UserScalarWhereInput = {
 export type UserCreateWithoutPersonInput = {
   username: string
   password: string
+  google_sub?: string | null
   created_at?: Date | string
   active?: boolean
   group: Prisma.PermissionGroupCreateNestedOneWithoutUsersInput
@@ -570,6 +596,7 @@ export type UserUncheckedCreateWithoutPersonInput = {
   user_id?: number
   username: string
   password: string
+  google_sub?: string | null
   created_at?: Date | string
   active?: boolean
   group_id: number
@@ -594,6 +621,7 @@ export type UserUpdateToOneWithWhereWithoutPersonInput = {
 export type UserUpdateWithoutPersonInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  google_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group?: Prisma.PermissionGroupUpdateOneRequiredWithoutUsersNestedInput
@@ -603,6 +631,7 @@ export type UserUncheckedUpdateWithoutPersonInput = {
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  google_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.IntFieldUpdateOperationsInput | number
@@ -612,6 +641,7 @@ export type UserCreateManyGroupInput = {
   user_id?: number
   username: string
   password: string
+  google_sub?: string | null
   created_at?: Date | string
   active?: boolean
   person_id?: number | null
@@ -620,6 +650,7 @@ export type UserCreateManyGroupInput = {
 export type UserUpdateWithoutGroupInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  google_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   person?: Prisma.PersonUpdateOneWithoutUserNestedInput
@@ -629,6 +660,7 @@ export type UserUncheckedUpdateWithoutGroupInput = {
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  google_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   person_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -638,6 +670,7 @@ export type UserUncheckedUpdateManyWithoutGroupInput = {
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  google_sub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   person_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -649,6 +682,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   user_id?: boolean
   username?: boolean
   password?: boolean
+  google_sub?: boolean
   created_at?: boolean
   active?: boolean
   group_id?: boolean
@@ -663,13 +697,14 @@ export type UserSelectScalar = {
   user_id?: boolean
   username?: boolean
   password?: boolean
+  google_sub?: boolean
   created_at?: boolean
   active?: boolean
   group_id?: boolean
   person_id?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"user_id" | "username" | "password" | "created_at" | "active" | "group_id" | "person_id", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"user_id" | "username" | "password" | "google_sub" | "created_at" | "active" | "group_id" | "person_id", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   group?: boolean | Prisma.PermissionGroupDefaultArgs<ExtArgs>
   person?: boolean | Prisma.User$personArgs<ExtArgs>
@@ -685,6 +720,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     user_id: number
     username: string
     password: string
+    google_sub: string | null
     created_at: Date
     active: boolean
     group_id: number
@@ -1063,6 +1099,7 @@ export interface UserFieldRefs {
   readonly user_id: Prisma.FieldRef<"User", 'Int'>
   readonly username: Prisma.FieldRef<"User", 'String'>
   readonly password: Prisma.FieldRef<"User", 'String'>
+  readonly google_sub: Prisma.FieldRef<"User", 'String'>
   readonly created_at: Prisma.FieldRef<"User", 'DateTime'>
   readonly active: Prisma.FieldRef<"User", 'Boolean'>
   readonly group_id: Prisma.FieldRef<"User", 'Int'>

@@ -1,6 +1,6 @@
 @baseUrl = http://localhost:3000/api
-@username = your_username
-@password = your_password
+@username = paciente.test
+@password = patient123
 
 ### Login para obtener el token Bearer
 # @name login

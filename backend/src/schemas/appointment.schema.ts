@@ -29,6 +29,15 @@ export const createAppointmentSchema = z
   })
   .strict();
 
+export const createPatientAppointmentSchema = z
+  .object({
+    datetime: appointmentFields.datetime,
+    notes: appointmentFields.notes.optional(),
+    professional_id: appointmentFields.professional_id,
+    service_id: appointmentFields.service_id,
+  })
+  .strict();
+
 export const updateAppointmentSchema = z
   .object({
     datetime: appointmentFields.datetime.optional(),
@@ -39,6 +48,17 @@ export const updateAppointmentSchema = z
     professional_id: appointmentFields.professional_id.optional(),
     service_id: appointmentFields.service_id.optional(),
     package_booking_id: appointmentFields.package_booking_id.nullable().optional(),
+  })
+  .strict()
+  .refine((appointment) => Object.keys(appointment).length > 0, {
+    message: 'Debe proporcionar al menos un campo para actualizar',
+  });
+
+export const updatePatientAppointmentSchema = z
+  .object({
+    datetime: appointmentFields.datetime.optional(),
+    notes: appointmentFields.notes.optional(),
+    status: z.literal('CANCELLED').optional(),
   })
   .strict()
   .refine((appointment) => Object.keys(appointment).length > 0, {

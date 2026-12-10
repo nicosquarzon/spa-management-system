@@ -3,6 +3,9 @@ declare global {
     interface Request {
       auth?: {
         userId: number;
+        groupName: string;
+        personId: number | null;
+        personType: string | null;
       };
     }
   }

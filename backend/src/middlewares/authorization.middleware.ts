@@ -1,7 +1,10 @@
 import type { RequestHandler } from 'express';
+import { patientPermissionAllowlist } from '../constants/permissions.js';
 import { HttpError } from '../lib/http-error.js';
 import { verifyAccessToken } from '../lib/jwt.js';
 import { authRepository } from '../repositories/auth.repository.js';
+
+const patientPermissions = new Set<string>(patientPermissionAllowlist);
 
 export const authenticateToken: RequestHandler = async (req, _res, next) => {
   const authorization = req.get('authorization');
@@ -18,7 +21,16 @@ export const authenticateToken: RequestHandler = async (req, _res, next) => {
     throw new HttpError(401, 'La sesión ya no es válida');
   }
 
-  req.auth = { userId };
+  if (user.group.name === 'Patient' && user.person?.person_type !== 'patient') {
+    throw new HttpError(401, 'La sesión de paciente no está vinculada a un perfil válido');
+  }
+
+  req.auth = {
+    userId,
+    groupName: user.group.name,
+    personId: user.person?.person_id ?? null,
+    personType: user.person?.person_type ?? null,
+  };
   next();
 };
 
@@ -29,6 +41,13 @@ export const requirePermission = (permissionName: string): RequestHandler => asy
 ) => {
   if (!req.auth) {
     throw new HttpError(401, 'Se requiere autenticación');
+  }
+
+  if (
+    req.auth.groupName === 'Patient' &&
+    !patientPermissions.has(permissionName)
+  ) {
+    throw new HttpError(403, 'No tienes permiso para realizar esta operación');
   }
 
   const permission = await authRepository.hasPermission(req.auth.userId, permissionName);

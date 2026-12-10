@@ -81,6 +81,7 @@ model User {
   user_id    Int      @id @default(autoincrement())
   username   String   @unique
   password   String
+  google_sub String?  @unique
   created_at DateTime @default(now())
   active     Boolean  @default(true)
   group_id   Int

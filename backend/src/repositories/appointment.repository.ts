@@ -65,17 +65,28 @@ const consumesSession = (appointment: {
 }) => appointment.package_booking_id != null && !isCancelledAppointment(appointment.status);
 
 export const appointmentRepository = {
-  findAll() {
+  findAll(patientId?: number) {
     return prisma.appointment.findMany({
+      where: patientId === undefined ? undefined : { patient_id: patientId },
       orderBy: { datetime: 'asc' },
       include: appointmentInclude,
     });
   },
 
-  findById(id: number) {
-    return prisma.appointment.findUnique({
-      where: { appointment_id: id },
+  findById(id: number, patientId?: number) {
+    return prisma.appointment.findFirst({
+      where: {
+        appointment_id: id,
+        ...(patientId === undefined ? {} : { patient_id: patientId }),
+      },
       include: appointmentInclude,
+    });
+  },
+
+  findServicePrice(id: number) {
+    return prisma.service.findUnique({
+      where: { service_id: id },
+      select: { current_price: true },
     });
   },
 
@@ -125,10 +136,13 @@ export const appointmentRepository = {
     });
   },
 
-  update(id: number, data: UpdateAppointmentData) {
+  update(id: number, data: UpdateAppointmentData, patientId?: number) {
     return prisma.$transaction(async (transaction) => {
-      const current = await transaction.appointment.findUnique({
-        where: { appointment_id: id },
+      const current = await transaction.appointment.findFirst({
+        where: {
+          appointment_id: id,
+          ...(patientId === undefined ? {} : { patient_id: patientId }),
+        },
         select: {
           status: true,
           patient_id: true,
@@ -176,6 +190,7 @@ export const appointmentRepository = {
       const updateResult = await transaction.appointment.updateMany({
         where: {
           appointment_id: id,
+          ...(patientId === undefined ? {} : { patient_id: patientId }),
           status: current.status,
           package_booking_id: current.package_booking_id,
         },

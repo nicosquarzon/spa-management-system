@@ -1,18 +1,22 @@
 /// <reference types="node" />
 
-import { permissionCatalog, permissionCodes } from '../src/constants/permissions.js';
+import {
+  patientPermissionAllowlist,
+  permissionCatalog,
+  permissionCodes,
+} from '../src/constants/permissions.js';
 import { prisma } from '../src/lib/prisma.js';
 
 type GroupPermissionAssignment = {
   groupName: string;
-  permissionNames: string[];
+  permissionNames: readonly string[];
+  createIfMissing?: boolean;
+  synchronize?: boolean;
 };
 
 /*
- * These assignments add the requested permissions to the test groups.
- *
- * This seeder only adds missing links; remove assignments from the database
- * explicitly when a permission needs to be revoked.
+ * Test groups only add missing links. The public Patient group is synchronized
+ * to its allowlist so it cannot retain broader permissions from prior setup.
  */
 const permissionsFor = (...entities: (keyof typeof permissionCodes)[]) =>
   entities.flatMap((entity) => Object.values(permissionCodes[entity]));
@@ -42,21 +46,37 @@ const groupPermissionAssignments: GroupPermissionAssignment[] = [
       permissionCodes.appointments.update,
     ],
   },
+  {
+    groupName: 'Patient',
+    createIfMissing: true,
+    synchronize: true,
+    permissionNames: patientPermissionAllowlist,
+  },
 ];
 
 const seedGroupPermissions = async () => {
   for (const assignment of groupPermissionAssignments) {
-    const group = await prisma.permissionGroup.findUnique({
+    let group = await prisma.permissionGroup.findUnique({
       where: { name: assignment.groupName },
       select: { group_id: true },
     });
+
+    if (!group && assignment.createIfMissing) {
+      group = await prisma.permissionGroup.create({
+        data: {
+          name: assignment.groupName,
+          description: 'Grupo para pacientes registrados.',
+        },
+        select: { group_id: true },
+      });
+    }
 
     if (!group) {
       throw new Error(`No existe el grupo de permisos "${assignment.groupName}"`);
     }
 
     const permissions = await prisma.permission.findMany({
-      where: { name: { in: assignment.permissionNames } },
+      where: { name: { in: [...assignment.permissionNames] } },
       select: { permission_id: true, name: true },
     });
 
@@ -64,6 +84,15 @@ const seedGroupPermissions = async () => {
       const foundNames = new Set(permissions.map(({ name }) => name));
       const missingNames = assignment.permissionNames.filter((name) => !foundNames.has(name));
       throw new Error(`Permisos inexistentes: ${missingNames.join(', ')}`);
+    }
+
+    if (assignment.synchronize) {
+      await prisma.permissionGroup_Permission.deleteMany({
+        where: {
+          group_id: group.group_id,
+          permission_id: { notIn: permissions.map(({ permission_id }) => permission_id) },
+        },
+      });
     }
 
     await prisma.permissionGroup_Permission.createMany({

@@ -23,3 +23,15 @@ export const permissionCodes = {
 export const permissionCatalog = Object.values(permissionCodes).flatMap((permissions) =>
   Object.values(permissions),
 );
+
+export const patientPermissionAllowlist = [
+  permissionCodes.patients.read,
+  permissionCodes.patients.update,
+  permissionCodes.specialties.read,
+  permissionCodes.services.read,
+  permissionCodes.packages.read,
+  permissionCodes.professionals.read,
+  permissionCodes.appointments.read,
+  permissionCodes.appointments.create,
+  permissionCodes.appointments.update,
+];

@@ -1,0 +1,50 @@
+@baseUrl = http://localhost:3000/api
+@username = your_username
+@password = your_password
+
+### Login para obtener el token Bearer
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "{{username}}",
+  "password": "{{password}}"
+}
+
+### Listar pacientes (requiere patients.read)
+GET {{baseUrl}}/patients
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Crear paciente (requiere patients.create)
+# @name createPatient
+POST {{baseUrl}}/patients
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+  "first_name": "Paciente",
+  "last_name": "De Prueba",
+  "email": "test-{{$guid}}@example.com",
+  "phone": "555-0100",
+  "document_number": "TEST-{{$guid}}",
+  "address": "Calle de prueba 123",
+  "birth_date": "1990-01-01"
+}
+
+### Obtener el paciente creado (requiere patients.read)
+GET {{baseUrl}}/patients/{{createPatient.response.body.$.person_id}}
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Actualizar el paciente creado (requiere patients.update)
+PUT {{baseUrl}}/patients/{{createPatient.response.body.$.person_id}}
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+  "phone": "555-0199"
+}
+
+### Eliminar el paciente creado (requiere patients.delete)
+DELETE {{baseUrl}}/patients/{{createPatient.response.body.$.person_id}}
+Authorization: Bearer {{login.response.body.$.accessToken}}

@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Compilers and build outputs
+dist/
+build/
+
+# Enviroment variables
+.env
+.env.local
+.env.*.local
+
+# Logs and caches
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.pnpm-store/
+.tsbuildinfo
+
+# Operative system files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

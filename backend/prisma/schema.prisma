@@ -1,0 +1,197 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Permission {
+  permission_id Int      @id @default(autoincrement())
+  name          String   @unique
+  description   String?  @db.Text
+  active        Boolean  @default(true)
+  created_at    DateTime @default(now())
+
+  groups PermissionGroup_Permission[]
+
+  @@map("Permission")
+}
+
+model PermissionGroup {
+  group_id    Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?  @db.Text
+  created_at  DateTime @default(now())
+  active      Boolean  @default(true)
+
+  permissions PermissionGroup_Permission[]
+  users       User[]
+
+  @@map("PermissionGroup")
+}
+
+model PermissionGroup_Permission {
+  permission_id Int
+  group_id      Int
+
+  permission Permission      @relation(fields: [permission_id], references: [permission_id], onDelete: Cascade)
+  group      PermissionGroup @relation(fields: [group_id], references: [group_id], onDelete: Cascade)
+
+  @@id([permission_id, group_id])
+  @@map("PermissionGroup_Permission")
+}
+
+model Specialty {
+  specialty_id Int     @id @default(autoincrement())
+  name         String  @unique
+  description  String? @db.Text
+
+  people   Person[]
+  services Service[]
+
+  @@map("Specialty")
+}
+
+model Person {
+  person_id       Int      @id @default(autoincrement())
+  first_name      String
+  last_name       String
+  email           String
+  phone           String
+  document_number String   @unique
+  address         String
+  birth_date      DateTime @db.Date
+  license_number  String?
+  person_type     String
+  specialty_id    Int?
+
+  specialty Specialty? @relation(fields: [specialty_id], references: [specialty_id])
+
+  user                      User?
+  patient_appointments      Appointment[]    @relation("PatientAppointments")
+  professional_appointments Appointment[]    @relation("ProfessionalAppointments")
+  package_bookings          PackageBooking[]
+
+  @@map("Person")
+}
+
+model User {
+  user_id    Int      @id @default(autoincrement())
+  username   String   @unique
+  password   String
+  created_at DateTime @default(now())
+  active     Boolean  @default(true)
+  group_id   Int
+  person_id  Int?     @unique
+
+  group  PermissionGroup @relation(fields: [group_id], references: [group_id])
+  person Person?         @relation(fields: [person_id], references: [person_id])
+
+  @@map("User")
+}
+
+model Service {
+  service_id    Int     @id @default(autoincrement())
+  specialty_id  Int
+  name          String
+  description   String? @db.Text
+  current_price Decimal @db.Decimal(10, 2)
+
+  specialty    Specialty         @relation(fields: [specialty_id], references: [specialty_id])
+  appointments Appointment[]
+  packages     Package_Service[]
+
+  @@map("Service")
+}
+
+model Package {
+  package_id    Int     @id @default(autoincrement())
+  name          String
+  description   String? @db.Text
+  current_price Decimal @db.Decimal(10, 2)
+  session_count Int
+
+  services Package_Service[]
+  bookings PackageBooking[]
+
+  @@map("Package")
+}
+
+model Package_Service {
+  package_id Int
+  service_id Int
+  quantity   Int
+
+  package Package @relation(fields: [package_id], references: [package_id], onDelete: Cascade)
+  service Service @relation(fields: [service_id], references: [service_id])
+
+  @@id([package_id, service_id])
+  @@map("Package_Service")
+}
+
+model PackageBooking {
+  booking_id         Int      @id @default(autoincrement())
+  booking_datetime   DateTime @default(now())
+  agreed_price       Decimal  @db.Decimal(10, 2)
+  remaining_sessions Int
+  status             String   @default("ACTIVE")
+  patient_id         Int
+  package_id         Int
+
+  patient      Person        @relation(fields: [patient_id], references: [person_id])
+  package      Package       @relation(fields: [package_id], references: [package_id])
+  appointments Appointment[]
+  payments     Payment[]
+
+  @@map("PackageBooking")
+}
+
+model Appointment {
+  appointment_id     Int      @id @default(autoincrement())
+  datetime           DateTime
+  status             String
+  notes              String?  @db.Text
+  agreed_price       Decimal? @db.Decimal(10, 2)
+  patient_id         Int?
+  professional_id    Int
+  service_id         Int
+  package_booking_id Int?
+
+  patient         Person?         @relation("PatientAppointments", fields: [patient_id], references: [person_id])
+  professional    Person          @relation("ProfessionalAppointments", fields: [professional_id], references: [person_id])
+  service         Service         @relation(fields: [service_id], references: [service_id])
+  package_booking PackageBooking? @relation(fields: [package_booking_id], references: [booking_id])
+
+  resolution Resolution?
+  payments   Payment[]
+
+  @@map("Appointment")
+}
+
+model Resolution {
+  appointment_id Int     @id
+  treatment      String  @db.Text
+  notes          String? @db.Text
+
+  appointment Appointment @relation(fields: [appointment_id], references: [appointment_id], onDelete: Cascade)
+
+  @@map("Resolution")
+}
+
+model Payment {
+  payment_id         Int      @id @default(autoincrement())
+  datetime           DateTime @default(now())
+  amount             Decimal  @db.Decimal(10, 2)
+  type               String
+  payment_method     String
+  status             String
+  package_booking_id Int?
+  appointment_id     Int?
+
+  package_booking PackageBooking? @relation(fields: [package_booking_id], references: [booking_id])
+  appointment     Appointment?    @relation(fields: [appointment_id], references: [appointment_id])
+
+  @@map("Payment")
+}

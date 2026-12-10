@@ -1,0 +1,2 @@
+ALTER TABLE `User`
+MODIFY COLUMN `person_id` INTEGER NULL;

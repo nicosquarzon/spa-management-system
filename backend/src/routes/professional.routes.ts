@@ -2,6 +2,7 @@ import { Router } from 'express';
 import {
   createProfessional,
   deleteProfessional,
+  getMyProfessionalProfile,
   getProfessional,
   listProfessionals,
   updateProfessional,
@@ -13,6 +14,11 @@ export const professionalRouter = Router();
 
 professionalRouter.use(authenticateToken);
 
+professionalRouter.get(
+  '/me',
+  requirePermission(permissionCodes.professionals.read),
+  getMyProfessionalProfile,
+);
 professionalRouter.get('/', requirePermission(permissionCodes.professionals.read), listProfessionals);
 professionalRouter.get('/:id', requirePermission(permissionCodes.professionals.read), getProfessional);
 professionalRouter.post(

@@ -1,0 +1,2 @@
+ALTER TABLE `Person`
+ADD COLUMN `profile_photo` LONGTEXT NULL;

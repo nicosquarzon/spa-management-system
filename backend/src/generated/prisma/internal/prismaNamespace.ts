@@ -408,6 +408,8 @@ export const ModelName = {
   Package_Service: 'Package_Service',
   PackageBooking: 'PackageBooking',
   Appointment: 'Appointment',
+  ProfessionalAvailability: 'ProfessionalAvailability',
+  Professional_Service: 'Professional_Service',
   Resolution: 'Resolution',
   Payment: 'Payment'
 } as const
@@ -425,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "permission" | "permissionGroup" | "permissionGroup_Permission" | "specialty" | "person" | "user" | "service" | "package" | "package_Service" | "packageBooking" | "appointment" | "resolution" | "payment"
+    modelProps: "permission" | "permissionGroup" | "permissionGroup_Permission" | "specialty" | "person" | "user" | "service" | "package" | "package_Service" | "packageBooking" | "appointment" | "professionalAvailability" | "professional_Service" | "resolution" | "payment"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1155,6 +1157,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ProfessionalAvailability: {
+      payload: Prisma.$ProfessionalAvailabilityPayload<ExtArgs>
+      fields: Prisma.ProfessionalAvailabilityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProfessionalAvailabilityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProfessionalAvailabilityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProfessionalAvailabilityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProfessionalAvailabilityPayload>
+        }
+        findFirst: {
+          args: Prisma.ProfessionalAvailabilityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProfessionalAvailabilityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProfessionalAvailabilityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProfessionalAvailabilityPayload>
+        }
+        findMany: {
+          args: Prisma.ProfessionalAvailabilityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProfessionalAvailabilityPayload>[]
+        }
+        create: {
+          args: Prisma.ProfessionalAvailabilityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProfessionalAvailabilityPayload>
+        }
+        createMany: {
+          args: Prisma.ProfessionalAvailabilityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ProfessionalAvailabilityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProfessionalAvailabilityPayload>
+        }
+        update: {
+          args: Prisma.ProfessionalAvailabilityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProfessionalAvailabilityPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProfessionalAvailabilityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProfessionalAvailabilityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ProfessionalAvailabilityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProfessionalAvailabilityPayload>
+        }
+        aggregate: {
+          args: Prisma.ProfessionalAvailabilityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProfessionalAvailability>
+        }
+        groupBy: {
+          args: Prisma.ProfessionalAvailabilityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProfessionalAvailabilityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProfessionalAvailabilityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProfessionalAvailabilityCountAggregateOutputType> | number
+        }
+      }
+    }
+    Professional_Service: {
+      payload: Prisma.$Professional_ServicePayload<ExtArgs>
+      fields: Prisma.Professional_ServiceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.Professional_ServiceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Professional_ServicePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.Professional_ServiceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Professional_ServicePayload>
+        }
+        findFirst: {
+          args: Prisma.Professional_ServiceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Professional_ServicePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.Professional_ServiceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Professional_ServicePayload>
+        }
+        findMany: {
+          args: Prisma.Professional_ServiceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Professional_ServicePayload>[]
+        }
+        create: {
+          args: Prisma.Professional_ServiceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Professional_ServicePayload>
+        }
+        createMany: {
+          args: Prisma.Professional_ServiceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.Professional_ServiceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Professional_ServicePayload>
+        }
+        update: {
+          args: Prisma.Professional_ServiceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Professional_ServicePayload>
+        }
+        deleteMany: {
+          args: Prisma.Professional_ServiceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.Professional_ServiceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.Professional_ServiceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Professional_ServicePayload>
+        }
+        aggregate: {
+          args: Prisma.Professional_ServiceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProfessional_Service>
+        }
+        groupBy: {
+          args: Prisma.Professional_ServiceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Professional_ServiceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.Professional_ServiceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Professional_ServiceCountAggregateOutputType> | number
+        }
+      }
+    }
     Resolution: {
       payload: Prisma.$ResolutionPayload<ExtArgs>
       fields: Prisma.ResolutionFieldRefs
@@ -1374,6 +1508,7 @@ export const PersonScalarFieldEnum = {
   document_number: 'document_number',
   address: 'address',
   birth_date: 'birth_date',
+  profile_photo: 'profile_photo',
   license_number: 'license_number',
   person_type: 'person_type',
   specialty_id: 'specialty_id'
@@ -1401,7 +1536,8 @@ export const ServiceScalarFieldEnum = {
   specialty_id: 'specialty_id',
   name: 'name',
   description: 'description',
-  current_price: 'current_price'
+  current_price: 'current_price',
+  duration_minutes: 'duration_minutes'
 } as const
 
 export type ServiceScalarFieldEnum = (typeof ServiceScalarFieldEnum)[keyof typeof ServiceScalarFieldEnum]
@@ -1412,7 +1548,8 @@ export const PackageScalarFieldEnum = {
   name: 'name',
   description: 'description',
   current_price: 'current_price',
-  session_count: 'session_count'
+  session_count: 'session_count',
+  image_url: 'image_url'
 } as const
 
 export type PackageScalarFieldEnum = (typeof PackageScalarFieldEnum)[keyof typeof PackageScalarFieldEnum]
@@ -1443,6 +1580,7 @@ export type PackageBookingScalarFieldEnum = (typeof PackageBookingScalarFieldEnu
 export const AppointmentScalarFieldEnum = {
   appointment_id: 'appointment_id',
   datetime: 'datetime',
+  end_datetime: 'end_datetime',
   status: 'status',
   notes: 'notes',
   agreed_price: 'agreed_price',
@@ -1453,6 +1591,26 @@ export const AppointmentScalarFieldEnum = {
 } as const
 
 export type AppointmentScalarFieldEnum = (typeof AppointmentScalarFieldEnum)[keyof typeof AppointmentScalarFieldEnum]
+
+
+export const ProfessionalAvailabilityScalarFieldEnum = {
+  availability_id: 'availability_id',
+  starts_at: 'starts_at',
+  ends_at: 'ends_at',
+  professional_id: 'professional_id',
+  service_id: 'service_id'
+} as const
+
+export type ProfessionalAvailabilityScalarFieldEnum = (typeof ProfessionalAvailabilityScalarFieldEnum)[keyof typeof ProfessionalAvailabilityScalarFieldEnum]
+
+
+export const Professional_ServiceScalarFieldEnum = {
+  professional_id: 'professional_id',
+  service_id: 'service_id',
+  created_at: 'created_at'
+} as const
+
+export type Professional_ServiceScalarFieldEnum = (typeof Professional_ServiceScalarFieldEnum)[keyof typeof Professional_ServiceScalarFieldEnum]
 
 
 export const ResolutionScalarFieldEnum = {
@@ -1525,6 +1683,7 @@ export const PersonOrderByRelevanceFieldEnum = {
   phone: 'phone',
   document_number: 'document_number',
   address: 'address',
+  profile_photo: 'profile_photo',
   license_number: 'license_number',
   person_type: 'person_type'
 } as const
@@ -1551,7 +1710,8 @@ export type ServiceOrderByRelevanceFieldEnum = (typeof ServiceOrderByRelevanceFi
 
 export const PackageOrderByRelevanceFieldEnum = {
   name: 'name',
-  description: 'description'
+  description: 'description',
+  image_url: 'image_url'
 } as const
 
 export type PackageOrderByRelevanceFieldEnum = (typeof PackageOrderByRelevanceFieldEnum)[keyof typeof PackageOrderByRelevanceFieldEnum]
@@ -1798,6 +1958,8 @@ export type GlobalOmitConfig = {
   package_Service?: Prisma.Package_ServiceOmit
   packageBooking?: Prisma.PackageBookingOmit
   appointment?: Prisma.AppointmentOmit
+  professionalAvailability?: Prisma.ProfessionalAvailabilityOmit
+  professional_Service?: Prisma.Professional_ServiceOmit
   resolution?: Prisma.ResolutionOmit
   payment?: Prisma.PaymentOmit
 }

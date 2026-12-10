@@ -4,7 +4,7 @@ import {
   loginWithPassword,
   registerWithGoogle,
   registerWithPassword,
-} from '../services/auth.js'
+} from '../../services/auth.js'
 
 const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
 
@@ -71,9 +71,9 @@ function FormField({
   )
 }
 
-function LoginPage() {
+function LoginPage({ initialMode = 'login' }) {
   const googleButton = useRef(null)
-  const [mode, setMode] = useState('login')
+  const [mode, setMode] = useState(initialMode)
   const [form, setForm] = useState({
     first_name: '',
     last_name: '',
@@ -106,9 +106,13 @@ function LoginPage() {
 
   const finishLogin = useCallback((result) => {
     window.sessionStorage.setItem('essence.accessToken', result.accessToken)
+    window.sessionStorage.setItem('essence.userType', result.user.person_type || '')
+    window.sessionStorage.setItem('essence.groupName', result.user.group_name || '')
+    window.sessionStorage.setItem('essence.displayName', result.user.displayName || result.user.username)
     setSignedInUser(result.user.displayName || result.user.username)
     setError('')
     setGoogleError('')
+    window.location.assign('/home')
   }, [])
 
   const handleGoogleCredential = useCallback(async (credential) => {
@@ -259,7 +263,7 @@ function LoginPage() {
                 <p className="login-kicker">ACCESO CONFIRMADO</p>
                 <h1 id="login-title">¡Qué bueno tenerte, {signedInUser}!</h1>
                 <p>Tu sesión está iniciada. Ya podés continuar para descubrir y agendar tus tratamientos.</p>
-                <a className="btn btn-spa-primary login-submit" href="/">
+                <a className="btn btn-spa-primary login-submit" href="/home">
                   Ir al inicio <span aria-hidden="true">→</span>
                 </a>
               </div>
@@ -281,27 +285,8 @@ function LoginPage() {
                       ? 'Ya tenemos tu nombre y email de Google. Completá estos datos para crear tu cuenta de paciente.'
                       : isRegistering
                         ? 'Registrate para descubrir tratamientos y pedir tus turnos.'
-                        : 'Iniciá sesión o creá una cuenta para agendar tus turnos.'}
+                        : 'Iniciá sesión para agendar tus turnos.'}
                   </p>
-                </div>
-
-                <div className={isGoogleRegistration ? 'auth-tabs d-none' : 'auth-tabs'} role="group" aria-label="Acceso o registro">
-                  <button
-                    aria-pressed={mode === 'login'}
-                    className={mode === 'login' ? 'auth-tab is-active' : 'auth-tab'}
-                    onClick={() => changeMode('login')}
-                    type="button"
-                  >
-                    Iniciar sesión
-                  </button>
-                  <button
-                    aria-pressed={mode === 'register'}
-                    className={mode === 'register' ? 'auth-tab is-active' : 'auth-tab'}
-                    onClick={() => changeMode('register')}
-                    type="button"
-                  >
-                    Crear cuenta
-                  </button>
                 </div>
 
                 <div className={isGoogleRegistration ? 'google-login-area d-none' : 'google-login-area'}>
@@ -328,10 +313,10 @@ function LoginPage() {
                 {isGoogleRegistration && (
                   <button
                     className="login-change-mode"
-                    onClick={() => changeMode('login')}
+                    onClick={() => changeMode(initialMode)}
                     type="button"
                   >
-                    ← Volver al inicio de sesión
+                    {initialMode === 'register' ? '← Volver al registro' : '← Volver al inicio de sesión'}
                   </button>
                 )}
 
@@ -470,6 +455,16 @@ function LoginPage() {
                     {!loading && <span aria-hidden="true">→</span>}
                   </button>
                 </form>
+
+                {!isGoogleRegistration && (
+                  <p className="auth-switch">
+                    {isRegistering ? (
+                      <>¿Ya tienes cuenta? <a href="/login">Inicia sesión aquí</a></>
+                    ) : (
+                      <>¿No tienes cuenta? <a href="/register">Regístrate aquí</a></>
+                    )}
+                  </p>
+                )}
 
                 <p className="login-booking-note">
                   <span aria-hidden="true">✦</span>

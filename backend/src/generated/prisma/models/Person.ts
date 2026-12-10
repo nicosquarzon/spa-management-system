@@ -45,6 +45,7 @@ export type PersonMinAggregateOutputType = {
   document_number: string | null
   address: string | null
   birth_date: Date | null
+  profile_photo: string | null
   license_number: string | null
   person_type: string | null
   specialty_id: number | null
@@ -59,6 +60,7 @@ export type PersonMaxAggregateOutputType = {
   document_number: string | null
   address: string | null
   birth_date: Date | null
+  profile_photo: string | null
   license_number: string | null
   person_type: string | null
   specialty_id: number | null
@@ -73,6 +75,7 @@ export type PersonCountAggregateOutputType = {
   document_number: number
   address: number
   birth_date: number
+  profile_photo: number
   license_number: number
   person_type: number
   specialty_id: number
@@ -99,6 +102,7 @@ export type PersonMinAggregateInputType = {
   document_number?: true
   address?: true
   birth_date?: true
+  profile_photo?: true
   license_number?: true
   person_type?: true
   specialty_id?: true
@@ -113,6 +117,7 @@ export type PersonMaxAggregateInputType = {
   document_number?: true
   address?: true
   birth_date?: true
+  profile_photo?: true
   license_number?: true
   person_type?: true
   specialty_id?: true
@@ -127,6 +132,7 @@ export type PersonCountAggregateInputType = {
   document_number?: true
   address?: true
   birth_date?: true
+  profile_photo?: true
   license_number?: true
   person_type?: true
   specialty_id?: true
@@ -228,6 +234,7 @@ export type PersonGroupByOutputType = {
   document_number: string
   address: string
   birth_date: Date
+  profile_photo: string | null
   license_number: string | null
   person_type: string
   specialty_id: number | null
@@ -265,6 +272,7 @@ export type PersonWhereInput = {
   document_number?: Prisma.StringFilter<"Person"> | string
   address?: Prisma.StringFilter<"Person"> | string
   birth_date?: Prisma.DateTimeFilter<"Person"> | Date | string
+  profile_photo?: Prisma.StringNullableFilter<"Person"> | string | null
   license_number?: Prisma.StringNullableFilter<"Person"> | string | null
   person_type?: Prisma.StringFilter<"Person"> | string
   specialty_id?: Prisma.IntNullableFilter<"Person"> | number | null
@@ -272,6 +280,8 @@ export type PersonWhereInput = {
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   patient_appointments?: Prisma.AppointmentListRelationFilter
   professional_appointments?: Prisma.AppointmentListRelationFilter
+  professional_availability?: Prisma.ProfessionalAvailabilityListRelationFilter
+  professional_services?: Prisma.Professional_ServiceListRelationFilter
   package_bookings?: Prisma.PackageBookingListRelationFilter
 }
 
@@ -284,6 +294,7 @@ export type PersonOrderByWithRelationInput = {
   document_number?: Prisma.SortOrder
   address?: Prisma.SortOrder
   birth_date?: Prisma.SortOrder
+  profile_photo?: Prisma.SortOrderInput | Prisma.SortOrder
   license_number?: Prisma.SortOrderInput | Prisma.SortOrder
   person_type?: Prisma.SortOrder
   specialty_id?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -291,6 +302,8 @@ export type PersonOrderByWithRelationInput = {
   user?: Prisma.UserOrderByWithRelationInput
   patient_appointments?: Prisma.AppointmentOrderByRelationAggregateInput
   professional_appointments?: Prisma.AppointmentOrderByRelationAggregateInput
+  professional_availability?: Prisma.ProfessionalAvailabilityOrderByRelationAggregateInput
+  professional_services?: Prisma.Professional_ServiceOrderByRelationAggregateInput
   package_bookings?: Prisma.PackageBookingOrderByRelationAggregateInput
   _relevance?: Prisma.PersonOrderByRelevanceInput
 }
@@ -307,6 +320,7 @@ export type PersonWhereUniqueInput = Prisma.AtLeast<{
   phone?: Prisma.StringFilter<"Person"> | string
   address?: Prisma.StringFilter<"Person"> | string
   birth_date?: Prisma.DateTimeFilter<"Person"> | Date | string
+  profile_photo?: Prisma.StringNullableFilter<"Person"> | string | null
   license_number?: Prisma.StringNullableFilter<"Person"> | string | null
   person_type?: Prisma.StringFilter<"Person"> | string
   specialty_id?: Prisma.IntNullableFilter<"Person"> | number | null
@@ -314,6 +328,8 @@ export type PersonWhereUniqueInput = Prisma.AtLeast<{
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   patient_appointments?: Prisma.AppointmentListRelationFilter
   professional_appointments?: Prisma.AppointmentListRelationFilter
+  professional_availability?: Prisma.ProfessionalAvailabilityListRelationFilter
+  professional_services?: Prisma.Professional_ServiceListRelationFilter
   package_bookings?: Prisma.PackageBookingListRelationFilter
 }, "person_id" | "document_number">
 
@@ -326,6 +342,7 @@ export type PersonOrderByWithAggregationInput = {
   document_number?: Prisma.SortOrder
   address?: Prisma.SortOrder
   birth_date?: Prisma.SortOrder
+  profile_photo?: Prisma.SortOrderInput | Prisma.SortOrder
   license_number?: Prisma.SortOrderInput | Prisma.SortOrder
   person_type?: Prisma.SortOrder
   specialty_id?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -348,6 +365,7 @@ export type PersonScalarWhereWithAggregatesInput = {
   document_number?: Prisma.StringWithAggregatesFilter<"Person"> | string
   address?: Prisma.StringWithAggregatesFilter<"Person"> | string
   birth_date?: Prisma.DateTimeWithAggregatesFilter<"Person"> | Date | string
+  profile_photo?: Prisma.StringNullableWithAggregatesFilter<"Person"> | string | null
   license_number?: Prisma.StringNullableWithAggregatesFilter<"Person"> | string | null
   person_type?: Prisma.StringWithAggregatesFilter<"Person"> | string
   specialty_id?: Prisma.IntNullableWithAggregatesFilter<"Person"> | number | null
@@ -361,12 +379,15 @@ export type PersonCreateInput = {
   document_number: string
   address: string
   birth_date: Date | string
+  profile_photo?: string | null
   license_number?: string | null
   person_type: string
   specialty?: Prisma.SpecialtyCreateNestedOneWithoutPeopleInput
   user?: Prisma.UserCreateNestedOneWithoutPersonInput
   patient_appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   professional_appointments?: Prisma.AppointmentCreateNestedManyWithoutProfessionalInput
+  professional_availability?: Prisma.ProfessionalAvailabilityCreateNestedManyWithoutProfessionalInput
+  professional_services?: Prisma.Professional_ServiceCreateNestedManyWithoutProfessionalInput
   package_bookings?: Prisma.PackageBookingCreateNestedManyWithoutPatientInput
 }
 
@@ -379,12 +400,15 @@ export type PersonUncheckedCreateInput = {
   document_number: string
   address: string
   birth_date: Date | string
+  profile_photo?: string | null
   license_number?: string | null
   person_type: string
   specialty_id?: number | null
   user?: Prisma.UserUncheckedCreateNestedOneWithoutPersonInput
   patient_appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   professional_appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutProfessionalInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUncheckedCreateNestedManyWithoutProfessionalInput
+  professional_services?: Prisma.Professional_ServiceUncheckedCreateNestedManyWithoutProfessionalInput
   package_bookings?: Prisma.PackageBookingUncheckedCreateNestedManyWithoutPatientInput
 }
 
@@ -396,12 +420,15 @@ export type PersonUpdateInput = {
   document_number?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   person_type?: Prisma.StringFieldUpdateOperationsInput | string
   specialty?: Prisma.SpecialtyUpdateOneWithoutPeopleNestedInput
   user?: Prisma.UserUpdateOneWithoutPersonNestedInput
   patient_appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   professional_appointments?: Prisma.AppointmentUpdateManyWithoutProfessionalNestedInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUpdateManyWithoutProfessionalNestedInput
+  professional_services?: Prisma.Professional_ServiceUpdateManyWithoutProfessionalNestedInput
   package_bookings?: Prisma.PackageBookingUpdateManyWithoutPatientNestedInput
 }
 
@@ -414,12 +441,15 @@ export type PersonUncheckedUpdateInput = {
   document_number?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   person_type?: Prisma.StringFieldUpdateOperationsInput | string
   specialty_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user?: Prisma.UserUncheckedUpdateOneWithoutPersonNestedInput
   patient_appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   professional_appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutProfessionalNestedInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUncheckedUpdateManyWithoutProfessionalNestedInput
+  professional_services?: Prisma.Professional_ServiceUncheckedUpdateManyWithoutProfessionalNestedInput
   package_bookings?: Prisma.PackageBookingUncheckedUpdateManyWithoutPatientNestedInput
 }
 
@@ -432,6 +462,7 @@ export type PersonCreateManyInput = {
   document_number: string
   address: string
   birth_date: Date | string
+  profile_photo?: string | null
   license_number?: string | null
   person_type: string
   specialty_id?: number | null
@@ -445,6 +476,7 @@ export type PersonUpdateManyMutationInput = {
   document_number?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   person_type?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -458,6 +490,7 @@ export type PersonUncheckedUpdateManyInput = {
   document_number?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   person_type?: Prisma.StringFieldUpdateOperationsInput | string
   specialty_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -488,6 +521,7 @@ export type PersonCountOrderByAggregateInput = {
   document_number?: Prisma.SortOrder
   address?: Prisma.SortOrder
   birth_date?: Prisma.SortOrder
+  profile_photo?: Prisma.SortOrder
   license_number?: Prisma.SortOrder
   person_type?: Prisma.SortOrder
   specialty_id?: Prisma.SortOrder
@@ -507,6 +541,7 @@ export type PersonMaxOrderByAggregateInput = {
   document_number?: Prisma.SortOrder
   address?: Prisma.SortOrder
   birth_date?: Prisma.SortOrder
+  profile_photo?: Prisma.SortOrder
   license_number?: Prisma.SortOrder
   person_type?: Prisma.SortOrder
   specialty_id?: Prisma.SortOrder
@@ -521,6 +556,7 @@ export type PersonMinOrderByAggregateInput = {
   document_number?: Prisma.SortOrder
   address?: Prisma.SortOrder
   birth_date?: Prisma.SortOrder
+  profile_photo?: Prisma.SortOrder
   license_number?: Prisma.SortOrder
   person_type?: Prisma.SortOrder
   specialty_id?: Prisma.SortOrder
@@ -651,6 +687,34 @@ export type PersonUpdateOneRequiredWithoutProfessional_appointmentsNestedInput =
   update?: Prisma.XOR<Prisma.XOR<Prisma.PersonUpdateToOneWithWhereWithoutProfessional_appointmentsInput, Prisma.PersonUpdateWithoutProfessional_appointmentsInput>, Prisma.PersonUncheckedUpdateWithoutProfessional_appointmentsInput>
 }
 
+export type PersonCreateNestedOneWithoutProfessional_availabilityInput = {
+  create?: Prisma.XOR<Prisma.PersonCreateWithoutProfessional_availabilityInput, Prisma.PersonUncheckedCreateWithoutProfessional_availabilityInput>
+  connectOrCreate?: Prisma.PersonCreateOrConnectWithoutProfessional_availabilityInput
+  connect?: Prisma.PersonWhereUniqueInput
+}
+
+export type PersonUpdateOneRequiredWithoutProfessional_availabilityNestedInput = {
+  create?: Prisma.XOR<Prisma.PersonCreateWithoutProfessional_availabilityInput, Prisma.PersonUncheckedCreateWithoutProfessional_availabilityInput>
+  connectOrCreate?: Prisma.PersonCreateOrConnectWithoutProfessional_availabilityInput
+  upsert?: Prisma.PersonUpsertWithoutProfessional_availabilityInput
+  connect?: Prisma.PersonWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PersonUpdateToOneWithWhereWithoutProfessional_availabilityInput, Prisma.PersonUpdateWithoutProfessional_availabilityInput>, Prisma.PersonUncheckedUpdateWithoutProfessional_availabilityInput>
+}
+
+export type PersonCreateNestedOneWithoutProfessional_servicesInput = {
+  create?: Prisma.XOR<Prisma.PersonCreateWithoutProfessional_servicesInput, Prisma.PersonUncheckedCreateWithoutProfessional_servicesInput>
+  connectOrCreate?: Prisma.PersonCreateOrConnectWithoutProfessional_servicesInput
+  connect?: Prisma.PersonWhereUniqueInput
+}
+
+export type PersonUpdateOneRequiredWithoutProfessional_servicesNestedInput = {
+  create?: Prisma.XOR<Prisma.PersonCreateWithoutProfessional_servicesInput, Prisma.PersonUncheckedCreateWithoutProfessional_servicesInput>
+  connectOrCreate?: Prisma.PersonCreateOrConnectWithoutProfessional_servicesInput
+  upsert?: Prisma.PersonUpsertWithoutProfessional_servicesInput
+  connect?: Prisma.PersonWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PersonUpdateToOneWithWhereWithoutProfessional_servicesInput, Prisma.PersonUpdateWithoutProfessional_servicesInput>, Prisma.PersonUncheckedUpdateWithoutProfessional_servicesInput>
+}
+
 export type PersonCreateWithoutSpecialtyInput = {
   first_name: string
   last_name: string
@@ -659,11 +723,14 @@ export type PersonCreateWithoutSpecialtyInput = {
   document_number: string
   address: string
   birth_date: Date | string
+  profile_photo?: string | null
   license_number?: string | null
   person_type: string
   user?: Prisma.UserCreateNestedOneWithoutPersonInput
   patient_appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   professional_appointments?: Prisma.AppointmentCreateNestedManyWithoutProfessionalInput
+  professional_availability?: Prisma.ProfessionalAvailabilityCreateNestedManyWithoutProfessionalInput
+  professional_services?: Prisma.Professional_ServiceCreateNestedManyWithoutProfessionalInput
   package_bookings?: Prisma.PackageBookingCreateNestedManyWithoutPatientInput
 }
 
@@ -676,11 +743,14 @@ export type PersonUncheckedCreateWithoutSpecialtyInput = {
   document_number: string
   address: string
   birth_date: Date | string
+  profile_photo?: string | null
   license_number?: string | null
   person_type: string
   user?: Prisma.UserUncheckedCreateNestedOneWithoutPersonInput
   patient_appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   professional_appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutProfessionalInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUncheckedCreateNestedManyWithoutProfessionalInput
+  professional_services?: Prisma.Professional_ServiceUncheckedCreateNestedManyWithoutProfessionalInput
   package_bookings?: Prisma.PackageBookingUncheckedCreateNestedManyWithoutPatientInput
 }
 
@@ -722,6 +792,7 @@ export type PersonScalarWhereInput = {
   document_number?: Prisma.StringFilter<"Person"> | string
   address?: Prisma.StringFilter<"Person"> | string
   birth_date?: Prisma.DateTimeFilter<"Person"> | Date | string
+  profile_photo?: Prisma.StringNullableFilter<"Person"> | string | null
   license_number?: Prisma.StringNullableFilter<"Person"> | string | null
   person_type?: Prisma.StringFilter<"Person"> | string
   specialty_id?: Prisma.IntNullableFilter<"Person"> | number | null
@@ -735,11 +806,14 @@ export type PersonCreateWithoutUserInput = {
   document_number: string
   address: string
   birth_date: Date | string
+  profile_photo?: string | null
   license_number?: string | null
   person_type: string
   specialty?: Prisma.SpecialtyCreateNestedOneWithoutPeopleInput
   patient_appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   professional_appointments?: Prisma.AppointmentCreateNestedManyWithoutProfessionalInput
+  professional_availability?: Prisma.ProfessionalAvailabilityCreateNestedManyWithoutProfessionalInput
+  professional_services?: Prisma.Professional_ServiceCreateNestedManyWithoutProfessionalInput
   package_bookings?: Prisma.PackageBookingCreateNestedManyWithoutPatientInput
 }
 
@@ -752,11 +826,14 @@ export type PersonUncheckedCreateWithoutUserInput = {
   document_number: string
   address: string
   birth_date: Date | string
+  profile_photo?: string | null
   license_number?: string | null
   person_type: string
   specialty_id?: number | null
   patient_appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   professional_appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutProfessionalInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUncheckedCreateNestedManyWithoutProfessionalInput
+  professional_services?: Prisma.Professional_ServiceUncheckedCreateNestedManyWithoutProfessionalInput
   package_bookings?: Prisma.PackageBookingUncheckedCreateNestedManyWithoutPatientInput
 }
 
@@ -784,11 +861,14 @@ export type PersonUpdateWithoutUserInput = {
   document_number?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   person_type?: Prisma.StringFieldUpdateOperationsInput | string
   specialty?: Prisma.SpecialtyUpdateOneWithoutPeopleNestedInput
   patient_appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   professional_appointments?: Prisma.AppointmentUpdateManyWithoutProfessionalNestedInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUpdateManyWithoutProfessionalNestedInput
+  professional_services?: Prisma.Professional_ServiceUpdateManyWithoutProfessionalNestedInput
   package_bookings?: Prisma.PackageBookingUpdateManyWithoutPatientNestedInput
 }
 
@@ -801,11 +881,14 @@ export type PersonUncheckedUpdateWithoutUserInput = {
   document_number?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   person_type?: Prisma.StringFieldUpdateOperationsInput | string
   specialty_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   patient_appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   professional_appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutProfessionalNestedInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUncheckedUpdateManyWithoutProfessionalNestedInput
+  professional_services?: Prisma.Professional_ServiceUncheckedUpdateManyWithoutProfessionalNestedInput
   package_bookings?: Prisma.PackageBookingUncheckedUpdateManyWithoutPatientNestedInput
 }
 
@@ -817,12 +900,15 @@ export type PersonCreateWithoutPackage_bookingsInput = {
   document_number: string
   address: string
   birth_date: Date | string
+  profile_photo?: string | null
   license_number?: string | null
   person_type: string
   specialty?: Prisma.SpecialtyCreateNestedOneWithoutPeopleInput
   user?: Prisma.UserCreateNestedOneWithoutPersonInput
   patient_appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   professional_appointments?: Prisma.AppointmentCreateNestedManyWithoutProfessionalInput
+  professional_availability?: Prisma.ProfessionalAvailabilityCreateNestedManyWithoutProfessionalInput
+  professional_services?: Prisma.Professional_ServiceCreateNestedManyWithoutProfessionalInput
 }
 
 export type PersonUncheckedCreateWithoutPackage_bookingsInput = {
@@ -834,12 +920,15 @@ export type PersonUncheckedCreateWithoutPackage_bookingsInput = {
   document_number: string
   address: string
   birth_date: Date | string
+  profile_photo?: string | null
   license_number?: string | null
   person_type: string
   specialty_id?: number | null
   user?: Prisma.UserUncheckedCreateNestedOneWithoutPersonInput
   patient_appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   professional_appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutProfessionalInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUncheckedCreateNestedManyWithoutProfessionalInput
+  professional_services?: Prisma.Professional_ServiceUncheckedCreateNestedManyWithoutProfessionalInput
 }
 
 export type PersonCreateOrConnectWithoutPackage_bookingsInput = {
@@ -866,12 +955,15 @@ export type PersonUpdateWithoutPackage_bookingsInput = {
   document_number?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   person_type?: Prisma.StringFieldUpdateOperationsInput | string
   specialty?: Prisma.SpecialtyUpdateOneWithoutPeopleNestedInput
   user?: Prisma.UserUpdateOneWithoutPersonNestedInput
   patient_appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   professional_appointments?: Prisma.AppointmentUpdateManyWithoutProfessionalNestedInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUpdateManyWithoutProfessionalNestedInput
+  professional_services?: Prisma.Professional_ServiceUpdateManyWithoutProfessionalNestedInput
 }
 
 export type PersonUncheckedUpdateWithoutPackage_bookingsInput = {
@@ -883,12 +975,15 @@ export type PersonUncheckedUpdateWithoutPackage_bookingsInput = {
   document_number?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   person_type?: Prisma.StringFieldUpdateOperationsInput | string
   specialty_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user?: Prisma.UserUncheckedUpdateOneWithoutPersonNestedInput
   patient_appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   professional_appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutProfessionalNestedInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUncheckedUpdateManyWithoutProfessionalNestedInput
+  professional_services?: Prisma.Professional_ServiceUncheckedUpdateManyWithoutProfessionalNestedInput
 }
 
 export type PersonCreateWithoutPatient_appointmentsInput = {
@@ -899,11 +994,14 @@ export type PersonCreateWithoutPatient_appointmentsInput = {
   document_number: string
   address: string
   birth_date: Date | string
+  profile_photo?: string | null
   license_number?: string | null
   person_type: string
   specialty?: Prisma.SpecialtyCreateNestedOneWithoutPeopleInput
   user?: Prisma.UserCreateNestedOneWithoutPersonInput
   professional_appointments?: Prisma.AppointmentCreateNestedManyWithoutProfessionalInput
+  professional_availability?: Prisma.ProfessionalAvailabilityCreateNestedManyWithoutProfessionalInput
+  professional_services?: Prisma.Professional_ServiceCreateNestedManyWithoutProfessionalInput
   package_bookings?: Prisma.PackageBookingCreateNestedManyWithoutPatientInput
 }
 
@@ -916,11 +1014,14 @@ export type PersonUncheckedCreateWithoutPatient_appointmentsInput = {
   document_number: string
   address: string
   birth_date: Date | string
+  profile_photo?: string | null
   license_number?: string | null
   person_type: string
   specialty_id?: number | null
   user?: Prisma.UserUncheckedCreateNestedOneWithoutPersonInput
   professional_appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutProfessionalInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUncheckedCreateNestedManyWithoutProfessionalInput
+  professional_services?: Prisma.Professional_ServiceUncheckedCreateNestedManyWithoutProfessionalInput
   package_bookings?: Prisma.PackageBookingUncheckedCreateNestedManyWithoutPatientInput
 }
 
@@ -937,11 +1038,14 @@ export type PersonCreateWithoutProfessional_appointmentsInput = {
   document_number: string
   address: string
   birth_date: Date | string
+  profile_photo?: string | null
   license_number?: string | null
   person_type: string
   specialty?: Prisma.SpecialtyCreateNestedOneWithoutPeopleInput
   user?: Prisma.UserCreateNestedOneWithoutPersonInput
   patient_appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
+  professional_availability?: Prisma.ProfessionalAvailabilityCreateNestedManyWithoutProfessionalInput
+  professional_services?: Prisma.Professional_ServiceCreateNestedManyWithoutProfessionalInput
   package_bookings?: Prisma.PackageBookingCreateNestedManyWithoutPatientInput
 }
 
@@ -954,11 +1058,14 @@ export type PersonUncheckedCreateWithoutProfessional_appointmentsInput = {
   document_number: string
   address: string
   birth_date: Date | string
+  profile_photo?: string | null
   license_number?: string | null
   person_type: string
   specialty_id?: number | null
   user?: Prisma.UserUncheckedCreateNestedOneWithoutPersonInput
   patient_appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUncheckedCreateNestedManyWithoutProfessionalInput
+  professional_services?: Prisma.Professional_ServiceUncheckedCreateNestedManyWithoutProfessionalInput
   package_bookings?: Prisma.PackageBookingUncheckedCreateNestedManyWithoutPatientInput
 }
 
@@ -986,11 +1093,14 @@ export type PersonUpdateWithoutPatient_appointmentsInput = {
   document_number?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   person_type?: Prisma.StringFieldUpdateOperationsInput | string
   specialty?: Prisma.SpecialtyUpdateOneWithoutPeopleNestedInput
   user?: Prisma.UserUpdateOneWithoutPersonNestedInput
   professional_appointments?: Prisma.AppointmentUpdateManyWithoutProfessionalNestedInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUpdateManyWithoutProfessionalNestedInput
+  professional_services?: Prisma.Professional_ServiceUpdateManyWithoutProfessionalNestedInput
   package_bookings?: Prisma.PackageBookingUpdateManyWithoutPatientNestedInput
 }
 
@@ -1003,11 +1113,14 @@ export type PersonUncheckedUpdateWithoutPatient_appointmentsInput = {
   document_number?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   person_type?: Prisma.StringFieldUpdateOperationsInput | string
   specialty_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user?: Prisma.UserUncheckedUpdateOneWithoutPersonNestedInput
   professional_appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutProfessionalNestedInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUncheckedUpdateManyWithoutProfessionalNestedInput
+  professional_services?: Prisma.Professional_ServiceUncheckedUpdateManyWithoutProfessionalNestedInput
   package_bookings?: Prisma.PackageBookingUncheckedUpdateManyWithoutPatientNestedInput
 }
 
@@ -1030,11 +1143,14 @@ export type PersonUpdateWithoutProfessional_appointmentsInput = {
   document_number?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   person_type?: Prisma.StringFieldUpdateOperationsInput | string
   specialty?: Prisma.SpecialtyUpdateOneWithoutPeopleNestedInput
   user?: Prisma.UserUpdateOneWithoutPersonNestedInput
   patient_appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUpdateManyWithoutProfessionalNestedInput
+  professional_services?: Prisma.Professional_ServiceUpdateManyWithoutProfessionalNestedInput
   package_bookings?: Prisma.PackageBookingUpdateManyWithoutPatientNestedInput
 }
 
@@ -1047,11 +1163,202 @@ export type PersonUncheckedUpdateWithoutProfessional_appointmentsInput = {
   document_number?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   person_type?: Prisma.StringFieldUpdateOperationsInput | string
   specialty_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user?: Prisma.UserUncheckedUpdateOneWithoutPersonNestedInput
   patient_appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUncheckedUpdateManyWithoutProfessionalNestedInput
+  professional_services?: Prisma.Professional_ServiceUncheckedUpdateManyWithoutProfessionalNestedInput
+  package_bookings?: Prisma.PackageBookingUncheckedUpdateManyWithoutPatientNestedInput
+}
+
+export type PersonCreateWithoutProfessional_availabilityInput = {
+  first_name: string
+  last_name: string
+  email: string
+  phone: string
+  document_number: string
+  address: string
+  birth_date: Date | string
+  profile_photo?: string | null
+  license_number?: string | null
+  person_type: string
+  specialty?: Prisma.SpecialtyCreateNestedOneWithoutPeopleInput
+  user?: Prisma.UserCreateNestedOneWithoutPersonInput
+  patient_appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
+  professional_appointments?: Prisma.AppointmentCreateNestedManyWithoutProfessionalInput
+  professional_services?: Prisma.Professional_ServiceCreateNestedManyWithoutProfessionalInput
+  package_bookings?: Prisma.PackageBookingCreateNestedManyWithoutPatientInput
+}
+
+export type PersonUncheckedCreateWithoutProfessional_availabilityInput = {
+  person_id?: number
+  first_name: string
+  last_name: string
+  email: string
+  phone: string
+  document_number: string
+  address: string
+  birth_date: Date | string
+  profile_photo?: string | null
+  license_number?: string | null
+  person_type: string
+  specialty_id?: number | null
+  user?: Prisma.UserUncheckedCreateNestedOneWithoutPersonInput
+  patient_appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
+  professional_appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutProfessionalInput
+  professional_services?: Prisma.Professional_ServiceUncheckedCreateNestedManyWithoutProfessionalInput
+  package_bookings?: Prisma.PackageBookingUncheckedCreateNestedManyWithoutPatientInput
+}
+
+export type PersonCreateOrConnectWithoutProfessional_availabilityInput = {
+  where: Prisma.PersonWhereUniqueInput
+  create: Prisma.XOR<Prisma.PersonCreateWithoutProfessional_availabilityInput, Prisma.PersonUncheckedCreateWithoutProfessional_availabilityInput>
+}
+
+export type PersonUpsertWithoutProfessional_availabilityInput = {
+  update: Prisma.XOR<Prisma.PersonUpdateWithoutProfessional_availabilityInput, Prisma.PersonUncheckedUpdateWithoutProfessional_availabilityInput>
+  create: Prisma.XOR<Prisma.PersonCreateWithoutProfessional_availabilityInput, Prisma.PersonUncheckedCreateWithoutProfessional_availabilityInput>
+  where?: Prisma.PersonWhereInput
+}
+
+export type PersonUpdateToOneWithWhereWithoutProfessional_availabilityInput = {
+  where?: Prisma.PersonWhereInput
+  data: Prisma.XOR<Prisma.PersonUpdateWithoutProfessional_availabilityInput, Prisma.PersonUncheckedUpdateWithoutProfessional_availabilityInput>
+}
+
+export type PersonUpdateWithoutProfessional_availabilityInput = {
+  first_name?: Prisma.StringFieldUpdateOperationsInput | string
+  last_name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  document_number?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  person_type?: Prisma.StringFieldUpdateOperationsInput | string
+  specialty?: Prisma.SpecialtyUpdateOneWithoutPeopleNestedInput
+  user?: Prisma.UserUpdateOneWithoutPersonNestedInput
+  patient_appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
+  professional_appointments?: Prisma.AppointmentUpdateManyWithoutProfessionalNestedInput
+  professional_services?: Prisma.Professional_ServiceUpdateManyWithoutProfessionalNestedInput
+  package_bookings?: Prisma.PackageBookingUpdateManyWithoutPatientNestedInput
+}
+
+export type PersonUncheckedUpdateWithoutProfessional_availabilityInput = {
+  person_id?: Prisma.IntFieldUpdateOperationsInput | number
+  first_name?: Prisma.StringFieldUpdateOperationsInput | string
+  last_name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  document_number?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  person_type?: Prisma.StringFieldUpdateOperationsInput | string
+  specialty_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  user?: Prisma.UserUncheckedUpdateOneWithoutPersonNestedInput
+  patient_appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
+  professional_appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutProfessionalNestedInput
+  professional_services?: Prisma.Professional_ServiceUncheckedUpdateManyWithoutProfessionalNestedInput
+  package_bookings?: Prisma.PackageBookingUncheckedUpdateManyWithoutPatientNestedInput
+}
+
+export type PersonCreateWithoutProfessional_servicesInput = {
+  first_name: string
+  last_name: string
+  email: string
+  phone: string
+  document_number: string
+  address: string
+  birth_date: Date | string
+  profile_photo?: string | null
+  license_number?: string | null
+  person_type: string
+  specialty?: Prisma.SpecialtyCreateNestedOneWithoutPeopleInput
+  user?: Prisma.UserCreateNestedOneWithoutPersonInput
+  patient_appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
+  professional_appointments?: Prisma.AppointmentCreateNestedManyWithoutProfessionalInput
+  professional_availability?: Prisma.ProfessionalAvailabilityCreateNestedManyWithoutProfessionalInput
+  package_bookings?: Prisma.PackageBookingCreateNestedManyWithoutPatientInput
+}
+
+export type PersonUncheckedCreateWithoutProfessional_servicesInput = {
+  person_id?: number
+  first_name: string
+  last_name: string
+  email: string
+  phone: string
+  document_number: string
+  address: string
+  birth_date: Date | string
+  profile_photo?: string | null
+  license_number?: string | null
+  person_type: string
+  specialty_id?: number | null
+  user?: Prisma.UserUncheckedCreateNestedOneWithoutPersonInput
+  patient_appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
+  professional_appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutProfessionalInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUncheckedCreateNestedManyWithoutProfessionalInput
+  package_bookings?: Prisma.PackageBookingUncheckedCreateNestedManyWithoutPatientInput
+}
+
+export type PersonCreateOrConnectWithoutProfessional_servicesInput = {
+  where: Prisma.PersonWhereUniqueInput
+  create: Prisma.XOR<Prisma.PersonCreateWithoutProfessional_servicesInput, Prisma.PersonUncheckedCreateWithoutProfessional_servicesInput>
+}
+
+export type PersonUpsertWithoutProfessional_servicesInput = {
+  update: Prisma.XOR<Prisma.PersonUpdateWithoutProfessional_servicesInput, Prisma.PersonUncheckedUpdateWithoutProfessional_servicesInput>
+  create: Prisma.XOR<Prisma.PersonCreateWithoutProfessional_servicesInput, Prisma.PersonUncheckedCreateWithoutProfessional_servicesInput>
+  where?: Prisma.PersonWhereInput
+}
+
+export type PersonUpdateToOneWithWhereWithoutProfessional_servicesInput = {
+  where?: Prisma.PersonWhereInput
+  data: Prisma.XOR<Prisma.PersonUpdateWithoutProfessional_servicesInput, Prisma.PersonUncheckedUpdateWithoutProfessional_servicesInput>
+}
+
+export type PersonUpdateWithoutProfessional_servicesInput = {
+  first_name?: Prisma.StringFieldUpdateOperationsInput | string
+  last_name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  document_number?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  person_type?: Prisma.StringFieldUpdateOperationsInput | string
+  specialty?: Prisma.SpecialtyUpdateOneWithoutPeopleNestedInput
+  user?: Prisma.UserUpdateOneWithoutPersonNestedInput
+  patient_appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
+  professional_appointments?: Prisma.AppointmentUpdateManyWithoutProfessionalNestedInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUpdateManyWithoutProfessionalNestedInput
+  package_bookings?: Prisma.PackageBookingUpdateManyWithoutPatientNestedInput
+}
+
+export type PersonUncheckedUpdateWithoutProfessional_servicesInput = {
+  person_id?: Prisma.IntFieldUpdateOperationsInput | number
+  first_name?: Prisma.StringFieldUpdateOperationsInput | string
+  last_name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  document_number?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  person_type?: Prisma.StringFieldUpdateOperationsInput | string
+  specialty_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  user?: Prisma.UserUncheckedUpdateOneWithoutPersonNestedInput
+  patient_appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
+  professional_appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutProfessionalNestedInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUncheckedUpdateManyWithoutProfessionalNestedInput
   package_bookings?: Prisma.PackageBookingUncheckedUpdateManyWithoutPatientNestedInput
 }
 
@@ -1064,6 +1371,7 @@ export type PersonCreateManySpecialtyInput = {
   document_number: string
   address: string
   birth_date: Date | string
+  profile_photo?: string | null
   license_number?: string | null
   person_type: string
 }
@@ -1076,11 +1384,14 @@ export type PersonUpdateWithoutSpecialtyInput = {
   document_number?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   person_type?: Prisma.StringFieldUpdateOperationsInput | string
   user?: Prisma.UserUpdateOneWithoutPersonNestedInput
   patient_appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   professional_appointments?: Prisma.AppointmentUpdateManyWithoutProfessionalNestedInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUpdateManyWithoutProfessionalNestedInput
+  professional_services?: Prisma.Professional_ServiceUpdateManyWithoutProfessionalNestedInput
   package_bookings?: Prisma.PackageBookingUpdateManyWithoutPatientNestedInput
 }
 
@@ -1093,11 +1404,14 @@ export type PersonUncheckedUpdateWithoutSpecialtyInput = {
   document_number?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   person_type?: Prisma.StringFieldUpdateOperationsInput | string
   user?: Prisma.UserUncheckedUpdateOneWithoutPersonNestedInput
   patient_appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   professional_appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutProfessionalNestedInput
+  professional_availability?: Prisma.ProfessionalAvailabilityUncheckedUpdateManyWithoutProfessionalNestedInput
+  professional_services?: Prisma.Professional_ServiceUncheckedUpdateManyWithoutProfessionalNestedInput
   package_bookings?: Prisma.PackageBookingUncheckedUpdateManyWithoutPatientNestedInput
 }
 
@@ -1110,6 +1424,7 @@ export type PersonUncheckedUpdateManyWithoutSpecialtyInput = {
   document_number?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile_photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   license_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   person_type?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -1122,12 +1437,16 @@ export type PersonUncheckedUpdateManyWithoutSpecialtyInput = {
 export type PersonCountOutputType = {
   patient_appointments: number
   professional_appointments: number
+  professional_availability: number
+  professional_services: number
   package_bookings: number
 }
 
 export type PersonCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   patient_appointments?: boolean | PersonCountOutputTypeCountPatient_appointmentsArgs
   professional_appointments?: boolean | PersonCountOutputTypeCountProfessional_appointmentsArgs
+  professional_availability?: boolean | PersonCountOutputTypeCountProfessional_availabilityArgs
+  professional_services?: boolean | PersonCountOutputTypeCountProfessional_servicesArgs
   package_bookings?: boolean | PersonCountOutputTypeCountPackage_bookingsArgs
 }
 
@@ -1158,6 +1477,20 @@ export type PersonCountOutputTypeCountProfessional_appointmentsArgs<ExtArgs exte
 /**
  * PersonCountOutputType without action
  */
+export type PersonCountOutputTypeCountProfessional_availabilityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProfessionalAvailabilityWhereInput
+}
+
+/**
+ * PersonCountOutputType without action
+ */
+export type PersonCountOutputTypeCountProfessional_servicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.Professional_ServiceWhereInput
+}
+
+/**
+ * PersonCountOutputType without action
+ */
 export type PersonCountOutputTypeCountPackage_bookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PackageBookingWhereInput
 }
@@ -1172,6 +1505,7 @@ export type PersonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   document_number?: boolean
   address?: boolean
   birth_date?: boolean
+  profile_photo?: boolean
   license_number?: boolean
   person_type?: boolean
   specialty_id?: boolean
@@ -1179,6 +1513,8 @@ export type PersonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   user?: boolean | Prisma.Person$userArgs<ExtArgs>
   patient_appointments?: boolean | Prisma.Person$patient_appointmentsArgs<ExtArgs>
   professional_appointments?: boolean | Prisma.Person$professional_appointmentsArgs<ExtArgs>
+  professional_availability?: boolean | Prisma.Person$professional_availabilityArgs<ExtArgs>
+  professional_services?: boolean | Prisma.Person$professional_servicesArgs<ExtArgs>
   package_bookings?: boolean | Prisma.Person$package_bookingsArgs<ExtArgs>
   _count?: boolean | Prisma.PersonCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["person"]>
@@ -1194,17 +1530,20 @@ export type PersonSelectScalar = {
   document_number?: boolean
   address?: boolean
   birth_date?: boolean
+  profile_photo?: boolean
   license_number?: boolean
   person_type?: boolean
   specialty_id?: boolean
 }
 
-export type PersonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"person_id" | "first_name" | "last_name" | "email" | "phone" | "document_number" | "address" | "birth_date" | "license_number" | "person_type" | "specialty_id", ExtArgs["result"]["person"]>
+export type PersonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"person_id" | "first_name" | "last_name" | "email" | "phone" | "document_number" | "address" | "birth_date" | "profile_photo" | "license_number" | "person_type" | "specialty_id", ExtArgs["result"]["person"]>
 export type PersonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   specialty?: boolean | Prisma.Person$specialtyArgs<ExtArgs>
   user?: boolean | Prisma.Person$userArgs<ExtArgs>
   patient_appointments?: boolean | Prisma.Person$patient_appointmentsArgs<ExtArgs>
   professional_appointments?: boolean | Prisma.Person$professional_appointmentsArgs<ExtArgs>
+  professional_availability?: boolean | Prisma.Person$professional_availabilityArgs<ExtArgs>
+  professional_services?: boolean | Prisma.Person$professional_servicesArgs<ExtArgs>
   package_bookings?: boolean | Prisma.Person$package_bookingsArgs<ExtArgs>
   _count?: boolean | Prisma.PersonCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1216,6 +1555,8 @@ export type $PersonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     user: Prisma.$UserPayload<ExtArgs> | null
     patient_appointments: Prisma.$AppointmentPayload<ExtArgs>[]
     professional_appointments: Prisma.$AppointmentPayload<ExtArgs>[]
+    professional_availability: Prisma.$ProfessionalAvailabilityPayload<ExtArgs>[]
+    professional_services: Prisma.$Professional_ServicePayload<ExtArgs>[]
     package_bookings: Prisma.$PackageBookingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1227,6 +1568,7 @@ export type $PersonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     document_number: string
     address: string
     birth_date: Date
+    profile_photo: string | null
     license_number: string | null
     person_type: string
     specialty_id: number | null
@@ -1574,6 +1916,8 @@ export interface Prisma__PersonClient<T, Null = never, ExtArgs extends runtime.T
   user<T extends Prisma.Person$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Person$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   patient_appointments<T extends Prisma.Person$patient_appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Person$patient_appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   professional_appointments<T extends Prisma.Person$professional_appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Person$professional_appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  professional_availability<T extends Prisma.Person$professional_availabilityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Person$professional_availabilityArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProfessionalAvailabilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  professional_services<T extends Prisma.Person$professional_servicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Person$professional_servicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$Professional_ServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   package_bookings<T extends Prisma.Person$package_bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Person$package_bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PackageBookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1612,6 +1956,7 @@ export interface PersonFieldRefs {
   readonly document_number: Prisma.FieldRef<"Person", 'String'>
   readonly address: Prisma.FieldRef<"Person", 'String'>
   readonly birth_date: Prisma.FieldRef<"Person", 'DateTime'>
+  readonly profile_photo: Prisma.FieldRef<"Person", 'String'>
   readonly license_number: Prisma.FieldRef<"Person", 'String'>
   readonly person_type: Prisma.FieldRef<"Person", 'String'>
   readonly specialty_id: Prisma.FieldRef<"Person", 'Int'>
@@ -2046,6 +2391,54 @@ export type Person$professional_appointmentsArgs<ExtArgs extends runtime.Types.E
   take?: number
   skip?: number
   distinct?: Prisma.AppointmentScalarFieldEnum | Prisma.AppointmentScalarFieldEnum[]
+}
+
+/**
+ * Person.professional_availability
+ */
+export type Person$professional_availabilityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProfessionalAvailability
+   */
+  select?: Prisma.ProfessionalAvailabilitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProfessionalAvailability
+   */
+  omit?: Prisma.ProfessionalAvailabilityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProfessionalAvailabilityInclude<ExtArgs> | null
+  where?: Prisma.ProfessionalAvailabilityWhereInput
+  orderBy?: Prisma.ProfessionalAvailabilityOrderByWithRelationInput | Prisma.ProfessionalAvailabilityOrderByWithRelationInput[]
+  cursor?: Prisma.ProfessionalAvailabilityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProfessionalAvailabilityScalarFieldEnum | Prisma.ProfessionalAvailabilityScalarFieldEnum[]
+}
+
+/**
+ * Person.professional_services
+ */
+export type Person$professional_servicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Professional_Service
+   */
+  select?: Prisma.Professional_ServiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Professional_Service
+   */
+  omit?: Prisma.Professional_ServiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.Professional_ServiceInclude<ExtArgs> | null
+  where?: Prisma.Professional_ServiceWhereInput
+  orderBy?: Prisma.Professional_ServiceOrderByWithRelationInput | Prisma.Professional_ServiceOrderByWithRelationInput[]
+  cursor?: Prisma.Professional_ServiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Professional_ServiceScalarFieldEnum | Prisma.Professional_ServiceScalarFieldEnum[]
 }
 
 /**

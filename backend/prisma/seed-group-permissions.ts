@@ -43,6 +43,7 @@ const groupPermissionAssignments: GroupPermissionAssignment[] = [
       permissionCodes.packages.read,
       permissionCodes.professionals.read,
       permissionCodes.appointments.read,
+      permissionCodes.appointments.create,
       permissionCodes.appointments.update,
     ],
   },

@@ -1,5 +1,9 @@
 import './App.css'
-import LoginPage from './pages/LoginPage.jsx'
+import LoginPage from './pages/auth/LoginPage.jsx'
+import RegisterPage from './pages/auth/RegisterPage.jsx'
+import PatientHomePage from './pages/patient/PatientHomePage.jsx'
+import ProfessionalHomePage from './pages/professional/ProfessionalHomePage.jsx'
+import RoleHomePage from './pages/RoleHomePage.jsx'
 
 const treatments = [
   {
@@ -89,15 +93,49 @@ function MandalaIllustration() {
 }
 
 function App() {
+  const userType = window.sessionStorage.getItem('essence.userType')
+  const groupName = window.sessionStorage.getItem('essence.groupName') || ''
+  const homeRole = userType === 'patient'
+    ? 'patient'
+    : userType === 'professional'
+      ? 'professional'
+      : /admin|administrador/i.test(groupName)
+        ? 'admin'
+        : null
+
   if (window.location.pathname === '/login') {
     return <LoginPage />
   }
+
+  if (window.location.pathname === '/register') {
+    return <RegisterPage />
+  }
+
+  if (window.location.pathname === '/patient') {
+    return <PatientHomePage />
+  }
+
+  if (window.location.pathname === '/professional') {
+    return <ProfessionalHomePage />
+  }
+
+  if (window.location.pathname === '/admin') {
+    return <RoleHomePage role="admin" />
+  }
+
+  if (window.location.pathname === '/home') {
+    if (homeRole === 'patient') return <PatientHomePage />
+    if (homeRole === 'professional') return <ProfessionalHomePage />
+    if (homeRole === 'admin') return <RoleHomePage role="admin" />
+  }
+
+  const homeHref = window.sessionStorage.getItem('essence.accessToken') ? '/home' : '#inicio'
 
   return (
     <div className="spa-site">
       <header className="site-header">
         <nav className="navbar navbar-expand-lg container spa-container" aria-label="Navegación principal">
-          <a className="navbar-brand spa-brand" href="#inicio" aria-label="Essence Beauty and Relax, inicio">
+          <a className="navbar-brand spa-brand" href={homeHref} aria-label="Essence Beauty and Relax, inicio">
             <span className="brand-mark">
               <MandalaIcon />
             </span>

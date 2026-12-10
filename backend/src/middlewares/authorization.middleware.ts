@@ -44,7 +44,7 @@ export const requirePermission = (permissionName: string): RequestHandler => asy
   }
 
   if (
-    req.auth.groupName === 'Patient' &&
+    req.auth.personType === 'patient' &&
     !patientPermissions.has(permissionName)
   ) {
     throw new HttpError(403, 'No tienes permiso para realizar esta operación');

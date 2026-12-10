@@ -9,6 +9,7 @@ import { patientRouter } from './routes/patient.routes.js'
 import { professionalRouter } from './routes/professional.routes.js'
 import { packageRouter } from './routes/package.routes.js'
 import { appointmentRouter } from './routes/appointment.routes.js'
+import { professionalAvailabilityRouter } from './routes/professional-availability.routes.js'
 import { packageBookingRouter } from './routes/package-booking.routes.js'
 import { paymentRouter } from './routes/payment.routes.js'
 import { resolutionRouter } from './routes/resolution.routes.js'
@@ -18,7 +19,7 @@ import { errorMiddleware } from './middlewares/error.middleware.js'
 const app = express()
 app.use(cors())
 
-app.use(express.json())
+app.use(express.json({ limit: '5mb' }))
 
 app.use('/api/auth', authRouter)
 app.use('/api/specialties', specialtyRouter)
@@ -30,6 +31,7 @@ app.use('/api/patients', patientRouter)
 app.use('/api/professionals', professionalRouter)
 app.use('/api/packages', packageRouter)
 app.use('/api/appointments', appointmentRouter)
+app.use('/api/professional-availability', professionalAvailabilityRouter)
 app.use('/api/package-bookings', packageBookingRouter)
 app.use('/api/payments', paymentRouter)
 app.use('/api/resolutions', resolutionRouter)

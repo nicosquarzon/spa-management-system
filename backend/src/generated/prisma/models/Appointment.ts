@@ -47,6 +47,7 @@ export type AppointmentSumAggregateOutputType = {
 export type AppointmentMinAggregateOutputType = {
   appointment_id: number | null
   datetime: Date | null
+  end_datetime: Date | null
   status: string | null
   notes: string | null
   agreed_price: runtime.Decimal | null
@@ -59,6 +60,7 @@ export type AppointmentMinAggregateOutputType = {
 export type AppointmentMaxAggregateOutputType = {
   appointment_id: number | null
   datetime: Date | null
+  end_datetime: Date | null
   status: string | null
   notes: string | null
   agreed_price: runtime.Decimal | null
@@ -71,6 +73,7 @@ export type AppointmentMaxAggregateOutputType = {
 export type AppointmentCountAggregateOutputType = {
   appointment_id: number
   datetime: number
+  end_datetime: number
   status: number
   notes: number
   agreed_price: number
@@ -103,6 +106,7 @@ export type AppointmentSumAggregateInputType = {
 export type AppointmentMinAggregateInputType = {
   appointment_id?: true
   datetime?: true
+  end_datetime?: true
   status?: true
   notes?: true
   agreed_price?: true
@@ -115,6 +119,7 @@ export type AppointmentMinAggregateInputType = {
 export type AppointmentMaxAggregateInputType = {
   appointment_id?: true
   datetime?: true
+  end_datetime?: true
   status?: true
   notes?: true
   agreed_price?: true
@@ -127,6 +132,7 @@ export type AppointmentMaxAggregateInputType = {
 export type AppointmentCountAggregateInputType = {
   appointment_id?: true
   datetime?: true
+  end_datetime?: true
   status?: true
   notes?: true
   agreed_price?: true
@@ -226,12 +232,13 @@ export type AppointmentGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 export type AppointmentGroupByOutputType = {
   appointment_id: number
   datetime: Date
+  end_datetime: Date | null
   status: string
   notes: string | null
   agreed_price: runtime.Decimal | null
   patient_id: number | null
   professional_id: number
-  service_id: number
+  service_id: number | null
   package_booking_id: number | null
   _count: AppointmentCountAggregateOutputType | null
   _avg: AppointmentAvgAggregateOutputType | null
@@ -261,16 +268,17 @@ export type AppointmentWhereInput = {
   NOT?: Prisma.AppointmentWhereInput | Prisma.AppointmentWhereInput[]
   appointment_id?: Prisma.IntFilter<"Appointment"> | number
   datetime?: Prisma.DateTimeFilter<"Appointment"> | Date | string
+  end_datetime?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
   status?: Prisma.StringFilter<"Appointment"> | string
   notes?: Prisma.StringNullableFilter<"Appointment"> | string | null
   agreed_price?: Prisma.DecimalNullableFilter<"Appointment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: Prisma.IntNullableFilter<"Appointment"> | number | null
   professional_id?: Prisma.IntFilter<"Appointment"> | number
-  service_id?: Prisma.IntFilter<"Appointment"> | number
+  service_id?: Prisma.IntNullableFilter<"Appointment"> | number | null
   package_booking_id?: Prisma.IntNullableFilter<"Appointment"> | number | null
   patient?: Prisma.XOR<Prisma.PersonNullableScalarRelationFilter, Prisma.PersonWhereInput> | null
   professional?: Prisma.XOR<Prisma.PersonScalarRelationFilter, Prisma.PersonWhereInput>
-  service?: Prisma.XOR<Prisma.ServiceScalarRelationFilter, Prisma.ServiceWhereInput>
+  service?: Prisma.XOR<Prisma.ServiceNullableScalarRelationFilter, Prisma.ServiceWhereInput> | null
   package_booking?: Prisma.XOR<Prisma.PackageBookingNullableScalarRelationFilter, Prisma.PackageBookingWhereInput> | null
   resolution?: Prisma.XOR<Prisma.ResolutionNullableScalarRelationFilter, Prisma.ResolutionWhereInput> | null
   payments?: Prisma.PaymentListRelationFilter
@@ -279,12 +287,13 @@ export type AppointmentWhereInput = {
 export type AppointmentOrderByWithRelationInput = {
   appointment_id?: Prisma.SortOrder
   datetime?: Prisma.SortOrder
+  end_datetime?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   agreed_price?: Prisma.SortOrderInput | Prisma.SortOrder
   patient_id?: Prisma.SortOrderInput | Prisma.SortOrder
   professional_id?: Prisma.SortOrder
-  service_id?: Prisma.SortOrder
+  service_id?: Prisma.SortOrderInput | Prisma.SortOrder
   package_booking_id?: Prisma.SortOrderInput | Prisma.SortOrder
   patient?: Prisma.PersonOrderByWithRelationInput
   professional?: Prisma.PersonOrderByWithRelationInput
@@ -301,16 +310,17 @@ export type AppointmentWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.AppointmentWhereInput[]
   NOT?: Prisma.AppointmentWhereInput | Prisma.AppointmentWhereInput[]
   datetime?: Prisma.DateTimeFilter<"Appointment"> | Date | string
+  end_datetime?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
   status?: Prisma.StringFilter<"Appointment"> | string
   notes?: Prisma.StringNullableFilter<"Appointment"> | string | null
   agreed_price?: Prisma.DecimalNullableFilter<"Appointment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: Prisma.IntNullableFilter<"Appointment"> | number | null
   professional_id?: Prisma.IntFilter<"Appointment"> | number
-  service_id?: Prisma.IntFilter<"Appointment"> | number
+  service_id?: Prisma.IntNullableFilter<"Appointment"> | number | null
   package_booking_id?: Prisma.IntNullableFilter<"Appointment"> | number | null
   patient?: Prisma.XOR<Prisma.PersonNullableScalarRelationFilter, Prisma.PersonWhereInput> | null
   professional?: Prisma.XOR<Prisma.PersonScalarRelationFilter, Prisma.PersonWhereInput>
-  service?: Prisma.XOR<Prisma.ServiceScalarRelationFilter, Prisma.ServiceWhereInput>
+  service?: Prisma.XOR<Prisma.ServiceNullableScalarRelationFilter, Prisma.ServiceWhereInput> | null
   package_booking?: Prisma.XOR<Prisma.PackageBookingNullableScalarRelationFilter, Prisma.PackageBookingWhereInput> | null
   resolution?: Prisma.XOR<Prisma.ResolutionNullableScalarRelationFilter, Prisma.ResolutionWhereInput> | null
   payments?: Prisma.PaymentListRelationFilter
@@ -319,12 +329,13 @@ export type AppointmentWhereUniqueInput = Prisma.AtLeast<{
 export type AppointmentOrderByWithAggregationInput = {
   appointment_id?: Prisma.SortOrder
   datetime?: Prisma.SortOrder
+  end_datetime?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   agreed_price?: Prisma.SortOrderInput | Prisma.SortOrder
   patient_id?: Prisma.SortOrderInput | Prisma.SortOrder
   professional_id?: Prisma.SortOrder
-  service_id?: Prisma.SortOrder
+  service_id?: Prisma.SortOrderInput | Prisma.SortOrder
   package_booking_id?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AppointmentCountOrderByAggregateInput
   _avg?: Prisma.AppointmentAvgOrderByAggregateInput
@@ -339,23 +350,25 @@ export type AppointmentScalarWhereWithAggregatesInput = {
   NOT?: Prisma.AppointmentScalarWhereWithAggregatesInput | Prisma.AppointmentScalarWhereWithAggregatesInput[]
   appointment_id?: Prisma.IntWithAggregatesFilter<"Appointment"> | number
   datetime?: Prisma.DateTimeWithAggregatesFilter<"Appointment"> | Date | string
+  end_datetime?: Prisma.DateTimeNullableWithAggregatesFilter<"Appointment"> | Date | string | null
   status?: Prisma.StringWithAggregatesFilter<"Appointment"> | string
   notes?: Prisma.StringNullableWithAggregatesFilter<"Appointment"> | string | null
   agreed_price?: Prisma.DecimalNullableWithAggregatesFilter<"Appointment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: Prisma.IntNullableWithAggregatesFilter<"Appointment"> | number | null
   professional_id?: Prisma.IntWithAggregatesFilter<"Appointment"> | number
-  service_id?: Prisma.IntWithAggregatesFilter<"Appointment"> | number
+  service_id?: Prisma.IntNullableWithAggregatesFilter<"Appointment"> | number | null
   package_booking_id?: Prisma.IntNullableWithAggregatesFilter<"Appointment"> | number | null
 }
 
 export type AppointmentCreateInput = {
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient?: Prisma.PersonCreateNestedOneWithoutPatient_appointmentsInput
   professional: Prisma.PersonCreateNestedOneWithoutProfessional_appointmentsInput
-  service: Prisma.ServiceCreateNestedOneWithoutAppointmentsInput
+  service?: Prisma.ServiceCreateNestedOneWithoutAppointmentsInput
   package_booking?: Prisma.PackageBookingCreateNestedOneWithoutAppointmentsInput
   resolution?: Prisma.ResolutionCreateNestedOneWithoutAppointmentInput
   payments?: Prisma.PaymentCreateNestedManyWithoutAppointmentInput
@@ -364,12 +377,13 @@ export type AppointmentCreateInput = {
 export type AppointmentUncheckedCreateInput = {
   appointment_id?: number
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: number | null
   professional_id: number
-  service_id: number
+  service_id?: number | null
   package_booking_id?: number | null
   resolution?: Prisma.ResolutionUncheckedCreateNestedOneWithoutAppointmentInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAppointmentInput
@@ -377,12 +391,13 @@ export type AppointmentUncheckedCreateInput = {
 
 export type AppointmentUpdateInput = {
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient?: Prisma.PersonUpdateOneWithoutPatient_appointmentsNestedInput
   professional?: Prisma.PersonUpdateOneRequiredWithoutProfessional_appointmentsNestedInput
-  service?: Prisma.ServiceUpdateOneRequiredWithoutAppointmentsNestedInput
+  service?: Prisma.ServiceUpdateOneWithoutAppointmentsNestedInput
   package_booking?: Prisma.PackageBookingUpdateOneWithoutAppointmentsNestedInput
   resolution?: Prisma.ResolutionUpdateOneWithoutAppointmentNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutAppointmentNestedInput
@@ -391,12 +406,13 @@ export type AppointmentUpdateInput = {
 export type AppointmentUncheckedUpdateInput = {
   appointment_id?: Prisma.IntFieldUpdateOperationsInput | number
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   professional_id?: Prisma.IntFieldUpdateOperationsInput | number
-  service_id?: Prisma.IntFieldUpdateOperationsInput | number
+  service_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   package_booking_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   resolution?: Prisma.ResolutionUncheckedUpdateOneWithoutAppointmentNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutAppointmentNestedInput
@@ -405,17 +421,19 @@ export type AppointmentUncheckedUpdateInput = {
 export type AppointmentCreateManyInput = {
   appointment_id?: number
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: number | null
   professional_id: number
-  service_id: number
+  service_id?: number | null
   package_booking_id?: number | null
 }
 
 export type AppointmentUpdateManyMutationInput = {
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -424,12 +442,13 @@ export type AppointmentUpdateManyMutationInput = {
 export type AppointmentUncheckedUpdateManyInput = {
   appointment_id?: Prisma.IntFieldUpdateOperationsInput | number
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   professional_id?: Prisma.IntFieldUpdateOperationsInput | number
-  service_id?: Prisma.IntFieldUpdateOperationsInput | number
+  service_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   package_booking_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
@@ -452,6 +471,7 @@ export type AppointmentOrderByRelevanceInput = {
 export type AppointmentCountOrderByAggregateInput = {
   appointment_id?: Prisma.SortOrder
   datetime?: Prisma.SortOrder
+  end_datetime?: Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   agreed_price?: Prisma.SortOrder
@@ -473,6 +493,7 @@ export type AppointmentAvgOrderByAggregateInput = {
 export type AppointmentMaxOrderByAggregateInput = {
   appointment_id?: Prisma.SortOrder
   datetime?: Prisma.SortOrder
+  end_datetime?: Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   agreed_price?: Prisma.SortOrder
@@ -485,6 +506,7 @@ export type AppointmentMaxOrderByAggregateInput = {
 export type AppointmentMinOrderByAggregateInput = {
   appointment_id?: Prisma.SortOrder
   datetime?: Prisma.SortOrder
+  end_datetime?: Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   agreed_price?: Prisma.SortOrder
@@ -681,6 +703,10 @@ export type AppointmentUncheckedUpdateManyWithoutPackage_bookingNestedInput = {
   deleteMany?: Prisma.AppointmentScalarWhereInput | Prisma.AppointmentScalarWhereInput[]
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type NullableDecimalFieldUpdateOperationsInput = {
   set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -721,11 +747,12 @@ export type AppointmentUpdateOneWithoutPaymentsNestedInput = {
 
 export type AppointmentCreateWithoutPatientInput = {
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   professional: Prisma.PersonCreateNestedOneWithoutProfessional_appointmentsInput
-  service: Prisma.ServiceCreateNestedOneWithoutAppointmentsInput
+  service?: Prisma.ServiceCreateNestedOneWithoutAppointmentsInput
   package_booking?: Prisma.PackageBookingCreateNestedOneWithoutAppointmentsInput
   resolution?: Prisma.ResolutionCreateNestedOneWithoutAppointmentInput
   payments?: Prisma.PaymentCreateNestedManyWithoutAppointmentInput
@@ -734,11 +761,12 @@ export type AppointmentCreateWithoutPatientInput = {
 export type AppointmentUncheckedCreateWithoutPatientInput = {
   appointment_id?: number
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   professional_id: number
-  service_id: number
+  service_id?: number | null
   package_booking_id?: number | null
   resolution?: Prisma.ResolutionUncheckedCreateNestedOneWithoutAppointmentInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAppointmentInput
@@ -756,11 +784,12 @@ export type AppointmentCreateManyPatientInputEnvelope = {
 
 export type AppointmentCreateWithoutProfessionalInput = {
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient?: Prisma.PersonCreateNestedOneWithoutPatient_appointmentsInput
-  service: Prisma.ServiceCreateNestedOneWithoutAppointmentsInput
+  service?: Prisma.ServiceCreateNestedOneWithoutAppointmentsInput
   package_booking?: Prisma.PackageBookingCreateNestedOneWithoutAppointmentsInput
   resolution?: Prisma.ResolutionCreateNestedOneWithoutAppointmentInput
   payments?: Prisma.PaymentCreateNestedManyWithoutAppointmentInput
@@ -769,11 +798,12 @@ export type AppointmentCreateWithoutProfessionalInput = {
 export type AppointmentUncheckedCreateWithoutProfessionalInput = {
   appointment_id?: number
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: number | null
-  service_id: number
+  service_id?: number | null
   package_booking_id?: number | null
   resolution?: Prisma.ResolutionUncheckedCreateNestedOneWithoutAppointmentInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAppointmentInput
@@ -811,12 +841,13 @@ export type AppointmentScalarWhereInput = {
   NOT?: Prisma.AppointmentScalarWhereInput | Prisma.AppointmentScalarWhereInput[]
   appointment_id?: Prisma.IntFilter<"Appointment"> | number
   datetime?: Prisma.DateTimeFilter<"Appointment"> | Date | string
+  end_datetime?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
   status?: Prisma.StringFilter<"Appointment"> | string
   notes?: Prisma.StringNullableFilter<"Appointment"> | string | null
   agreed_price?: Prisma.DecimalNullableFilter<"Appointment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: Prisma.IntNullableFilter<"Appointment"> | number | null
   professional_id?: Prisma.IntFilter<"Appointment"> | number
-  service_id?: Prisma.IntFilter<"Appointment"> | number
+  service_id?: Prisma.IntNullableFilter<"Appointment"> | number | null
   package_booking_id?: Prisma.IntNullableFilter<"Appointment"> | number | null
 }
 
@@ -838,6 +869,7 @@ export type AppointmentUpdateManyWithWhereWithoutProfessionalInput = {
 
 export type AppointmentCreateWithoutServiceInput = {
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -851,6 +883,7 @@ export type AppointmentCreateWithoutServiceInput = {
 export type AppointmentUncheckedCreateWithoutServiceInput = {
   appointment_id?: number
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -889,12 +922,13 @@ export type AppointmentUpdateManyWithWhereWithoutServiceInput = {
 
 export type AppointmentCreateWithoutPackage_bookingInput = {
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient?: Prisma.PersonCreateNestedOneWithoutPatient_appointmentsInput
   professional: Prisma.PersonCreateNestedOneWithoutProfessional_appointmentsInput
-  service: Prisma.ServiceCreateNestedOneWithoutAppointmentsInput
+  service?: Prisma.ServiceCreateNestedOneWithoutAppointmentsInput
   resolution?: Prisma.ResolutionCreateNestedOneWithoutAppointmentInput
   payments?: Prisma.PaymentCreateNestedManyWithoutAppointmentInput
 }
@@ -902,12 +936,13 @@ export type AppointmentCreateWithoutPackage_bookingInput = {
 export type AppointmentUncheckedCreateWithoutPackage_bookingInput = {
   appointment_id?: number
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: number | null
   professional_id: number
-  service_id: number
+  service_id?: number | null
   resolution?: Prisma.ResolutionUncheckedCreateNestedOneWithoutAppointmentInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAppointmentInput
 }
@@ -940,12 +975,13 @@ export type AppointmentUpdateManyWithWhereWithoutPackage_bookingInput = {
 
 export type AppointmentCreateWithoutResolutionInput = {
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient?: Prisma.PersonCreateNestedOneWithoutPatient_appointmentsInput
   professional: Prisma.PersonCreateNestedOneWithoutProfessional_appointmentsInput
-  service: Prisma.ServiceCreateNestedOneWithoutAppointmentsInput
+  service?: Prisma.ServiceCreateNestedOneWithoutAppointmentsInput
   package_booking?: Prisma.PackageBookingCreateNestedOneWithoutAppointmentsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutAppointmentInput
 }
@@ -953,12 +989,13 @@ export type AppointmentCreateWithoutResolutionInput = {
 export type AppointmentUncheckedCreateWithoutResolutionInput = {
   appointment_id?: number
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: number | null
   professional_id: number
-  service_id: number
+  service_id?: number | null
   package_booking_id?: number | null
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAppointmentInput
 }
@@ -981,12 +1018,13 @@ export type AppointmentUpdateToOneWithWhereWithoutResolutionInput = {
 
 export type AppointmentUpdateWithoutResolutionInput = {
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient?: Prisma.PersonUpdateOneWithoutPatient_appointmentsNestedInput
   professional?: Prisma.PersonUpdateOneRequiredWithoutProfessional_appointmentsNestedInput
-  service?: Prisma.ServiceUpdateOneRequiredWithoutAppointmentsNestedInput
+  service?: Prisma.ServiceUpdateOneWithoutAppointmentsNestedInput
   package_booking?: Prisma.PackageBookingUpdateOneWithoutAppointmentsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutAppointmentNestedInput
 }
@@ -994,24 +1032,26 @@ export type AppointmentUpdateWithoutResolutionInput = {
 export type AppointmentUncheckedUpdateWithoutResolutionInput = {
   appointment_id?: Prisma.IntFieldUpdateOperationsInput | number
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   professional_id?: Prisma.IntFieldUpdateOperationsInput | number
-  service_id?: Prisma.IntFieldUpdateOperationsInput | number
+  service_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   package_booking_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutPaymentsInput = {
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient?: Prisma.PersonCreateNestedOneWithoutPatient_appointmentsInput
   professional: Prisma.PersonCreateNestedOneWithoutProfessional_appointmentsInput
-  service: Prisma.ServiceCreateNestedOneWithoutAppointmentsInput
+  service?: Prisma.ServiceCreateNestedOneWithoutAppointmentsInput
   package_booking?: Prisma.PackageBookingCreateNestedOneWithoutAppointmentsInput
   resolution?: Prisma.ResolutionCreateNestedOneWithoutAppointmentInput
 }
@@ -1019,12 +1059,13 @@ export type AppointmentCreateWithoutPaymentsInput = {
 export type AppointmentUncheckedCreateWithoutPaymentsInput = {
   appointment_id?: number
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: number | null
   professional_id: number
-  service_id: number
+  service_id?: number | null
   package_booking_id?: number | null
   resolution?: Prisma.ResolutionUncheckedCreateNestedOneWithoutAppointmentInput
 }
@@ -1047,12 +1088,13 @@ export type AppointmentUpdateToOneWithWhereWithoutPaymentsInput = {
 
 export type AppointmentUpdateWithoutPaymentsInput = {
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient?: Prisma.PersonUpdateOneWithoutPatient_appointmentsNestedInput
   professional?: Prisma.PersonUpdateOneRequiredWithoutProfessional_appointmentsNestedInput
-  service?: Prisma.ServiceUpdateOneRequiredWithoutAppointmentsNestedInput
+  service?: Prisma.ServiceUpdateOneWithoutAppointmentsNestedInput
   package_booking?: Prisma.PackageBookingUpdateOneWithoutAppointmentsNestedInput
   resolution?: Prisma.ResolutionUpdateOneWithoutAppointmentNestedInput
 }
@@ -1060,12 +1102,13 @@ export type AppointmentUpdateWithoutPaymentsInput = {
 export type AppointmentUncheckedUpdateWithoutPaymentsInput = {
   appointment_id?: Prisma.IntFieldUpdateOperationsInput | number
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   professional_id?: Prisma.IntFieldUpdateOperationsInput | number
-  service_id?: Prisma.IntFieldUpdateOperationsInput | number
+  service_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   package_booking_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   resolution?: Prisma.ResolutionUncheckedUpdateOneWithoutAppointmentNestedInput
 }
@@ -1073,32 +1116,35 @@ export type AppointmentUncheckedUpdateWithoutPaymentsInput = {
 export type AppointmentCreateManyPatientInput = {
   appointment_id?: number
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   professional_id: number
-  service_id: number
+  service_id?: number | null
   package_booking_id?: number | null
 }
 
 export type AppointmentCreateManyProfessionalInput = {
   appointment_id?: number
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: number | null
-  service_id: number
+  service_id?: number | null
   package_booking_id?: number | null
 }
 
 export type AppointmentUpdateWithoutPatientInput = {
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   professional?: Prisma.PersonUpdateOneRequiredWithoutProfessional_appointmentsNestedInput
-  service?: Prisma.ServiceUpdateOneRequiredWithoutAppointmentsNestedInput
+  service?: Prisma.ServiceUpdateOneWithoutAppointmentsNestedInput
   package_booking?: Prisma.PackageBookingUpdateOneWithoutAppointmentsNestedInput
   resolution?: Prisma.ResolutionUpdateOneWithoutAppointmentNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutAppointmentNestedInput
@@ -1107,11 +1153,12 @@ export type AppointmentUpdateWithoutPatientInput = {
 export type AppointmentUncheckedUpdateWithoutPatientInput = {
   appointment_id?: Prisma.IntFieldUpdateOperationsInput | number
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   professional_id?: Prisma.IntFieldUpdateOperationsInput | number
-  service_id?: Prisma.IntFieldUpdateOperationsInput | number
+  service_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   package_booking_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   resolution?: Prisma.ResolutionUncheckedUpdateOneWithoutAppointmentNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutAppointmentNestedInput
@@ -1120,21 +1167,23 @@ export type AppointmentUncheckedUpdateWithoutPatientInput = {
 export type AppointmentUncheckedUpdateManyWithoutPatientInput = {
   appointment_id?: Prisma.IntFieldUpdateOperationsInput | number
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   professional_id?: Prisma.IntFieldUpdateOperationsInput | number
-  service_id?: Prisma.IntFieldUpdateOperationsInput | number
+  service_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   package_booking_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type AppointmentUpdateWithoutProfessionalInput = {
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient?: Prisma.PersonUpdateOneWithoutPatient_appointmentsNestedInput
-  service?: Prisma.ServiceUpdateOneRequiredWithoutAppointmentsNestedInput
+  service?: Prisma.ServiceUpdateOneWithoutAppointmentsNestedInput
   package_booking?: Prisma.PackageBookingUpdateOneWithoutAppointmentsNestedInput
   resolution?: Prisma.ResolutionUpdateOneWithoutAppointmentNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutAppointmentNestedInput
@@ -1143,11 +1192,12 @@ export type AppointmentUpdateWithoutProfessionalInput = {
 export type AppointmentUncheckedUpdateWithoutProfessionalInput = {
   appointment_id?: Prisma.IntFieldUpdateOperationsInput | number
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  service_id?: Prisma.IntFieldUpdateOperationsInput | number
+  service_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   package_booking_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   resolution?: Prisma.ResolutionUncheckedUpdateOneWithoutAppointmentNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutAppointmentNestedInput
@@ -1156,17 +1206,19 @@ export type AppointmentUncheckedUpdateWithoutProfessionalInput = {
 export type AppointmentUncheckedUpdateManyWithoutProfessionalInput = {
   appointment_id?: Prisma.IntFieldUpdateOperationsInput | number
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  service_id?: Prisma.IntFieldUpdateOperationsInput | number
+  service_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   package_booking_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type AppointmentCreateManyServiceInput = {
   appointment_id?: number
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1177,6 +1229,7 @@ export type AppointmentCreateManyServiceInput = {
 
 export type AppointmentUpdateWithoutServiceInput = {
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1190,6 +1243,7 @@ export type AppointmentUpdateWithoutServiceInput = {
 export type AppointmentUncheckedUpdateWithoutServiceInput = {
   appointment_id?: Prisma.IntFieldUpdateOperationsInput | number
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1203,6 +1257,7 @@ export type AppointmentUncheckedUpdateWithoutServiceInput = {
 export type AppointmentUncheckedUpdateManyWithoutServiceInput = {
   appointment_id?: Prisma.IntFieldUpdateOperationsInput | number
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1214,22 +1269,24 @@ export type AppointmentUncheckedUpdateManyWithoutServiceInput = {
 export type AppointmentCreateManyPackage_bookingInput = {
   appointment_id?: number
   datetime: Date | string
+  end_datetime?: Date | string | null
   status: string
   notes?: string | null
   agreed_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: number | null
   professional_id: number
-  service_id: number
+  service_id?: number | null
 }
 
 export type AppointmentUpdateWithoutPackage_bookingInput = {
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient?: Prisma.PersonUpdateOneWithoutPatient_appointmentsNestedInput
   professional?: Prisma.PersonUpdateOneRequiredWithoutProfessional_appointmentsNestedInput
-  service?: Prisma.ServiceUpdateOneRequiredWithoutAppointmentsNestedInput
+  service?: Prisma.ServiceUpdateOneWithoutAppointmentsNestedInput
   resolution?: Prisma.ResolutionUpdateOneWithoutAppointmentNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutAppointmentNestedInput
 }
@@ -1237,12 +1294,13 @@ export type AppointmentUpdateWithoutPackage_bookingInput = {
 export type AppointmentUncheckedUpdateWithoutPackage_bookingInput = {
   appointment_id?: Prisma.IntFieldUpdateOperationsInput | number
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   professional_id?: Prisma.IntFieldUpdateOperationsInput | number
-  service_id?: Prisma.IntFieldUpdateOperationsInput | number
+  service_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   resolution?: Prisma.ResolutionUncheckedUpdateOneWithoutAppointmentNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutAppointmentNestedInput
 }
@@ -1250,12 +1308,13 @@ export type AppointmentUncheckedUpdateWithoutPackage_bookingInput = {
 export type AppointmentUncheckedUpdateManyWithoutPackage_bookingInput = {
   appointment_id?: Prisma.IntFieldUpdateOperationsInput | number
   datetime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_datetime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreed_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   patient_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   professional_id?: Prisma.IntFieldUpdateOperationsInput | number
-  service_id?: Prisma.IntFieldUpdateOperationsInput | number
+  service_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 
@@ -1292,6 +1351,7 @@ export type AppointmentCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.
 export type AppointmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   appointment_id?: boolean
   datetime?: boolean
+  end_datetime?: boolean
   status?: boolean
   notes?: boolean
   agreed_price?: boolean
@@ -1301,7 +1361,7 @@ export type AppointmentSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   package_booking_id?: boolean
   patient?: boolean | Prisma.Appointment$patientArgs<ExtArgs>
   professional?: boolean | Prisma.PersonDefaultArgs<ExtArgs>
-  service?: boolean | Prisma.ServiceDefaultArgs<ExtArgs>
+  service?: boolean | Prisma.Appointment$serviceArgs<ExtArgs>
   package_booking?: boolean | Prisma.Appointment$package_bookingArgs<ExtArgs>
   resolution?: boolean | Prisma.Appointment$resolutionArgs<ExtArgs>
   payments?: boolean | Prisma.Appointment$paymentsArgs<ExtArgs>
@@ -1313,6 +1373,7 @@ export type AppointmentSelect<ExtArgs extends runtime.Types.Extensions.InternalA
 export type AppointmentSelectScalar = {
   appointment_id?: boolean
   datetime?: boolean
+  end_datetime?: boolean
   status?: boolean
   notes?: boolean
   agreed_price?: boolean
@@ -1322,11 +1383,11 @@ export type AppointmentSelectScalar = {
   package_booking_id?: boolean
 }
 
-export type AppointmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"appointment_id" | "datetime" | "status" | "notes" | "agreed_price" | "patient_id" | "professional_id" | "service_id" | "package_booking_id", ExtArgs["result"]["appointment"]>
+export type AppointmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"appointment_id" | "datetime" | "end_datetime" | "status" | "notes" | "agreed_price" | "patient_id" | "professional_id" | "service_id" | "package_booking_id", ExtArgs["result"]["appointment"]>
 export type AppointmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   patient?: boolean | Prisma.Appointment$patientArgs<ExtArgs>
   professional?: boolean | Prisma.PersonDefaultArgs<ExtArgs>
-  service?: boolean | Prisma.ServiceDefaultArgs<ExtArgs>
+  service?: boolean | Prisma.Appointment$serviceArgs<ExtArgs>
   package_booking?: boolean | Prisma.Appointment$package_bookingArgs<ExtArgs>
   resolution?: boolean | Prisma.Appointment$resolutionArgs<ExtArgs>
   payments?: boolean | Prisma.Appointment$paymentsArgs<ExtArgs>
@@ -1338,7 +1399,7 @@ export type $AppointmentPayload<ExtArgs extends runtime.Types.Extensions.Interna
   objects: {
     patient: Prisma.$PersonPayload<ExtArgs> | null
     professional: Prisma.$PersonPayload<ExtArgs>
-    service: Prisma.$ServicePayload<ExtArgs>
+    service: Prisma.$ServicePayload<ExtArgs> | null
     package_booking: Prisma.$PackageBookingPayload<ExtArgs> | null
     resolution: Prisma.$ResolutionPayload<ExtArgs> | null
     payments: Prisma.$PaymentPayload<ExtArgs>[]
@@ -1346,12 +1407,13 @@ export type $AppointmentPayload<ExtArgs extends runtime.Types.Extensions.Interna
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     appointment_id: number
     datetime: Date
+    end_datetime: Date | null
     status: string
     notes: string | null
     agreed_price: runtime.Decimal | null
     patient_id: number | null
     professional_id: number
-    service_id: number
+    service_id: number | null
     package_booking_id: number | null
   }, ExtArgs["result"]["appointment"]>
   composites: {}
@@ -1695,7 +1757,7 @@ export interface Prisma__AppointmentClient<T, Null = never, ExtArgs extends runt
   readonly [Symbol.toStringTag]: "PrismaPromise"
   patient<T extends Prisma.Appointment$patientArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$patientArgs<ExtArgs>>): Prisma.Prisma__PersonClient<runtime.Types.Result.GetResult<Prisma.$PersonPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   professional<T extends Prisma.PersonDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PersonDefaultArgs<ExtArgs>>): Prisma.Prisma__PersonClient<runtime.Types.Result.GetResult<Prisma.$PersonPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  service<T extends Prisma.ServiceDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ServiceDefaultArgs<ExtArgs>>): Prisma.Prisma__ServiceClient<runtime.Types.Result.GetResult<Prisma.$ServicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  service<T extends Prisma.Appointment$serviceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$serviceArgs<ExtArgs>>): Prisma.Prisma__ServiceClient<runtime.Types.Result.GetResult<Prisma.$ServicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   package_booking<T extends Prisma.Appointment$package_bookingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$package_bookingArgs<ExtArgs>>): Prisma.Prisma__PackageBookingClient<runtime.Types.Result.GetResult<Prisma.$PackageBookingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   resolution<T extends Prisma.Appointment$resolutionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$resolutionArgs<ExtArgs>>): Prisma.Prisma__ResolutionClient<runtime.Types.Result.GetResult<Prisma.$ResolutionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   payments<T extends Prisma.Appointment$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1730,6 +1792,7 @@ export interface Prisma__AppointmentClient<T, Null = never, ExtArgs extends runt
 export interface AppointmentFieldRefs {
   readonly appointment_id: Prisma.FieldRef<"Appointment", 'Int'>
   readonly datetime: Prisma.FieldRef<"Appointment", 'DateTime'>
+  readonly end_datetime: Prisma.FieldRef<"Appointment", 'DateTime'>
   readonly status: Prisma.FieldRef<"Appointment", 'String'>
   readonly notes: Prisma.FieldRef<"Appointment", 'String'>
   readonly agreed_price: Prisma.FieldRef<"Appointment", 'Decimal'>
@@ -2101,6 +2164,25 @@ export type Appointment$patientArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   include?: Prisma.PersonInclude<ExtArgs> | null
   where?: Prisma.PersonWhereInput
+}
+
+/**
+ * Appointment.service
+ */
+export type Appointment$serviceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Service
+   */
+  select?: Prisma.ServiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Service
+   */
+  omit?: Prisma.ServiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceInclude<ExtArgs> | null
+  where?: Prisma.ServiceWhereInput
 }
 
 /**

@@ -8,6 +8,11 @@ const personFields = {
   document_number: z.string().trim().min(1).max(191),
   address: z.string().trim().min(1).max(191),
   birth_date: z.iso.date().transform((date) => new Date(`${date}T00:00:00.000Z`)),
+  profile_photo: z
+    .string()
+    .max(700_000)
+    .regex(/^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/)
+    .nullable(),
   license_number: z.string().trim().min(1).max(191).nullable(),
   specialty_id: z.number().int().positive().nullable(),
 };
@@ -25,6 +30,7 @@ export const createPatientSchema = z
     document_number: personFields.document_number,
     address: personFields.address,
     birth_date: personFields.birth_date,
+    profile_photo: personFields.profile_photo.optional(),
   })
   .strict();
 
@@ -37,6 +43,7 @@ export const updatePatientSchema = z
     document_number: personFields.document_number.optional(),
     address: personFields.address.optional(),
     birth_date: personFields.birth_date.optional(),
+    profile_photo: personFields.profile_photo.optional(),
   })
   .strict()
   .refine((patient) => Object.keys(patient).length > 0, {

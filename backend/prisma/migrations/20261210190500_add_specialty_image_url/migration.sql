@@ -1,0 +1,2 @@
+ALTER TABLE `Specialty`
+ADD COLUMN `image_url` VARCHAR(2048) NULL;

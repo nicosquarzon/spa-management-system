@@ -20,13 +20,19 @@ const packageServicesSchema = z.array(packageServiceSchema).superRefine((service
 
     serviceIds.add(service.service_id);
   });
-});
+}).min(1, 'El paquete debe incluir al menos un servicio');
+
+const packageImageSchema = z
+  .string()
+  .max(4_200_000)
+  .regex(/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/, {
+    message: 'La imagen debe ser JPG, PNG o WebP',
+  });
 
 const packageFields = {
   name: z.string().trim().min(1).max(191),
   description: z.string().nullable(),
   current_price: priceSchema,
-  session_count: z.number().int().positive(),
 };
 
 export const packageIdSchema = z.object({
@@ -38,8 +44,8 @@ export const createPackageSchema = z
     name: packageFields.name,
     description: packageFields.description.optional(),
     current_price: packageFields.current_price,
-    session_count: packageFields.session_count,
-    services: packageServicesSchema.optional(),
+    services: packageServicesSchema,
+    image_data: packageImageSchema.nullable().optional(),
   })
   .strict();
 
@@ -48,8 +54,8 @@ export const updatePackageSchema = z
     name: packageFields.name.optional(),
     description: packageFields.description.optional(),
     current_price: packageFields.current_price.optional(),
-    session_count: packageFields.session_count.optional(),
     services: packageServicesSchema.optional(),
+    image_data: packageImageSchema.nullable().optional(),
   })
   .strict()
   .refine((packageData) => Object.keys(packageData).length > 0, {

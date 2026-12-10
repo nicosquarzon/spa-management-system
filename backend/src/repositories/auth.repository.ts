@@ -15,6 +15,21 @@ type PatientRegistrationData = {
 };
 
 export const authRepository = {
+  findPasswordByUserId(user_id: number) {
+    return prisma.user.findUnique({
+      where: { user_id },
+      select: { password: true },
+    });
+  },
+
+  updatePassword(user_id: number, password: string) {
+    return prisma.user.update({
+      where: { user_id },
+      data: { password },
+      select: { user_id: true },
+    });
+  },
+
   findForLogin(username: string) {
     return prisma.user.findUnique({
       where: { username },
@@ -25,10 +40,10 @@ export const authRepository = {
         active: true,
         group_id: true,
         group: {
-          select: { active: true },
+          select: { active: true, name: true },
         },
         person: {
-          select: { first_name: true, last_name: true },
+          select: { person_type: true, first_name: true, last_name: true },
         },
       },
     });
@@ -111,8 +126,11 @@ export const authRepository = {
           user_id: true,
           username: true,
           group_id: true,
+          group: {
+            select: { name: true },
+          },
           person: {
-            select: { first_name: true, last_name: true },
+            select: { person_type: true, first_name: true, last_name: true },
           },
         },
       });

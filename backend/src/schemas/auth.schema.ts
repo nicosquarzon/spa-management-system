@@ -7,6 +7,13 @@ export const loginSchema = z
   })
   .strict();
 
+export const changePasswordSchema = z
+  .object({
+    current_password: z.string().min(1).max(128),
+    new_password: z.string().min(8).max(128),
+  })
+  .strict();
+
 export const googleLoginSchema = z
   .object({
     credential: z.string().min(1).max(8192),

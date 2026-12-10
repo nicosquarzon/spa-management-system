@@ -49,6 +49,14 @@ export const packageBookingRepository = {
     });
   },
 
+  findActiveForPatient(patientId: number) {
+    return prisma.packageBooking.findMany({
+      where: { patient_id: patientId, status: 'ACTIVE' },
+      orderBy: { booking_datetime: 'desc' },
+      include: packageBookingInclude,
+    });
+  },
+
   findById(id: number) {
     return prisma.packageBooking.findUnique({
       where: { booking_id: id },

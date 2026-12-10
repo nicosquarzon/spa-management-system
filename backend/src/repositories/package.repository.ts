@@ -8,7 +8,7 @@ type PackageServiceInput = {
 
 type PackageData = Pick<
   Prisma.PackageCreateInput,
-  'name' | 'description' | 'current_price' | 'session_count'
+  'name' | 'description' | 'current_price' | 'session_count' | 'image_url'
 >;
 type UpdatePackageData = Partial<PackageData>;
 

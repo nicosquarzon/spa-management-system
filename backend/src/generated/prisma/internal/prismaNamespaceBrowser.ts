@@ -62,6 +62,8 @@ export const ModelName = {
   Package_Service: 'Package_Service',
   PackageBooking: 'PackageBooking',
   Appointment: 'Appointment',
+  ProfessionalAvailability: 'ProfessionalAvailability',
+  Professional_Service: 'Professional_Service',
   Resolution: 'Resolution',
   Payment: 'Payment'
 } as const
@@ -130,6 +132,7 @@ export const PersonScalarFieldEnum = {
   document_number: 'document_number',
   address: 'address',
   birth_date: 'birth_date',
+  profile_photo: 'profile_photo',
   license_number: 'license_number',
   person_type: 'person_type',
   specialty_id: 'specialty_id'
@@ -157,7 +160,8 @@ export const ServiceScalarFieldEnum = {
   specialty_id: 'specialty_id',
   name: 'name',
   description: 'description',
-  current_price: 'current_price'
+  current_price: 'current_price',
+  duration_minutes: 'duration_minutes'
 } as const
 
 export type ServiceScalarFieldEnum = (typeof ServiceScalarFieldEnum)[keyof typeof ServiceScalarFieldEnum]
@@ -168,7 +172,8 @@ export const PackageScalarFieldEnum = {
   name: 'name',
   description: 'description',
   current_price: 'current_price',
-  session_count: 'session_count'
+  session_count: 'session_count',
+  image_url: 'image_url'
 } as const
 
 export type PackageScalarFieldEnum = (typeof PackageScalarFieldEnum)[keyof typeof PackageScalarFieldEnum]
@@ -199,6 +204,7 @@ export type PackageBookingScalarFieldEnum = (typeof PackageBookingScalarFieldEnu
 export const AppointmentScalarFieldEnum = {
   appointment_id: 'appointment_id',
   datetime: 'datetime',
+  end_datetime: 'end_datetime',
   status: 'status',
   notes: 'notes',
   agreed_price: 'agreed_price',
@@ -209,6 +215,26 @@ export const AppointmentScalarFieldEnum = {
 } as const
 
 export type AppointmentScalarFieldEnum = (typeof AppointmentScalarFieldEnum)[keyof typeof AppointmentScalarFieldEnum]
+
+
+export const ProfessionalAvailabilityScalarFieldEnum = {
+  availability_id: 'availability_id',
+  starts_at: 'starts_at',
+  ends_at: 'ends_at',
+  professional_id: 'professional_id',
+  service_id: 'service_id'
+} as const
+
+export type ProfessionalAvailabilityScalarFieldEnum = (typeof ProfessionalAvailabilityScalarFieldEnum)[keyof typeof ProfessionalAvailabilityScalarFieldEnum]
+
+
+export const Professional_ServiceScalarFieldEnum = {
+  professional_id: 'professional_id',
+  service_id: 'service_id',
+  created_at: 'created_at'
+} as const
+
+export type Professional_ServiceScalarFieldEnum = (typeof Professional_ServiceScalarFieldEnum)[keyof typeof Professional_ServiceScalarFieldEnum]
 
 
 export const ResolutionScalarFieldEnum = {
@@ -281,6 +307,7 @@ export const PersonOrderByRelevanceFieldEnum = {
   phone: 'phone',
   document_number: 'document_number',
   address: 'address',
+  profile_photo: 'profile_photo',
   license_number: 'license_number',
   person_type: 'person_type'
 } as const
@@ -307,7 +334,8 @@ export type ServiceOrderByRelevanceFieldEnum = (typeof ServiceOrderByRelevanceFi
 
 export const PackageOrderByRelevanceFieldEnum = {
   name: 'name',
-  description: 'description'
+  description: 'description',
+  image_url: 'image_url'
 } as const
 
 export type PackageOrderByRelevanceFieldEnum = (typeof PackageOrderByRelevanceFieldEnum)[keyof typeof PackageOrderByRelevanceFieldEnum]

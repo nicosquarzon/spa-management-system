@@ -44,6 +44,7 @@ export type PackageMinAggregateOutputType = {
   description: string | null
   current_price: runtime.Decimal | null
   session_count: number | null
+  image_url: string | null
 }
 
 export type PackageMaxAggregateOutputType = {
@@ -52,6 +53,7 @@ export type PackageMaxAggregateOutputType = {
   description: string | null
   current_price: runtime.Decimal | null
   session_count: number | null
+  image_url: string | null
 }
 
 export type PackageCountAggregateOutputType = {
@@ -60,6 +62,7 @@ export type PackageCountAggregateOutputType = {
   description: number
   current_price: number
   session_count: number
+  image_url: number
   _all: number
 }
 
@@ -82,6 +85,7 @@ export type PackageMinAggregateInputType = {
   description?: true
   current_price?: true
   session_count?: true
+  image_url?: true
 }
 
 export type PackageMaxAggregateInputType = {
@@ -90,6 +94,7 @@ export type PackageMaxAggregateInputType = {
   description?: true
   current_price?: true
   session_count?: true
+  image_url?: true
 }
 
 export type PackageCountAggregateInputType = {
@@ -98,6 +103,7 @@ export type PackageCountAggregateInputType = {
   description?: true
   current_price?: true
   session_count?: true
+  image_url?: true
   _all?: true
 }
 
@@ -193,6 +199,7 @@ export type PackageGroupByOutputType = {
   description: string | null
   current_price: runtime.Decimal
   session_count: number
+  image_url: string | null
   _count: PackageCountAggregateOutputType | null
   _avg: PackageAvgAggregateOutputType | null
   _sum: PackageSumAggregateOutputType | null
@@ -224,6 +231,7 @@ export type PackageWhereInput = {
   description?: Prisma.StringNullableFilter<"Package"> | string | null
   current_price?: Prisma.DecimalFilter<"Package"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count?: Prisma.IntFilter<"Package"> | number
+  image_url?: Prisma.StringNullableFilter<"Package"> | string | null
   services?: Prisma.Package_ServiceListRelationFilter
   bookings?: Prisma.PackageBookingListRelationFilter
 }
@@ -234,6 +242,7 @@ export type PackageOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   current_price?: Prisma.SortOrder
   session_count?: Prisma.SortOrder
+  image_url?: Prisma.SortOrderInput | Prisma.SortOrder
   services?: Prisma.Package_ServiceOrderByRelationAggregateInput
   bookings?: Prisma.PackageBookingOrderByRelationAggregateInput
   _relevance?: Prisma.PackageOrderByRelevanceInput
@@ -248,6 +257,7 @@ export type PackageWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"Package"> | string | null
   current_price?: Prisma.DecimalFilter<"Package"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count?: Prisma.IntFilter<"Package"> | number
+  image_url?: Prisma.StringNullableFilter<"Package"> | string | null
   services?: Prisma.Package_ServiceListRelationFilter
   bookings?: Prisma.PackageBookingListRelationFilter
 }, "package_id">
@@ -258,6 +268,7 @@ export type PackageOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   current_price?: Prisma.SortOrder
   session_count?: Prisma.SortOrder
+  image_url?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PackageCountOrderByAggregateInput
   _avg?: Prisma.PackageAvgOrderByAggregateInput
   _max?: Prisma.PackageMaxOrderByAggregateInput
@@ -274,6 +285,7 @@ export type PackageScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"Package"> | string | null
   current_price?: Prisma.DecimalWithAggregatesFilter<"Package"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count?: Prisma.IntWithAggregatesFilter<"Package"> | number
+  image_url?: Prisma.StringNullableWithAggregatesFilter<"Package"> | string | null
 }
 
 export type PackageCreateInput = {
@@ -281,6 +293,7 @@ export type PackageCreateInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count: number
+  image_url?: string | null
   services?: Prisma.Package_ServiceCreateNestedManyWithoutPackageInput
   bookings?: Prisma.PackageBookingCreateNestedManyWithoutPackageInput
 }
@@ -291,6 +304,7 @@ export type PackageUncheckedCreateInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count: number
+  image_url?: string | null
   services?: Prisma.Package_ServiceUncheckedCreateNestedManyWithoutPackageInput
   bookings?: Prisma.PackageBookingUncheckedCreateNestedManyWithoutPackageInput
 }
@@ -300,6 +314,7 @@ export type PackageUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count?: Prisma.IntFieldUpdateOperationsInput | number
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   services?: Prisma.Package_ServiceUpdateManyWithoutPackageNestedInput
   bookings?: Prisma.PackageBookingUpdateManyWithoutPackageNestedInput
 }
@@ -310,6 +325,7 @@ export type PackageUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count?: Prisma.IntFieldUpdateOperationsInput | number
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   services?: Prisma.Package_ServiceUncheckedUpdateManyWithoutPackageNestedInput
   bookings?: Prisma.PackageBookingUncheckedUpdateManyWithoutPackageNestedInput
 }
@@ -320,6 +336,7 @@ export type PackageCreateManyInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count: number
+  image_url?: string | null
 }
 
 export type PackageUpdateManyMutationInput = {
@@ -327,6 +344,7 @@ export type PackageUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count?: Prisma.IntFieldUpdateOperationsInput | number
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PackageUncheckedUpdateManyInput = {
@@ -335,6 +353,7 @@ export type PackageUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count?: Prisma.IntFieldUpdateOperationsInput | number
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PackageOrderByRelevanceInput = {
@@ -349,6 +368,7 @@ export type PackageCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   current_price?: Prisma.SortOrder
   session_count?: Prisma.SortOrder
+  image_url?: Prisma.SortOrder
 }
 
 export type PackageAvgOrderByAggregateInput = {
@@ -363,6 +383,7 @@ export type PackageMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   current_price?: Prisma.SortOrder
   session_count?: Prisma.SortOrder
+  image_url?: Prisma.SortOrder
 }
 
 export type PackageMinOrderByAggregateInput = {
@@ -371,6 +392,7 @@ export type PackageMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   current_price?: Prisma.SortOrder
   session_count?: Prisma.SortOrder
+  image_url?: Prisma.SortOrder
 }
 
 export type PackageSumOrderByAggregateInput = {
@@ -417,6 +439,7 @@ export type PackageCreateWithoutServicesInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count: number
+  image_url?: string | null
   bookings?: Prisma.PackageBookingCreateNestedManyWithoutPackageInput
 }
 
@@ -426,6 +449,7 @@ export type PackageUncheckedCreateWithoutServicesInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count: number
+  image_url?: string | null
   bookings?: Prisma.PackageBookingUncheckedCreateNestedManyWithoutPackageInput
 }
 
@@ -450,6 +474,7 @@ export type PackageUpdateWithoutServicesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count?: Prisma.IntFieldUpdateOperationsInput | number
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookings?: Prisma.PackageBookingUpdateManyWithoutPackageNestedInput
 }
 
@@ -459,6 +484,7 @@ export type PackageUncheckedUpdateWithoutServicesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count?: Prisma.IntFieldUpdateOperationsInput | number
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookings?: Prisma.PackageBookingUncheckedUpdateManyWithoutPackageNestedInput
 }
 
@@ -467,6 +493,7 @@ export type PackageCreateWithoutBookingsInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count: number
+  image_url?: string | null
   services?: Prisma.Package_ServiceCreateNestedManyWithoutPackageInput
 }
 
@@ -476,6 +503,7 @@ export type PackageUncheckedCreateWithoutBookingsInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count: number
+  image_url?: string | null
   services?: Prisma.Package_ServiceUncheckedCreateNestedManyWithoutPackageInput
 }
 
@@ -500,6 +528,7 @@ export type PackageUpdateWithoutBookingsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count?: Prisma.IntFieldUpdateOperationsInput | number
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   services?: Prisma.Package_ServiceUpdateManyWithoutPackageNestedInput
 }
 
@@ -509,6 +538,7 @@ export type PackageUncheckedUpdateWithoutBookingsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   session_count?: Prisma.IntFieldUpdateOperationsInput | number
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   services?: Prisma.Package_ServiceUncheckedUpdateManyWithoutPackageNestedInput
 }
 
@@ -558,6 +588,7 @@ export type PackageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   description?: boolean
   current_price?: boolean
   session_count?: boolean
+  image_url?: boolean
   services?: boolean | Prisma.Package$servicesArgs<ExtArgs>
   bookings?: boolean | Prisma.Package$bookingsArgs<ExtArgs>
   _count?: boolean | Prisma.PackageCountOutputTypeDefaultArgs<ExtArgs>
@@ -571,9 +602,10 @@ export type PackageSelectScalar = {
   description?: boolean
   current_price?: boolean
   session_count?: boolean
+  image_url?: boolean
 }
 
-export type PackageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"package_id" | "name" | "description" | "current_price" | "session_count", ExtArgs["result"]["package"]>
+export type PackageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"package_id" | "name" | "description" | "current_price" | "session_count" | "image_url", ExtArgs["result"]["package"]>
 export type PackageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   services?: boolean | Prisma.Package$servicesArgs<ExtArgs>
   bookings?: boolean | Prisma.Package$bookingsArgs<ExtArgs>
@@ -592,6 +624,7 @@ export type $PackagePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     description: string | null
     current_price: runtime.Decimal
     session_count: number
+    image_url: string | null
   }, ExtArgs["result"]["package"]>
   composites: {}
 }
@@ -968,6 +1001,7 @@ export interface PackageFieldRefs {
   readonly description: Prisma.FieldRef<"Package", 'String'>
   readonly current_price: Prisma.FieldRef<"Package", 'Decimal'>
   readonly session_count: Prisma.FieldRef<"Package", 'Int'>
+  readonly image_url: Prisma.FieldRef<"Package", 'String'>
 }
     
 

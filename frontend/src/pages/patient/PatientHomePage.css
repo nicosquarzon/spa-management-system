@@ -1,0 +1,1985 @@
+.patient-dashboard {
+  --patient-ink: #33263f;
+  --patient-muted: #62596a;
+  --patient-purple: #74529a;
+  --patient-lilac: #f0e9f5;
+  --patient-border: #eee8f1;
+  display: flex;
+  min-height: 100vh;
+  color: var(--patient-ink);
+  background: #fbf9fc;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+}
+
+.patient-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  width: 256px;
+  height: 100vh;
+  flex: 0 0 256px;
+  flex-direction: column;
+  padding: 28px 17px 18px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 2% 2%, rgba(199, 171, 219, 0.19), transparent 34%),
+    #382b45;
+}
+
+.patient-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 9px;
+  color: #fff;
+}
+
+.patient-brand:hover {
+  color: #fff;
+}
+
+.patient-brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: #e3cbed;
+  font-size: 24px;
+}
+
+.patient-brand-mark svg {
+  width: 25px;
+  height: 25px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.15;
+}
+
+.patient-brand strong,
+.patient-brand small {
+  display: block;
+}
+
+.patient-brand strong {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -0.8px;
+  line-height: 1;
+}
+
+.patient-brand small {
+  margin-top: 5px;
+  color: #ded4e4;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.65px;
+}
+
+.patient-sidebar-label {
+  margin: 55px 11px 12px;
+  color: #d3c8dc;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.patient-navigation {
+  display: grid;
+  gap: 5px;
+}
+
+.patient-navigation button {
+  position: relative;
+  display: flex;
+  min-height: 45px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  color: #e0d9e4;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.patient-navigation button > span:first-child {
+  width: 18px;
+  color: #c5b2d3;
+  font-size: 17px;
+  text-align: center;
+}
+
+.patient-navigation-label {
+  min-width: 0;
+}
+
+.patient-navigation button:hover,
+.patient-navigation button.is-active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.patient-navigation button.is-active::before {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: #d3b5e5;
+  content: '';
+}
+
+.patient-navigation .patient-booking-nav {
+  border: 1px solid rgba(224, 207, 238, 0.25);
+  background: rgba(205, 178, 223, 0.12);
+}
+
+.patient-navigation .patient-booking-nav:hover {
+  background: rgba(205, 178, 223, 0.2);
+}
+
+.patient-booking-nav small {
+  margin-left: auto;
+  color: #d9c3e8;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.patient-navigation button:focus-visible,
+.patient-logout:focus-visible,
+.patient-topbar-logout:focus-visible,
+.patient-primary-button:focus-visible {
+  outline: 2px solid #ba9bd0;
+  outline-offset: 3px;
+}
+
+.patient-sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 15px 3px 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.patient-avatar {
+  position: relative;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 50%;
+  color: #65487b;
+  background: #e7d9ef;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+}
+
+.patient-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.patient-avatar.is-large {
+  width: 64px;
+  height: 64px;
+  font-size: 24px;
+}
+
+.patient-sidebar-user {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.patient-sidebar-user strong {
+  overflow: hidden;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.patient-sidebar-user span {
+  color: #d4cadc;
+  font-size: 9px;
+}
+
+.patient-logout {
+  min-height: 34px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  color: #d7cbdc;
+  background: transparent;
+  font: inherit;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.patient-logout:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.patient-main {
+  width: min(100% - 256px, 1440px);
+  min-width: 0;
+  margin: 0 auto;
+  padding: 32px clamp(22px, 4vw, 58px) 56px;
+}
+
+.patient-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--patient-border);
+}
+
+.patient-topbar-eyebrow,
+.patient-section-kicker {
+  color: var(--patient-purple);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.patient-topbar h1 {
+  margin: 6px 0 0;
+  color: var(--patient-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 400;
+  letter-spacing: -0.7px;
+  line-height: 1.15;
+}
+
+.patient-topbar-logout {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid #e2d7e9;
+  border-radius: 999px;
+  color: var(--patient-purple);
+  background: #fff;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.patient-topbar-logout:hover {
+  background: #f7f2fa;
+}
+
+.patient-mobile-home {
+  display: none;
+}
+
+.patient-content {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.patient-booking-content {
+  max-width: 1160px;
+  margin: 24px auto 0;
+}
+
+.patient-booking-panel {
+  padding: 25px;
+}
+
+.patient-booking-panel > h2,
+.patient-booking-success h2 {
+  margin: 7px 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.patient-booking-panel > p:not(.patient-section-kicker),
+.patient-booking-success > p:not(.patient-section-kicker) {
+  color: var(--patient-muted);
+  font-size: 12px;
+}
+
+.patient-booking-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 13px;
+  margin-top: 21px;
+}
+
+.patient-booking-card {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  aspect-ratio: 1;
+  justify-items: start;
+  padding: 14px;
+  border: 1px solid var(--patient-border);
+  border-radius: 12px;
+  color: var(--patient-ink);
+  background: #fff;
+  text-align: left;
+  transition: border-color 150ms ease, transform 150ms ease, background 150ms ease;
+}
+
+.patient-specialty-image {
+  display: grid;
+  width: calc(100% + 28px);
+  min-height: 0;
+  place-items: center;
+  margin: -14px -14px 9px;
+  overflow: hidden;
+  border-radius: 11px 11px 8px 8px;
+  color: var(--patient-purple);
+  background: linear-gradient(140deg, #f3edf7, #e8dced);
+}
+
+.patient-specialty-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.patient-specialty-image svg {
+  width: 48px;
+  height: 48px;
+}
+
+.patient-booking-card:hover {
+  transform: translateY(-2px);
+  border-color: #c9b4d8;
+  background: #fcf9fd;
+}
+
+.patient-booking-card:focus-visible,
+.patient-booking-professional:focus-visible,
+.patient-booking-times button:focus-visible {
+  outline: 2px solid #ba9bd0;
+  outline-offset: 3px;
+}
+
+.patient-booking-card > strong {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.patient-specialty-action {
+  color: var(--patient-purple);
+  font-size: 10px;
+}
+
+.patient-specialty-packages {
+  margin: 21px 0 29px;
+}
+
+.patient-specialty-services {
+  margin-top: 27px;
+}
+
+.patient-specialty-section-heading {
+  margin-bottom: 13px;
+}
+
+.patient-specialty-section-heading h2 {
+  margin: 4px 0 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.patient-booking-package-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  gap: 13px;
+}
+
+.patient-booking-package {
+  overflow: hidden;
+  border: 1px solid var(--patient-border);
+  border-radius: 11px;
+  background: #fff;
+}
+
+.patient-booking-package-image {
+  display: grid;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  overflow: hidden;
+  color: var(--patient-purple);
+  background: linear-gradient(140deg, #f3edf7, #e8dced);
+}
+
+.patient-booking-package-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.patient-booking-package-image svg {
+  width: 43px;
+  height: 43px;
+}
+
+.patient-booking-package-copy {
+  display: grid;
+  gap: 6px;
+  padding: 13px;
+}
+
+.patient-booking-package-copy h3 {
+  margin: 0;
+  font-size: 12px;
+}
+
+.patient-booking-package-copy p {
+  margin: 0;
+  color: var(--patient-muted);
+  font-size: 10px;
+}
+
+.patient-booking-package-copy > span {
+  color: var(--patient-muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.patient-booking-package-copy > strong {
+  margin-top: 4px;
+  color: var(--patient-purple);
+  font-size: 12px;
+}
+
+.patient-text-button {
+  margin-bottom: 16px;
+  padding: 0;
+  border: 0;
+  color: var(--patient-purple);
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.patient-booking-service-list,
+.patient-booking-professional-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.patient-booking-service {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 17px;
+  border: 1px solid var(--patient-border);
+  border-radius: 11px;
+}
+
+.patient-booking-service h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.patient-booking-service p {
+  margin: 6px 0;
+  color: var(--patient-muted);
+  font-size: 11px;
+}
+
+.patient-booking-service small {
+  color: var(--patient-muted);
+  font-size: 10px;
+}
+
+.patient-booking-service-action {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+
+.patient-booking-service-action strong {
+  font-size: 12px;
+}
+
+.patient-booking-service-action .patient-primary-button {
+  min-height: 35px;
+  font-size: 10px;
+}
+
+.patient-booking-professional {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid var(--patient-border);
+  border-radius: 11px;
+  color: var(--patient-ink);
+  background: #fff;
+  text-align: left;
+}
+
+.patient-booking-professional:hover {
+  border-color: #c9b4d8;
+  background: #fcf9fd;
+}
+
+.patient-booking-professional-avatar {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--patient-purple);
+  background: var(--patient-lilac);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+}
+
+.patient-booking-professional-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.patient-booking-professional > span:nth-child(2) {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+}
+
+.patient-booking-professional strong {
+  font-size: 12px;
+}
+
+.patient-booking-professional small {
+  color: var(--patient-muted);
+  font-size: 10px;
+}
+
+.patient-booking-week-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 17px 0;
+}
+
+.patient-booking-week-heading h2 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.patient-booking-week-heading p {
+  margin: 5px 0 0;
+  color: var(--patient-muted);
+  font-size: 10px;
+}
+
+.patient-booking-week-heading > div:last-child {
+  display: flex;
+  gap: 7px;
+}
+
+.patient-booking-week-heading button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--patient-border);
+  border-radius: 50%;
+  color: var(--patient-purple);
+  background: #fff;
+  font-size: 19px;
+}
+
+.patient-booking-week-heading button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.patient-booking-date-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 12px;
+  scroll-snap-type: x proximity;
+  scrollbar-color: #b9a7c7 #f2edf5;
+  scrollbar-width: thin;
+}
+
+.patient-booking-date {
+  display: grid;
+  min-width: 78px;
+  min-height: 93px;
+  flex: 0 0 78px;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  border: 1px solid var(--patient-border);
+  border-radius: 10px;
+  color: var(--patient-ink);
+  background: #fff;
+  scroll-snap-align: start;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.patient-booking-date > span {
+  color: var(--patient-muted);
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.patient-booking-date > strong {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.patient-booking-date > small {
+  color: var(--patient-muted);
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.patient-booking-date:hover:not(:disabled),
+.patient-booking-date.is-selected {
+  border-color: var(--patient-purple);
+  color: #fff;
+  background: var(--patient-purple);
+}
+
+.patient-booking-date.is-selected > span,
+.patient-booking-date.is-selected > small,
+.patient-booking-date:hover:not(:disabled) > span,
+.patient-booking-date:hover:not(:disabled) > small {
+  color: #fff;
+}
+
+.patient-booking-date.is-unavailable,
+.patient-booking-date:disabled {
+  cursor: not-allowed;
+  border-color: #e3e0e5;
+  color: var(--patient-muted);
+  background: #f0eef2;
+}
+
+.patient-booking-date.is-unavailable > span,
+.patient-booking-date.is-unavailable > small,
+.patient-booking-date:disabled > span,
+.patient-booking-date:disabled > small {
+  color: var(--patient-muted);
+}
+
+.patient-booking-date.is-unavailable > strong,
+.patient-booking-date:disabled > strong {
+  color: var(--patient-muted);
+}
+
+.patient-booking-date:focus-visible,
+.patient-booking-week-heading button:focus-visible {
+  outline: 2px solid #9774b5;
+  outline-offset: 3px;
+}
+
+.patient-booking-selected-day {
+  min-height: 145px;
+  margin-top: 9px;
+  padding: 18px;
+  border: 1px solid var(--patient-border);
+  border-radius: 11px;
+  background: #fdfcfd;
+}
+
+.patient-booking-selected-day h3 {
+  margin: 0 0 14px;
+  color: var(--patient-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  font-weight: 400;
+  text-transform: capitalize;
+}
+
+.patient-booking-selected-day > p {
+  margin: 0;
+  color: var(--patient-muted);
+  font-size: 11px;
+}
+
+.patient-booking-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.patient-booking-times button {
+  min-width: 76px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid #e5d9ec;
+  border-radius: 7px;
+  color: var(--patient-purple);
+  background: #fff;
+  font: inherit;
+  font-size: 11px;
+}
+
+.patient-booking-times button:hover,
+.patient-booking-times button.is-selected {
+  border-color: var(--patient-purple);
+  color: #fff;
+  background: var(--patient-purple);
+}
+
+.patient-booking-success {
+  display: grid;
+  max-width: 620px;
+  justify-items: center;
+  gap: 9px;
+  margin: 35px auto;
+  padding: 35px 25px;
+  text-align: center;
+}
+
+.patient-booking-success > span {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #74529a;
+  font-size: 23px;
+}
+
+.patient-booking-success > strong {
+  margin: 5px 0 10px;
+  font-size: 12px;
+}
+
+.patient-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 28px 0 22px;
+  padding: 27px 30px;
+  overflow: hidden;
+  border: 1px solid #e8deee;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(216, 193, 231, 0.42), transparent 34%),
+    linear-gradient(110deg, #f8f3fa 0%, #f3ecf7 65%, #f7f1f8 100%);
+}
+
+.patient-welcome-kicker {
+  margin: 0 0 8px;
+  color: var(--patient-purple);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.patient-welcome h2 {
+  margin: 0;
+  color: var(--patient-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 400;
+}
+
+.patient-welcome > div > p:last-child {
+  margin: 8px 0 0;
+  color: var(--patient-muted);
+  font-size: 11px;
+}
+
+.patient-primary-button {
+  display: inline-flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 18px;
+  border: 1px solid #74529a;
+  border-radius: 999px;
+  color: #fff;
+  background: #74529a;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.patient-primary-button:hover:not(:disabled) {
+  background: #5e4178;
+  transform: translateY(-1px);
+}
+
+.patient-primary-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.patient-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.patient-stat-card {
+  position: relative;
+  display: grid;
+  min-height: 135px;
+  grid-template-columns: 38px 1fr;
+  align-content: center;
+  column-gap: 11px;
+  padding: 19px;
+  border: 1px solid var(--patient-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.patient-stat-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  grid-row: span 3;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--patient-purple);
+  background: var(--patient-lilac);
+  font-size: 19px;
+}
+
+.patient-stat-label {
+  align-self: end;
+  color: var(--patient-muted);
+  font-size: 10px;
+}
+
+.patient-stat-card strong {
+  margin-top: 4px;
+  color: var(--patient-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.patient-stat-card small {
+  margin-top: 3px;
+  color: var(--patient-muted);
+  font-size: 9px;
+}
+
+.patient-dashboard-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: 16px;
+  margin-bottom: 17px;
+}
+
+.patient-section-card,
+.patient-form-card {
+  border: 1px solid var(--patient-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.patient-section-card {
+  min-width: 0;
+  padding: 20px 21px;
+}
+
+.patient-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.patient-section-heading h2 {
+  margin: 4px 0 0;
+  color: var(--patient-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.patient-count {
+  display: grid;
+  min-width: 27px;
+  height: 27px;
+  place-items: center;
+  padding: 0 7px;
+  border-radius: 999px;
+  color: var(--patient-purple);
+  background: #f4eff7;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.patient-list {
+  display: grid;
+}
+
+.patient-appointment {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid #f1edf3;
+}
+
+.patient-appointment-date {
+  display: grid;
+  width: 45px;
+  flex: 0 0 auto;
+  gap: 3px;
+  color: var(--patient-purple);
+  text-align: center;
+}
+
+.patient-appointment-date span {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.patient-appointment-date small {
+  color: var(--patient-muted);
+  font-size: 9px;
+}
+
+.patient-appointment-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.patient-appointment-info h3 {
+  overflow: hidden;
+  margin: 0;
+  color: var(--patient-ink);
+  font-size: 11px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.patient-appointment-info p {
+  overflow: hidden;
+  margin: 4px 0 0;
+  color: var(--patient-muted);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.patient-status {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border-radius: 999px;
+  color: #775730;
+  background: #f8f0df;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.patient-status.is-completed {
+  color: #4b745d;
+  background: #eaf3ed;
+}
+
+.patient-status.is-confirmed {
+  color: #4b745d;
+  background: #eaf3ed;
+}
+
+.patient-status.is-cancelled {
+  color: #914e59;
+  background: #f7e9eb;
+}
+
+.patient-empty-state {
+  margin: 0;
+  padding: 23px 10px;
+  border-top: 1px solid #f1edf3;
+  color: var(--patient-muted);
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.patient-package-list {
+  display: grid;
+}
+
+.patient-package {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  border-top: 1px solid #f1edf3;
+}
+
+.patient-package-mark {
+  display: grid;
+  width: 33px;
+  height: 33px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--patient-purple);
+  background: var(--patient-lilac);
+  font-size: 17px;
+}
+
+.patient-package > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.patient-package h3 {
+  overflow: hidden;
+  margin: 0;
+  color: var(--patient-ink);
+  font-size: 10px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.patient-package p {
+  margin: 4px 0 0;
+  color: var(--patient-muted);
+  font-size: 9px;
+}
+
+.patient-package-status {
+  color: #4b745d;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.patient-package-note {
+  margin: 8px 0 0;
+  color: var(--patient-muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.patient-history-card {
+  margin-bottom: 12px;
+}
+
+.patient-form-card {
+  max-width: 850px;
+  margin: 29px auto;
+  padding: clamp(22px, 4vw, 36px);
+}
+
+.patient-form-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 26px;
+}
+
+.patient-form-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--patient-purple);
+  background: var(--patient-lilac);
+  font-size: 20px;
+}
+
+.patient-form-intro h2 {
+  margin: 5px 0 0;
+  color: var(--patient-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.patient-form-intro > div > p:last-child {
+  margin: 7px 0 0;
+  color: var(--patient-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.patient-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.patient-field {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  color: #51465d;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.patient-field-wide {
+  grid-column: 1 / -1;
+}
+
+.patient-field input {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #e4dfe8;
+  border-radius: 9px;
+  outline: none;
+  color: var(--patient-ink);
+  background: #fdfcfe;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.patient-field input:focus {
+  border-color: #9c7db7;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(116, 82, 154, 0.12);
+}
+
+.patient-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 23px;
+}
+
+.patient-secondary-button {
+  min-height: 43px;
+  margin-right: 9px;
+  padding: 0 16px;
+  border: 1px solid #e4dfe8;
+  border-radius: 999px;
+  color: #665673;
+  background: #fff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.patient-secondary-button:hover {
+  background: #f8f5fa;
+}
+
+.patient-profile-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+  margin: 0;
+  border-top: 1px solid var(--patient-border);
+}
+
+.patient-profile-detail {
+  min-width: 0;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--patient-border);
+}
+
+.patient-profile-detail.is-wide {
+  grid-column: 1 / -1;
+}
+
+.patient-profile-detail dt {
+  margin-bottom: 5px;
+  color: var(--patient-muted);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.patient-profile-detail dd {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: var(--patient-ink);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.patient-photo-editor {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 0 0 25px;
+  padding: 16px;
+  border: 1px solid var(--patient-border);
+  border-radius: 11px;
+  background: #fcfafc;
+}
+
+.patient-photo-controls {
+  display: grid;
+  justify-items: start;
+  gap: 7px;
+}
+
+.patient-photo-button,
+.patient-photo-remove {
+  border: 0;
+  color: var(--patient-purple);
+  background: transparent;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.patient-photo-button {
+  padding: 0;
+}
+
+.patient-photo-remove {
+  padding: 0;
+  color: #923d51;
+}
+
+.patient-photo-controls small {
+  color: var(--patient-muted);
+  font-size: 9px;
+}
+
+.patient-photo-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.patient-photo-input:focus-visible + .patient-photo-button,
+.patient-photo-button:focus-visible,
+.patient-photo-remove:focus-visible,
+.patient-secondary-button:focus-visible {
+  outline: 2px solid #9774b5;
+  outline-offset: 3px;
+}
+
+.patient-history-page {
+  max-width: 1000px;
+  margin: 24px auto 0;
+  padding: 21px;
+}
+
+.patient-password-form {
+  display: grid;
+  max-width: 480px;
+  gap: 17px;
+}
+
+.patient-alert,
+.patient-success,
+.patient-banner {
+  max-width: 1160px;
+  margin: 16px auto;
+  padding: 12px 15px;
+  border-radius: 9px;
+  font-size: 11px;
+}
+
+.patient-alert {
+  color: #923d51;
+  background: #fff0f2;
+}
+
+.patient-success {
+  color: #376348;
+  background: #eaf5ed;
+}
+
+.patient-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #65487b;
+  background: #f0e9f5;
+}
+
+.patient-banner button {
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font-size: 18px;
+}
+
+.patient-loading {
+  display: grid;
+  min-height: 100vh;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  --patient-purple: #74529a;
+  color: var(--patient-muted);
+  background: #fbf9fc;
+  font: 13px 'DM Sans', 'Segoe UI', sans-serif;
+}
+
+.patient-loading-mark {
+  color: var(--patient-purple);
+  font-size: 34px;
+}
+
+.patient-loading a {
+  color: var(--patient-purple);
+  font-size: 12px;
+}
+
+@media (max-width: 980px) {
+  .patient-main {
+    width: calc(100% - 230px);
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .patient-sidebar {
+    width: 230px;
+    flex-basis: 230px;
+  }
+
+  .patient-dashboard-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .patient-dashboard {
+    display: block;
+  }
+
+  .patient-sidebar {
+    position: fixed;
+    z-index: 20;
+    top: auto;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    width: auto;
+    height: auto;
+    flex-basis: auto;
+    padding: 7px;
+    border: 1px solid rgba(232, 222, 238, 0.9);
+    border-radius: 17px;
+    color: var(--patient-ink);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 8px 30px rgba(48, 34, 57, 0.18);
+    backdrop-filter: blur(14px);
+  }
+
+  .patient-brand {
+    display: none;
+  }
+
+  .patient-sidebar-label,
+  .patient-sidebar-footer {
+    display: none;
+  }
+
+  .patient-navigation {
+    display: flex;
+    justify-content: space-around;
+    gap: 2px;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+  }
+
+  .patient-navigation button {
+    min-width: 0;
+    min-height: 57px;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 2px;
+    border-radius: 11px;
+    color: #62596a;
+    font-size: 8px;
+    text-align: center;
+  }
+
+  .patient-navigation button > span:first-child {
+    width: auto;
+    color: #6a5d77;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .patient-navigation-label {
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .patient-navigation .patient-booking-nav {
+    margin: 0;
+    border: 0;
+    color: #74529a;
+    background: transparent;
+  }
+
+  .patient-booking-nav small {
+    display: none;
+  }
+
+  .patient-navigation button.is-active::before {
+    display: none;
+  }
+
+  .patient-navigation button.is-active {
+    color: #5e4178;
+    background: #f1eaf5;
+  }
+
+  .patient-main {
+    width: 100%;
+    padding: 21px 17px 115px;
+  }
+
+  .patient-topbar {
+    padding-bottom: 17px;
+  }
+
+  .patient-mobile-home {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 auto;
+    place-items: center;
+    margin-left: auto;
+    border-radius: 50%;
+    color: var(--patient-purple);
+    background: var(--patient-lilac);
+  }
+
+  .patient-mobile-home svg {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.15;
+  }
+
+  .patient-topbar-logout {
+    min-height: 34px;
+    padding: 0 8px;
+    font-size: 9px;
+  }
+
+  .patient-welcome {
+    align-items: flex-start;
+    margin-top: 19px;
+    padding: 22px 19px;
+  }
+
+  .patient-booking-content {
+    margin-top: 18px;
+  }
+
+  .patient-booking-panel {
+    padding: 18px;
+  }
+
+  .patient-booking-service {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px;
+  }
+
+  .patient-booking-service-action .patient-primary-button {
+    min-height: 33px;
+    padding: 0 12px;
+  }
+
+  .patient-welcome .patient-primary-button {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .patient-stats {
+    gap: 8px;
+  }
+
+  .patient-stat-card {
+    min-height: 118px;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 12px;
+  }
+
+  .patient-stat-icon {
+    width: 29px;
+    height: 29px;
+    grid-row: auto;
+    font-size: 16px;
+  }
+
+  .patient-stat-label {
+    font-size: 9px;
+  }
+
+  .patient-stat-card strong {
+    font-size: 22px;
+  }
+
+  .patient-stat-card small {
+    display: none;
+  }
+
+  .patient-section-card {
+    padding: 17px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .patient-topbar h1 {
+    font-size: 24px;
+  }
+
+  .patient-welcome {
+    display: block;
+  }
+
+  .patient-topbar-logout {
+    padding: 0 6px;
+    font-size: 8px;
+  }
+
+  .patient-booking-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .patient-booking-card {
+    min-height: 0;
+    padding: 13px;
+  }
+
+  .patient-specialty-image {
+    width: calc(100% + 26px);
+    margin: -13px -13px 8px;
+  }
+
+  .patient-booking-week-heading {
+    align-items: flex-start;
+  }
+
+  .patient-booking-date {
+    min-width: 70px;
+    flex-basis: 70px;
+  }
+
+  .patient-welcome .patient-primary-button {
+    margin-top: 16px;
+  }
+}
+
+@media (min-width: 1280px) {
+    .patient-sidebar {
+      width: 282px;
+      flex-basis: 282px;
+      padding-right: 20px;
+      padding-left: 20px;
+    }
+
+    .patient-brand strong {
+      font-size: 27px;
+    }
+
+    .patient-brand small {
+      font-size: 9px;
+    }
+
+    .patient-sidebar-label {
+      font-size: 10px;
+    }
+
+    .patient-navigation {
+      gap: 8px;
+    }
+
+    .patient-navigation button {
+      min-height: 53px;
+      gap: 14px;
+      font-size: 14px;
+    }
+
+    .patient-navigation button > span:first-child {
+      width: 22px;
+      font-size: 20px;
+    }
+
+    .patient-main {
+      width: min(calc(100% - 282px), 1680px);
+      padding: 42px clamp(36px, 4vw, 72px) 68px;
+    }
+
+    .patient-content,
+    .patient-booking-content {
+      max-width: 1400px;
+    }
+
+    .patient-topbar {
+      padding-bottom: 30px;
+    }
+
+    .patient-topbar-eyebrow,
+    .patient-section-kicker {
+      font-size: 11px;
+    }
+
+    .patient-topbar h1 {
+      font-size: clamp(34px, 2.5vw, 46px);
+    }
+
+    .patient-topbar-logout {
+      min-height: 44px;
+      padding: 0 17px;
+      font-size: 13px;
+    }
+
+    .patient-welcome {
+      margin: 34px 0 26px;
+      padding: 35px 40px;
+    }
+
+    .patient-welcome h2 {
+      font-size: clamp(30px, 2.6vw, 38px);
+    }
+
+    .patient-welcome > div > p:last-child {
+      font-size: 14px;
+    }
+
+    .patient-primary-button {
+      min-height: 50px;
+      padding: 0 23px;
+      font-size: 13px;
+    }
+
+    .patient-stat-card {
+      min-height: 158px;
+      grid-template-columns: 46px 1fr;
+      column-gap: 14px;
+      padding: 23px;
+    }
+
+    .patient-stat-icon {
+      width: 43px;
+      height: 43px;
+      font-size: 22px;
+    }
+
+    .patient-stat-label {
+      font-size: 13px;
+    }
+
+    .patient-stat-card strong {
+      font-size: 31px;
+    }
+
+    .patient-stat-card small {
+      font-size: 11px;
+    }
+
+    .patient-section-card {
+      padding: 27px;
+    }
+
+    .patient-section-heading h2 {
+      font-size: 24px;
+    }
+
+    .patient-appointment {
+      gap: 16px;
+      padding: 16px 0;
+    }
+
+    .patient-appointment-date {
+      width: 56px;
+    }
+
+    .patient-appointment-date span {
+      font-size: 13px;
+    }
+
+    .patient-appointment-date small,
+    .patient-appointment-info p {
+      font-size: 11px;
+    }
+
+    .patient-appointment-info h3 {
+      font-size: 14px;
+    }
+
+    .patient-status {
+      padding: 6px 10px;
+      font-size: 10px;
+    }
+
+    .patient-empty-state {
+      font-size: 12px;
+    }
+
+    .patient-booking-panel {
+      padding: 36px;
+    }
+
+    .patient-booking-panel > h2,
+    .patient-booking-success h2 {
+      font-size: 32px;
+    }
+
+    .patient-booking-panel > p:not(.patient-section-kicker),
+    .patient-booking-success > p:not(.patient-section-kicker) {
+      font-size: 14px;
+    }
+
+    .patient-booking-card-grid {
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .patient-booking-card {
+      padding: 18px;
+    }
+
+    .patient-specialty-image {
+      width: calc(100% + 36px);
+      margin: -18px -18px 12px;
+    }
+
+    .patient-specialty-image svg {
+      width: 58px;
+      height: 58px;
+    }
+
+    .patient-booking-card > strong {
+      font-size: 16px;
+    }
+
+    .patient-specialty-action {
+      font-size: 12px;
+    }
+
+    .patient-specialty-section-heading h2 {
+      font-size: 26px;
+    }
+
+    .patient-booking-package-grid {
+      gap: 18px;
+    }
+
+    .patient-booking-package-copy {
+      gap: 8px;
+      padding: 17px;
+    }
+
+    .patient-booking-package-copy h3,
+    .patient-booking-package-copy > strong {
+      font-size: 15px;
+    }
+
+    .patient-booking-package-copy p {
+      font-size: 12px;
+    }
+
+    .patient-booking-package-copy > span {
+      font-size: 11px;
+    }
+
+    .patient-booking-service {
+      padding: 22px;
+    }
+
+    .patient-booking-service h3 {
+      font-size: 16px;
+    }
+
+    .patient-booking-service p {
+      font-size: 13px;
+    }
+
+    .patient-booking-service small {
+      font-size: 12px;
+    }
+
+    .patient-booking-service-action strong {
+      font-size: 15px;
+    }
+
+    .patient-booking-week-heading h2 {
+      font-size: 29px;
+    }
+
+    .patient-booking-week-heading p {
+      font-size: 13px;
+    }
+
+    .patient-booking-week-heading button {
+      width: 44px;
+      height: 44px;
+    }
+
+    .patient-booking-date-strip {
+      gap: 10px;
+    }
+
+    .patient-booking-date {
+      min-width: 94px;
+      min-height: 112px;
+      flex-basis: 94px;
+    }
+
+    .patient-booking-date > span,
+    .patient-booking-date > small {
+      font-size: 12px;
+    }
+
+    .patient-booking-date > strong {
+      font-size: 29px;
+    }
+
+    .patient-booking-selected-day {
+      min-height: 165px;
+      padding: 25px;
+    }
+
+    .patient-booking-selected-day h3 {
+      font-size: 22px;
+    }
+
+    .patient-booking-selected-day > p {
+      font-size: 13px;
+    }
+
+    .patient-booking-times {
+      gap: 10px;
+    }
+
+    .patient-booking-times button {
+      min-width: 92px;
+      min-height: 43px;
+      font-size: 13px;
+    }
+
+    .patient-form-intro h2 {
+      font-size: 28px;
+    }
+
+    .patient-form-intro > div > p:last-child {
+      font-size: 13px;
+    }
+
+    .patient-field {
+      font-size: 13px;
+    }
+
+    .patient-field input {
+      min-height: 49px;
+      font-size: 13px;
+    }
+
+    .patient-profile-detail dt {
+      font-size: 11px;
+    }
+
+    .patient-profile-detail dd {
+      font-size: 13px;
+    }
+  }
+
+@media (max-width: 480px) {
+  .patient-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-stat-card {
+    min-height: auto;
+    grid-template-columns: 34px 1fr auto;
+    align-items: center;
+    gap: 0 10px;
+    padding: 12px;
+  }
+
+  .patient-stat-icon {
+    width: 32px;
+    height: 32px;
+    grid-row: span 2;
+  }
+
+  .patient-stat-label {
+    grid-column: 2;
+  }
+
+  .patient-stat-card strong {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+
+  .patient-appointment {
+    gap: 8px;
+  }
+
+  .patient-status {
+    padding: 4px 6px;
+    font-size: 7px;
+  }
+
+  .patient-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-field-wide {
+    grid-column: auto;
+  }
+
+  .patient-profile-details {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-profile-detail.is-wide {
+    grid-column: auto;
+  }
+}

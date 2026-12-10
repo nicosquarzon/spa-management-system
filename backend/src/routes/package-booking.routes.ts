@@ -4,6 +4,7 @@ import {
   deletePackageBooking,
   getPackageBooking,
   listPackageBookings,
+  listMyActivePackageBookings,
   updatePackageBooking,
 } from '../controllers/package-booking.controller.js';
 import { permissionCodes } from '../constants/permissions.js';
@@ -18,6 +19,7 @@ packageBookingRouter.get(
   requirePermission(permissionCodes.packageBookings.read),
   listPackageBookings,
 );
+packageBookingRouter.get('/mine', listMyActivePackageBookings);
 packageBookingRouter.get(
   '/:id',
   requirePermission(permissionCodes.packageBookings.read),

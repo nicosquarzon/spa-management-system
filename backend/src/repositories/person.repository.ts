@@ -11,6 +11,7 @@ type PersonData = Pick<
   | 'document_number'
   | 'address'
   | 'birth_date'
+  | 'profile_photo'
   | 'license_number'
   | 'person_type'
   | 'specialty_id'

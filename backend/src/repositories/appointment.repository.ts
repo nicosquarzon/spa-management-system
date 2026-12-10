@@ -7,6 +7,7 @@ import type { PersonType } from '../types/person.types.js';
 type AppointmentData = Pick<
   Prisma.AppointmentUncheckedCreateInput,
   | 'datetime'
+  | 'end_datetime'
   | 'status'
   | 'notes'
   | 'agreed_price'
@@ -65,19 +66,69 @@ const consumesSession = (appointment: {
 }) => appointment.package_booking_id != null && !isCancelledAppointment(appointment.status);
 
 export const appointmentRepository = {
-  findAll(patientId?: number) {
+  findAll(
+    scope: { patientId?: number; professionalId?: number } = {},
+    filters: {
+      from?: Date;
+      to?: Date;
+      status?: string;
+      service_id?: number;
+      patient_query?: string;
+    } = {},
+  ) {
+    const patientSearch = filters.patient_query
+      ?.split(/\s+/)
+      .filter(Boolean)
+      .map((term) => ({
+        OR: [
+          { document_number: { contains: term } },
+          { first_name: { contains: term } },
+          { last_name: { contains: term } },
+        ],
+      }));
+
     return prisma.appointment.findMany({
-      where: patientId === undefined ? undefined : { patient_id: patientId },
+      where: {
+        ...(scope.patientId === undefined ? {} : { patient_id: scope.patientId }),
+        ...(scope.professionalId === undefined
+          ? {}
+          : { professional_id: scope.professionalId }),
+        ...(filters.from === undefined && filters.to === undefined
+          ? {}
+          : {
+              datetime: {
+                ...(filters.from === undefined ? {} : { gte: filters.from }),
+                ...(filters.to === undefined ? {} : { lte: filters.to }),
+              },
+            }),
+        ...(filters.status === undefined ? {} : { status: filters.status }),
+        ...(filters.service_id === undefined ? {} : { service_id: filters.service_id }),
+        ...(patientSearch === undefined
+          ? {}
+          : {
+              patient: {
+                is: {
+                  AND: patientSearch,
+                },
+              },
+            }),
+      },
       orderBy: { datetime: 'asc' },
       include: appointmentInclude,
     });
   },
 
-  findById(id: number, patientId?: number) {
+  findById(
+    id: number,
+    scope: { patientId?: number; professionalId?: number } = {},
+  ) {
     return prisma.appointment.findFirst({
       where: {
         appointment_id: id,
-        ...(patientId === undefined ? {} : { patient_id: patientId }),
+        ...(scope.patientId === undefined ? {} : { patient_id: scope.patientId }),
+        ...(scope.professionalId === undefined
+          ? {}
+          : { professional_id: scope.professionalId }),
       },
       include: appointmentInclude,
     });
@@ -86,7 +137,7 @@ export const appointmentRepository = {
   findServicePrice(id: number) {
     return prisma.service.findUnique({
       where: { service_id: id },
-      select: { current_price: true },
+      select: { current_price: true, duration_minutes: true },
     });
   },
 
@@ -136,12 +187,160 @@ export const appointmentRepository = {
     });
   },
 
-  update(id: number, data: UpdateAppointmentData, patientId?: number) {
+  async createPatientBooking(data: {
+    datetime: Date;
+    professional_id: number;
+    patient_id: number;
+    service_id: number;
+    notes?: string | null;
+    agreed_price: number;
+  }) {
+    return prisma.$transaction(
+      async (transaction) => {
+        const service = await transaction.service.findUnique({
+          where: { service_id: data.service_id },
+          select: { duration_minutes: true },
+        });
+
+        if (!service) {
+          throw new HttpError(404, 'Servicio no encontrado');
+        }
+
+        const activeProfessional = await transaction.person.findFirst({
+          where: {
+            person_id: data.professional_id,
+            person_type: 'professional',
+            user: {
+              is: {
+                active: true,
+                group: { is: { active: true } },
+              },
+            },
+          },
+          select: { person_id: true },
+        });
+        if (!activeProfessional) {
+          throw new HttpError(404, 'Profesional no disponible');
+        }
+
+        const professionalService = await transaction.professional_Service.findUnique({
+          where: {
+            professional_id_service_id: {
+              professional_id: data.professional_id,
+              service_id: data.service_id,
+            },
+          },
+          include: {
+            professional: { select: { specialty_id: true } },
+            service: { select: { specialty_id: true } },
+          },
+        });
+        if (
+          !professionalService ||
+          professionalService.professional.specialty_id !== professionalService.service.specialty_id
+        ) {
+          throw new HttpError(403, 'El profesional no está asignado a este servicio');
+        }
+
+        const endDatetime = new Date(
+          data.datetime.getTime() + service.duration_minutes * 60_000,
+        );
+        const availability = await transaction.professionalAvailability.findFirst({
+          where: {
+            professional_id: data.professional_id,
+            starts_at: { lte: data.datetime },
+            ends_at: { gte: endDatetime },
+            OR: [{ service_id: null }, { service_id: data.service_id }],
+          },
+          orderBy: { starts_at: 'asc' },
+        });
+
+        if (
+          !availability ||
+          (data.datetime.getTime() - availability.starts_at.getTime()) % (30 * 60_000) !== 0
+        ) {
+          throw new HttpError(409, 'El horario ya no está disponible para ese servicio');
+        }
+
+        await transaction.$queryRaw`
+          SELECT availability_id
+          FROM ProfessionalAvailability
+          WHERE availability_id = ${availability.availability_id}
+          FOR UPDATE
+        `;
+
+        const currentAvailability = await transaction.professionalAvailability.findUnique({
+          where: { availability_id: availability.availability_id },
+        });
+
+        if (
+          !currentAvailability ||
+          currentAvailability.starts_at > data.datetime ||
+          currentAvailability.ends_at < endDatetime ||
+          (currentAvailability.service_id !== null &&
+            currentAvailability.service_id !== data.service_id)
+        ) {
+          throw new HttpError(409, 'El horario ya no está disponible para ese servicio');
+        }
+
+        const previousAppointments = await transaction.appointment.findMany({
+          where: {
+            professional_id: data.professional_id,
+            datetime: {
+              gte: new Date(data.datetime.getTime() - 8 * 60 * 60_000),
+              lt: endDatetime,
+            },
+            status: { not: 'CANCELLED' },
+          },
+          select: {
+            datetime: true,
+            end_datetime: true,
+            service: { select: { duration_minutes: true } },
+          },
+        });
+        const overlaps = previousAppointments.some((appointment) => {
+          const currentEnd =
+            appointment.end_datetime ??
+            new Date(
+              appointment.datetime.getTime() +
+                (appointment.service?.duration_minutes ?? 30) * 60_000,
+            );
+
+          return data.datetime < currentEnd && endDatetime > appointment.datetime;
+        });
+
+        if (overlaps) {
+          throw new HttpError(409, 'El horario acaba de ser reservado');
+        }
+
+        return transaction.appointment.create({
+          data: {
+            ...data,
+            datetime: data.datetime,
+            end_datetime: endDatetime,
+            status: 'PENDING',
+            package_booking_id: null,
+          },
+          include: appointmentInclude,
+        });
+      },
+      { isolationLevel: 'Serializable' },
+    );
+  },
+
+  update(
+    id: number,
+    data: UpdateAppointmentData,
+    scope: { patientId?: number; professionalId?: number } = {},
+  ) {
     return prisma.$transaction(async (transaction) => {
       const current = await transaction.appointment.findFirst({
         where: {
           appointment_id: id,
-          ...(patientId === undefined ? {} : { patient_id: patientId }),
+          ...(scope.patientId === undefined ? {} : { patient_id: scope.patientId }),
+          ...(scope.professionalId === undefined
+            ? {}
+            : { professional_id: scope.professionalId }),
         },
         select: {
           status: true,
@@ -190,7 +389,10 @@ export const appointmentRepository = {
       const updateResult = await transaction.appointment.updateMany({
         where: {
           appointment_id: id,
-          ...(patientId === undefined ? {} : { patient_id: patientId }),
+          ...(scope.patientId === undefined ? {} : { patient_id: scope.patientId }),
+          ...(scope.professionalId === undefined
+            ? {}
+            : { professional_id: scope.professionalId }),
           status: current.status,
           package_booking_id: current.package_booking_id,
         },
@@ -216,10 +418,15 @@ export const appointmentRepository = {
     });
   },
 
-  delete(id: number) {
+  delete(id: number, scope: { professionalId?: number } = {}) {
     return prisma.$transaction(async (transaction) => {
-      const appointment = await transaction.appointment.findUnique({
-        where: { appointment_id: id },
+      const appointment = await transaction.appointment.findFirst({
+        where: {
+          appointment_id: id,
+          ...(scope.professionalId === undefined
+            ? {}
+            : { professional_id: scope.professionalId }),
+        },
         select: {
           status: true,
           package_booking_id: true,
@@ -230,13 +437,21 @@ export const appointmentRepository = {
         throw new HttpError(404, 'Turno no encontrado');
       }
 
+      const deleteResult = await transaction.appointment.deleteMany({
+        where: {
+          appointment_id: id,
+          ...(scope.professionalId === undefined
+            ? {}
+            : { professional_id: scope.professionalId }),
+        },
+      });
+      if (deleteResult.count === 0) {
+        throw new HttpError(404, 'Turno no encontrado');
+      }
+
       if (consumesSession(appointment) && appointment.package_booking_id !== null) {
         await adjustRemainingSessions(transaction, appointment.package_booking_id, 'increment');
       }
-
-      await transaction.appointment.delete({
-        where: { appointment_id: id },
-      });
     });
   },
 };

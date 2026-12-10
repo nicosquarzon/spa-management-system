@@ -30,12 +30,14 @@ export type ServiceAvgAggregateOutputType = {
   service_id: number | null
   specialty_id: number | null
   current_price: runtime.Decimal | null
+  duration_minutes: number | null
 }
 
 export type ServiceSumAggregateOutputType = {
   service_id: number | null
   specialty_id: number | null
   current_price: runtime.Decimal | null
+  duration_minutes: number | null
 }
 
 export type ServiceMinAggregateOutputType = {
@@ -44,6 +46,7 @@ export type ServiceMinAggregateOutputType = {
   name: string | null
   description: string | null
   current_price: runtime.Decimal | null
+  duration_minutes: number | null
 }
 
 export type ServiceMaxAggregateOutputType = {
@@ -52,6 +55,7 @@ export type ServiceMaxAggregateOutputType = {
   name: string | null
   description: string | null
   current_price: runtime.Decimal | null
+  duration_minutes: number | null
 }
 
 export type ServiceCountAggregateOutputType = {
@@ -60,6 +64,7 @@ export type ServiceCountAggregateOutputType = {
   name: number
   description: number
   current_price: number
+  duration_minutes: number
   _all: number
 }
 
@@ -68,12 +73,14 @@ export type ServiceAvgAggregateInputType = {
   service_id?: true
   specialty_id?: true
   current_price?: true
+  duration_minutes?: true
 }
 
 export type ServiceSumAggregateInputType = {
   service_id?: true
   specialty_id?: true
   current_price?: true
+  duration_minutes?: true
 }
 
 export type ServiceMinAggregateInputType = {
@@ -82,6 +89,7 @@ export type ServiceMinAggregateInputType = {
   name?: true
   description?: true
   current_price?: true
+  duration_minutes?: true
 }
 
 export type ServiceMaxAggregateInputType = {
@@ -90,6 +98,7 @@ export type ServiceMaxAggregateInputType = {
   name?: true
   description?: true
   current_price?: true
+  duration_minutes?: true
 }
 
 export type ServiceCountAggregateInputType = {
@@ -98,6 +107,7 @@ export type ServiceCountAggregateInputType = {
   name?: true
   description?: true
   current_price?: true
+  duration_minutes?: true
   _all?: true
 }
 
@@ -193,6 +203,7 @@ export type ServiceGroupByOutputType = {
   name: string
   description: string | null
   current_price: runtime.Decimal
+  duration_minutes: number
   _count: ServiceCountAggregateOutputType | null
   _avg: ServiceAvgAggregateOutputType | null
   _sum: ServiceSumAggregateOutputType | null
@@ -224,8 +235,11 @@ export type ServiceWhereInput = {
   name?: Prisma.StringFilter<"Service"> | string
   description?: Prisma.StringNullableFilter<"Service"> | string | null
   current_price?: Prisma.DecimalFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFilter<"Service"> | number
   specialty?: Prisma.XOR<Prisma.SpecialtyScalarRelationFilter, Prisma.SpecialtyWhereInput>
   appointments?: Prisma.AppointmentListRelationFilter
+  availability?: Prisma.ProfessionalAvailabilityListRelationFilter
+  professionals?: Prisma.Professional_ServiceListRelationFilter
   packages?: Prisma.Package_ServiceListRelationFilter
 }
 
@@ -235,8 +249,11 @@ export type ServiceOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   current_price?: Prisma.SortOrder
+  duration_minutes?: Prisma.SortOrder
   specialty?: Prisma.SpecialtyOrderByWithRelationInput
   appointments?: Prisma.AppointmentOrderByRelationAggregateInput
+  availability?: Prisma.ProfessionalAvailabilityOrderByRelationAggregateInput
+  professionals?: Prisma.Professional_ServiceOrderByRelationAggregateInput
   packages?: Prisma.Package_ServiceOrderByRelationAggregateInput
   _relevance?: Prisma.ServiceOrderByRelevanceInput
 }
@@ -250,8 +267,11 @@ export type ServiceWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Service"> | string
   description?: Prisma.StringNullableFilter<"Service"> | string | null
   current_price?: Prisma.DecimalFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFilter<"Service"> | number
   specialty?: Prisma.XOR<Prisma.SpecialtyScalarRelationFilter, Prisma.SpecialtyWhereInput>
   appointments?: Prisma.AppointmentListRelationFilter
+  availability?: Prisma.ProfessionalAvailabilityListRelationFilter
+  professionals?: Prisma.Professional_ServiceListRelationFilter
   packages?: Prisma.Package_ServiceListRelationFilter
 }, "service_id">
 
@@ -261,6 +281,7 @@ export type ServiceOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   current_price?: Prisma.SortOrder
+  duration_minutes?: Prisma.SortOrder
   _count?: Prisma.ServiceCountOrderByAggregateInput
   _avg?: Prisma.ServiceAvgOrderByAggregateInput
   _max?: Prisma.ServiceMaxOrderByAggregateInput
@@ -277,14 +298,18 @@ export type ServiceScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Service"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
   current_price?: Prisma.DecimalWithAggregatesFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntWithAggregatesFilter<"Service"> | number
 }
 
 export type ServiceCreateInput = {
   name: string
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: number
   specialty: Prisma.SpecialtyCreateNestedOneWithoutServicesInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutServiceInput
+  availability?: Prisma.ProfessionalAvailabilityCreateNestedManyWithoutServiceInput
+  professionals?: Prisma.Professional_ServiceCreateNestedManyWithoutServiceInput
   packages?: Prisma.Package_ServiceCreateNestedManyWithoutServiceInput
 }
 
@@ -294,7 +319,10 @@ export type ServiceUncheckedCreateInput = {
   name: string
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: number
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutServiceInput
+  availability?: Prisma.ProfessionalAvailabilityUncheckedCreateNestedManyWithoutServiceInput
+  professionals?: Prisma.Professional_ServiceUncheckedCreateNestedManyWithoutServiceInput
   packages?: Prisma.Package_ServiceUncheckedCreateNestedManyWithoutServiceInput
 }
 
@@ -302,8 +330,11 @@ export type ServiceUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
   specialty?: Prisma.SpecialtyUpdateOneRequiredWithoutServicesNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutServiceNestedInput
+  availability?: Prisma.ProfessionalAvailabilityUpdateManyWithoutServiceNestedInput
+  professionals?: Prisma.Professional_ServiceUpdateManyWithoutServiceNestedInput
   packages?: Prisma.Package_ServiceUpdateManyWithoutServiceNestedInput
 }
 
@@ -313,7 +344,10 @@ export type ServiceUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutServiceNestedInput
+  availability?: Prisma.ProfessionalAvailabilityUncheckedUpdateManyWithoutServiceNestedInput
+  professionals?: Prisma.Professional_ServiceUncheckedUpdateManyWithoutServiceNestedInput
   packages?: Prisma.Package_ServiceUncheckedUpdateManyWithoutServiceNestedInput
 }
 
@@ -323,12 +357,14 @@ export type ServiceCreateManyInput = {
   name: string
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: number
 }
 
 export type ServiceUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ServiceUncheckedUpdateManyInput = {
@@ -337,6 +373,7 @@ export type ServiceUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ServiceListRelationFilter = {
@@ -361,12 +398,14 @@ export type ServiceCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   current_price?: Prisma.SortOrder
+  duration_minutes?: Prisma.SortOrder
 }
 
 export type ServiceAvgOrderByAggregateInput = {
   service_id?: Prisma.SortOrder
   specialty_id?: Prisma.SortOrder
   current_price?: Prisma.SortOrder
+  duration_minutes?: Prisma.SortOrder
 }
 
 export type ServiceMaxOrderByAggregateInput = {
@@ -375,6 +414,7 @@ export type ServiceMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   current_price?: Prisma.SortOrder
+  duration_minutes?: Prisma.SortOrder
 }
 
 export type ServiceMinOrderByAggregateInput = {
@@ -383,17 +423,24 @@ export type ServiceMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   current_price?: Prisma.SortOrder
+  duration_minutes?: Prisma.SortOrder
 }
 
 export type ServiceSumOrderByAggregateInput = {
   service_id?: Prisma.SortOrder
   specialty_id?: Prisma.SortOrder
   current_price?: Prisma.SortOrder
+  duration_minutes?: Prisma.SortOrder
 }
 
 export type ServiceScalarRelationFilter = {
   is?: Prisma.ServiceWhereInput
   isNot?: Prisma.ServiceWhereInput
+}
+
+export type ServiceNullableScalarRelationFilter = {
+  is?: Prisma.ServiceWhereInput | null
+  isNot?: Prisma.ServiceWhereInput | null
 }
 
 export type ServiceCreateNestedManyWithoutSpecialtyInput = {
@@ -466,19 +513,54 @@ export type ServiceCreateNestedOneWithoutAppointmentsInput = {
   connect?: Prisma.ServiceWhereUniqueInput
 }
 
-export type ServiceUpdateOneRequiredWithoutAppointmentsNestedInput = {
+export type ServiceUpdateOneWithoutAppointmentsNestedInput = {
   create?: Prisma.XOR<Prisma.ServiceCreateWithoutAppointmentsInput, Prisma.ServiceUncheckedCreateWithoutAppointmentsInput>
   connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutAppointmentsInput
   upsert?: Prisma.ServiceUpsertWithoutAppointmentsInput
+  disconnect?: Prisma.ServiceWhereInput | boolean
+  delete?: Prisma.ServiceWhereInput | boolean
   connect?: Prisma.ServiceWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutAppointmentsInput, Prisma.ServiceUpdateWithoutAppointmentsInput>, Prisma.ServiceUncheckedUpdateWithoutAppointmentsInput>
+}
+
+export type ServiceCreateNestedOneWithoutAvailabilityInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutAvailabilityInput, Prisma.ServiceUncheckedCreateWithoutAvailabilityInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutAvailabilityInput
+  connect?: Prisma.ServiceWhereUniqueInput
+}
+
+export type ServiceUpdateOneWithoutAvailabilityNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutAvailabilityInput, Prisma.ServiceUncheckedCreateWithoutAvailabilityInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutAvailabilityInput
+  upsert?: Prisma.ServiceUpsertWithoutAvailabilityInput
+  disconnect?: Prisma.ServiceWhereInput | boolean
+  delete?: Prisma.ServiceWhereInput | boolean
+  connect?: Prisma.ServiceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutAvailabilityInput, Prisma.ServiceUpdateWithoutAvailabilityInput>, Prisma.ServiceUncheckedUpdateWithoutAvailabilityInput>
+}
+
+export type ServiceCreateNestedOneWithoutProfessionalsInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutProfessionalsInput, Prisma.ServiceUncheckedCreateWithoutProfessionalsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutProfessionalsInput
+  connect?: Prisma.ServiceWhereUniqueInput
+}
+
+export type ServiceUpdateOneRequiredWithoutProfessionalsNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutProfessionalsInput, Prisma.ServiceUncheckedCreateWithoutProfessionalsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutProfessionalsInput
+  upsert?: Prisma.ServiceUpsertWithoutProfessionalsInput
+  connect?: Prisma.ServiceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutProfessionalsInput, Prisma.ServiceUpdateWithoutProfessionalsInput>, Prisma.ServiceUncheckedUpdateWithoutProfessionalsInput>
 }
 
 export type ServiceCreateWithoutSpecialtyInput = {
   name: string
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: number
   appointments?: Prisma.AppointmentCreateNestedManyWithoutServiceInput
+  availability?: Prisma.ProfessionalAvailabilityCreateNestedManyWithoutServiceInput
+  professionals?: Prisma.Professional_ServiceCreateNestedManyWithoutServiceInput
   packages?: Prisma.Package_ServiceCreateNestedManyWithoutServiceInput
 }
 
@@ -487,7 +569,10 @@ export type ServiceUncheckedCreateWithoutSpecialtyInput = {
   name: string
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: number
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutServiceInput
+  availability?: Prisma.ProfessionalAvailabilityUncheckedCreateNestedManyWithoutServiceInput
+  professionals?: Prisma.Professional_ServiceUncheckedCreateNestedManyWithoutServiceInput
   packages?: Prisma.Package_ServiceUncheckedCreateNestedManyWithoutServiceInput
 }
 
@@ -526,14 +611,18 @@ export type ServiceScalarWhereInput = {
   name?: Prisma.StringFilter<"Service"> | string
   description?: Prisma.StringNullableFilter<"Service"> | string | null
   current_price?: Prisma.DecimalFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFilter<"Service"> | number
 }
 
 export type ServiceCreateWithoutPackagesInput = {
   name: string
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: number
   specialty: Prisma.SpecialtyCreateNestedOneWithoutServicesInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutServiceInput
+  availability?: Prisma.ProfessionalAvailabilityCreateNestedManyWithoutServiceInput
+  professionals?: Prisma.Professional_ServiceCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceUncheckedCreateWithoutPackagesInput = {
@@ -542,7 +631,10 @@ export type ServiceUncheckedCreateWithoutPackagesInput = {
   name: string
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: number
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutServiceInput
+  availability?: Prisma.ProfessionalAvailabilityUncheckedCreateNestedManyWithoutServiceInput
+  professionals?: Prisma.Professional_ServiceUncheckedCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceCreateOrConnectWithoutPackagesInput = {
@@ -565,8 +657,11 @@ export type ServiceUpdateWithoutPackagesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
   specialty?: Prisma.SpecialtyUpdateOneRequiredWithoutServicesNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutServiceNestedInput
+  availability?: Prisma.ProfessionalAvailabilityUpdateManyWithoutServiceNestedInput
+  professionals?: Prisma.Professional_ServiceUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutPackagesInput = {
@@ -575,14 +670,20 @@ export type ServiceUncheckedUpdateWithoutPackagesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutServiceNestedInput
+  availability?: Prisma.ProfessionalAvailabilityUncheckedUpdateManyWithoutServiceNestedInput
+  professionals?: Prisma.Professional_ServiceUncheckedUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceCreateWithoutAppointmentsInput = {
   name: string
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: number
   specialty: Prisma.SpecialtyCreateNestedOneWithoutServicesInput
+  availability?: Prisma.ProfessionalAvailabilityCreateNestedManyWithoutServiceInput
+  professionals?: Prisma.Professional_ServiceCreateNestedManyWithoutServiceInput
   packages?: Prisma.Package_ServiceCreateNestedManyWithoutServiceInput
 }
 
@@ -592,6 +693,9 @@ export type ServiceUncheckedCreateWithoutAppointmentsInput = {
   name: string
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: number
+  availability?: Prisma.ProfessionalAvailabilityUncheckedCreateNestedManyWithoutServiceInput
+  professionals?: Prisma.Professional_ServiceUncheckedCreateNestedManyWithoutServiceInput
   packages?: Prisma.Package_ServiceUncheckedCreateNestedManyWithoutServiceInput
 }
 
@@ -615,7 +719,10 @@ export type ServiceUpdateWithoutAppointmentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
   specialty?: Prisma.SpecialtyUpdateOneRequiredWithoutServicesNestedInput
+  availability?: Prisma.ProfessionalAvailabilityUpdateManyWithoutServiceNestedInput
+  professionals?: Prisma.Professional_ServiceUpdateManyWithoutServiceNestedInput
   packages?: Prisma.Package_ServiceUpdateManyWithoutServiceNestedInput
 }
 
@@ -625,6 +732,133 @@ export type ServiceUncheckedUpdateWithoutAppointmentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  availability?: Prisma.ProfessionalAvailabilityUncheckedUpdateManyWithoutServiceNestedInput
+  professionals?: Prisma.Professional_ServiceUncheckedUpdateManyWithoutServiceNestedInput
+  packages?: Prisma.Package_ServiceUncheckedUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceCreateWithoutAvailabilityInput = {
+  name: string
+  description?: string | null
+  current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: number
+  specialty: Prisma.SpecialtyCreateNestedOneWithoutServicesInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutServiceInput
+  professionals?: Prisma.Professional_ServiceCreateNestedManyWithoutServiceInput
+  packages?: Prisma.Package_ServiceCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceUncheckedCreateWithoutAvailabilityInput = {
+  service_id?: number
+  specialty_id: number
+  name: string
+  description?: string | null
+  current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: number
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutServiceInput
+  professionals?: Prisma.Professional_ServiceUncheckedCreateNestedManyWithoutServiceInput
+  packages?: Prisma.Package_ServiceUncheckedCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceCreateOrConnectWithoutAvailabilityInput = {
+  where: Prisma.ServiceWhereUniqueInput
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutAvailabilityInput, Prisma.ServiceUncheckedCreateWithoutAvailabilityInput>
+}
+
+export type ServiceUpsertWithoutAvailabilityInput = {
+  update: Prisma.XOR<Prisma.ServiceUpdateWithoutAvailabilityInput, Prisma.ServiceUncheckedUpdateWithoutAvailabilityInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutAvailabilityInput, Prisma.ServiceUncheckedCreateWithoutAvailabilityInput>
+  where?: Prisma.ServiceWhereInput
+}
+
+export type ServiceUpdateToOneWithWhereWithoutAvailabilityInput = {
+  where?: Prisma.ServiceWhereInput
+  data: Prisma.XOR<Prisma.ServiceUpdateWithoutAvailabilityInput, Prisma.ServiceUncheckedUpdateWithoutAvailabilityInput>
+}
+
+export type ServiceUpdateWithoutAvailabilityInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  specialty?: Prisma.SpecialtyUpdateOneRequiredWithoutServicesNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutServiceNestedInput
+  professionals?: Prisma.Professional_ServiceUpdateManyWithoutServiceNestedInput
+  packages?: Prisma.Package_ServiceUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceUncheckedUpdateWithoutAvailabilityInput = {
+  service_id?: Prisma.IntFieldUpdateOperationsInput | number
+  specialty_id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutServiceNestedInput
+  professionals?: Prisma.Professional_ServiceUncheckedUpdateManyWithoutServiceNestedInput
+  packages?: Prisma.Package_ServiceUncheckedUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceCreateWithoutProfessionalsInput = {
+  name: string
+  description?: string | null
+  current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: number
+  specialty: Prisma.SpecialtyCreateNestedOneWithoutServicesInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutServiceInput
+  availability?: Prisma.ProfessionalAvailabilityCreateNestedManyWithoutServiceInput
+  packages?: Prisma.Package_ServiceCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceUncheckedCreateWithoutProfessionalsInput = {
+  service_id?: number
+  specialty_id: number
+  name: string
+  description?: string | null
+  current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: number
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutServiceInput
+  availability?: Prisma.ProfessionalAvailabilityUncheckedCreateNestedManyWithoutServiceInput
+  packages?: Prisma.Package_ServiceUncheckedCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceCreateOrConnectWithoutProfessionalsInput = {
+  where: Prisma.ServiceWhereUniqueInput
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutProfessionalsInput, Prisma.ServiceUncheckedCreateWithoutProfessionalsInput>
+}
+
+export type ServiceUpsertWithoutProfessionalsInput = {
+  update: Prisma.XOR<Prisma.ServiceUpdateWithoutProfessionalsInput, Prisma.ServiceUncheckedUpdateWithoutProfessionalsInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutProfessionalsInput, Prisma.ServiceUncheckedCreateWithoutProfessionalsInput>
+  where?: Prisma.ServiceWhereInput
+}
+
+export type ServiceUpdateToOneWithWhereWithoutProfessionalsInput = {
+  where?: Prisma.ServiceWhereInput
+  data: Prisma.XOR<Prisma.ServiceUpdateWithoutProfessionalsInput, Prisma.ServiceUncheckedUpdateWithoutProfessionalsInput>
+}
+
+export type ServiceUpdateWithoutProfessionalsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  specialty?: Prisma.SpecialtyUpdateOneRequiredWithoutServicesNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutServiceNestedInput
+  availability?: Prisma.ProfessionalAvailabilityUpdateManyWithoutServiceNestedInput
+  packages?: Prisma.Package_ServiceUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceUncheckedUpdateWithoutProfessionalsInput = {
+  service_id?: Prisma.IntFieldUpdateOperationsInput | number
+  specialty_id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutServiceNestedInput
+  availability?: Prisma.ProfessionalAvailabilityUncheckedUpdateManyWithoutServiceNestedInput
   packages?: Prisma.Package_ServiceUncheckedUpdateManyWithoutServiceNestedInput
 }
 
@@ -633,13 +867,17 @@ export type ServiceCreateManySpecialtyInput = {
   name: string
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: number
 }
 
 export type ServiceUpdateWithoutSpecialtyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
   appointments?: Prisma.AppointmentUpdateManyWithoutServiceNestedInput
+  availability?: Prisma.ProfessionalAvailabilityUpdateManyWithoutServiceNestedInput
+  professionals?: Prisma.Professional_ServiceUpdateManyWithoutServiceNestedInput
   packages?: Prisma.Package_ServiceUpdateManyWithoutServiceNestedInput
 }
 
@@ -648,7 +886,10 @@ export type ServiceUncheckedUpdateWithoutSpecialtyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutServiceNestedInput
+  availability?: Prisma.ProfessionalAvailabilityUncheckedUpdateManyWithoutServiceNestedInput
+  professionals?: Prisma.Professional_ServiceUncheckedUpdateManyWithoutServiceNestedInput
   packages?: Prisma.Package_ServiceUncheckedUpdateManyWithoutServiceNestedInput
 }
 
@@ -657,6 +898,7 @@ export type ServiceUncheckedUpdateManyWithoutSpecialtyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -666,11 +908,15 @@ export type ServiceUncheckedUpdateManyWithoutSpecialtyInput = {
 
 export type ServiceCountOutputType = {
   appointments: number
+  availability: number
+  professionals: number
   packages: number
 }
 
 export type ServiceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   appointments?: boolean | ServiceCountOutputTypeCountAppointmentsArgs
+  availability?: boolean | ServiceCountOutputTypeCountAvailabilityArgs
+  professionals?: boolean | ServiceCountOutputTypeCountProfessionalsArgs
   packages?: boolean | ServiceCountOutputTypeCountPackagesArgs
 }
 
@@ -694,6 +940,20 @@ export type ServiceCountOutputTypeCountAppointmentsArgs<ExtArgs extends runtime.
 /**
  * ServiceCountOutputType without action
  */
+export type ServiceCountOutputTypeCountAvailabilityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProfessionalAvailabilityWhereInput
+}
+
+/**
+ * ServiceCountOutputType without action
+ */
+export type ServiceCountOutputTypeCountProfessionalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.Professional_ServiceWhereInput
+}
+
+/**
+ * ServiceCountOutputType without action
+ */
 export type ServiceCountOutputTypeCountPackagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.Package_ServiceWhereInput
 }
@@ -705,8 +965,11 @@ export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name?: boolean
   description?: boolean
   current_price?: boolean
+  duration_minutes?: boolean
   specialty?: boolean | Prisma.SpecialtyDefaultArgs<ExtArgs>
   appointments?: boolean | Prisma.Service$appointmentsArgs<ExtArgs>
+  availability?: boolean | Prisma.Service$availabilityArgs<ExtArgs>
+  professionals?: boolean | Prisma.Service$professionalsArgs<ExtArgs>
   packages?: boolean | Prisma.Service$packagesArgs<ExtArgs>
   _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["service"]>
@@ -719,12 +982,15 @@ export type ServiceSelectScalar = {
   name?: boolean
   description?: boolean
   current_price?: boolean
+  duration_minutes?: boolean
 }
 
-export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"service_id" | "specialty_id" | "name" | "description" | "current_price", ExtArgs["result"]["service"]>
+export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"service_id" | "specialty_id" | "name" | "description" | "current_price" | "duration_minutes", ExtArgs["result"]["service"]>
 export type ServiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   specialty?: boolean | Prisma.SpecialtyDefaultArgs<ExtArgs>
   appointments?: boolean | Prisma.Service$appointmentsArgs<ExtArgs>
+  availability?: boolean | Prisma.Service$availabilityArgs<ExtArgs>
+  professionals?: boolean | Prisma.Service$professionalsArgs<ExtArgs>
   packages?: boolean | Prisma.Service$packagesArgs<ExtArgs>
   _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -734,6 +1000,8 @@ export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     specialty: Prisma.$SpecialtyPayload<ExtArgs>
     appointments: Prisma.$AppointmentPayload<ExtArgs>[]
+    availability: Prisma.$ProfessionalAvailabilityPayload<ExtArgs>[]
+    professionals: Prisma.$Professional_ServicePayload<ExtArgs>[]
     packages: Prisma.$Package_ServicePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -742,6 +1010,7 @@ export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     name: string
     description: string | null
     current_price: runtime.Decimal
+    duration_minutes: number
   }, ExtArgs["result"]["service"]>
   composites: {}
 }
@@ -1084,6 +1353,8 @@ export interface Prisma__ServiceClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   specialty<T extends Prisma.SpecialtyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SpecialtyDefaultArgs<ExtArgs>>): Prisma.Prisma__SpecialtyClient<runtime.Types.Result.GetResult<Prisma.$SpecialtyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   appointments<T extends Prisma.Service$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  availability<T extends Prisma.Service$availabilityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$availabilityArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProfessionalAvailabilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  professionals<T extends Prisma.Service$professionalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$professionalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$Professional_ServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   packages<T extends Prisma.Service$packagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$packagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$Package_ServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1119,6 +1390,7 @@ export interface ServiceFieldRefs {
   readonly name: Prisma.FieldRef<"Service", 'String'>
   readonly description: Prisma.FieldRef<"Service", 'String'>
   readonly current_price: Prisma.FieldRef<"Service", 'Decimal'>
+  readonly duration_minutes: Prisma.FieldRef<"Service", 'Int'>
 }
     
 
@@ -1488,6 +1760,54 @@ export type Service$appointmentsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.AppointmentScalarFieldEnum | Prisma.AppointmentScalarFieldEnum[]
+}
+
+/**
+ * Service.availability
+ */
+export type Service$availabilityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProfessionalAvailability
+   */
+  select?: Prisma.ProfessionalAvailabilitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProfessionalAvailability
+   */
+  omit?: Prisma.ProfessionalAvailabilityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProfessionalAvailabilityInclude<ExtArgs> | null
+  where?: Prisma.ProfessionalAvailabilityWhereInput
+  orderBy?: Prisma.ProfessionalAvailabilityOrderByWithRelationInput | Prisma.ProfessionalAvailabilityOrderByWithRelationInput[]
+  cursor?: Prisma.ProfessionalAvailabilityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProfessionalAvailabilityScalarFieldEnum | Prisma.ProfessionalAvailabilityScalarFieldEnum[]
+}
+
+/**
+ * Service.professionals
+ */
+export type Service$professionalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Professional_Service
+   */
+  select?: Prisma.Professional_ServiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Professional_Service
+   */
+  omit?: Prisma.Professional_ServiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.Professional_ServiceInclude<ExtArgs> | null
+  where?: Prisma.Professional_ServiceWhereInput
+  orderBy?: Prisma.Professional_ServiceOrderByWithRelationInput | Prisma.Professional_ServiceOrderByWithRelationInput[]
+  cursor?: Prisma.Professional_ServiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Professional_ServiceScalarFieldEnum | Prisma.Professional_ServiceScalarFieldEnum[]
 }
 
 /**

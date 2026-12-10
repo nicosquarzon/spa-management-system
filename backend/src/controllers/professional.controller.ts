@@ -5,6 +5,7 @@ import {
   updateProfessionalSchema,
 } from '../schemas/person.schema.js';
 import { personService } from '../services/person.service.js';
+import { requireProfessionalId } from '../lib/professional-access.js';
 
 export const listProfessionals = async (_req: Request, res: Response) => {
   res.json(await personService.findAll('professional'));
@@ -13,6 +14,11 @@ export const listProfessionals = async (_req: Request, res: Response) => {
 export const getProfessional = async (req: Request, res: Response) => {
   const { id } = personIdSchema.parse(req.params);
   res.json(await personService.findById(id, 'professional'));
+};
+
+export const getMyProfessionalProfile = async (req: Request, res: Response) => {
+  const professionalId = requireProfessionalId(req.auth);
+  res.json(await personService.findById(professionalId, 'professional'));
 };
 
 export const createProfessional = async (req: Request, res: Response) => {

@@ -47,6 +47,7 @@ model Specialty {
   specialty_id Int     @id @default(autoincrement())
   name         String  @unique
   description  String? @db.Text
+  image_url    String? @db.VarChar(2048)
 
   people   Person[]
   services Service[]
@@ -63,6 +64,7 @@ model Person {
   document_number String   @unique
   address         String
   birth_date      DateTime @db.Date
+  profile_photo   String?  @db.LongText
   license_number  String?
   person_type     String
   specialty_id    Int?
@@ -70,8 +72,10 @@ model Person {
   specialty Specialty? @relation(fields: [specialty_id], references: [specialty_id])
 
   user                      User?
-  patient_appointments      Appointment[]    @relation("PatientAppointments")
-  professional_appointments Appointment[]    @relation("ProfessionalAppointments")
+  patient_appointments      Appointment[]              @relation("PatientAppointments")
+  professional_appointments Appointment[]              @relation("ProfessionalAppointments")
+  professional_availability ProfessionalAvailability[]
+  professional_services     Professional_Service[]
   package_bookings          PackageBooking[]
 
   @@map("Person")
@@ -94,14 +98,17 @@ model User {
 }
 
 model Service {
-  service_id    Int     @id @default(autoincrement())
-  specialty_id  Int
-  name          String
-  description   String? @db.Text
-  current_price Decimal @db.Decimal(10, 2)
+  service_id       Int     @id @default(autoincrement())
+  specialty_id     Int
+  name             String
+  description      String? @db.Text
+  current_price    Decimal @db.Decimal(10, 2)
+  duration_minutes Int     @default(30)
 
-  specialty    Specialty         @relation(fields: [specialty_id], references: [specialty_id])
+  specialty    Specialty                  @relation(fields: [specialty_id], references: [specialty_id])
   appointments Appointment[]
+  availability ProfessionalAvailability[]
+  professionals Professional_Service[]
   packages     Package_Service[]
 
   @@map("Service")
@@ -113,6 +120,7 @@ model Package {
   description   String? @db.Text
   current_price Decimal @db.Decimal(10, 2)
   session_count Int
+  image_url     String? @db.VarChar(2048)
 
   services Package_Service[]
   bookings PackageBooking[]
@@ -150,25 +158,56 @@ model PackageBooking {
 }
 
 model Appointment {
-  appointment_id     Int      @id @default(autoincrement())
+  appointment_id     Int       @id @default(autoincrement())
   datetime           DateTime
+  end_datetime       DateTime? @db.DateTime(3)
   status             String
-  notes              String?  @db.Text
-  agreed_price       Decimal? @db.Decimal(10, 2)
+  notes              String?   @db.Text
+  agreed_price       Decimal?  @db.Decimal(10, 2)
   patient_id         Int?
   professional_id    Int
-  service_id         Int
+  service_id         Int?
   package_booking_id Int?
 
   patient         Person?         @relation("PatientAppointments", fields: [patient_id], references: [person_id])
   professional    Person          @relation("ProfessionalAppointments", fields: [professional_id], references: [person_id])
-  service         Service         @relation(fields: [service_id], references: [service_id])
+  service         Service?        @relation(fields: [service_id], references: [service_id])
   package_booking PackageBooking? @relation(fields: [package_booking_id], references: [booking_id])
 
   resolution Resolution?
   payments   Payment[]
 
+  @@index([professional_id, datetime])
+  @@index([patient_id, datetime])
   @@map("Appointment")
+}
+
+model ProfessionalAvailability {
+  availability_id Int      @id @default(autoincrement())
+  starts_at       DateTime @db.DateTime(3)
+  ends_at         DateTime @db.DateTime(3)
+  professional_id Int
+  service_id      Int?
+
+  professional Person   @relation(fields: [professional_id], references: [person_id], onDelete: Cascade)
+  service      Service? @relation(fields: [service_id], references: [service_id], onDelete: Cascade)
+
+  @@index([professional_id, starts_at, ends_at])
+  @@index([service_id])
+  @@map("ProfessionalAvailability")
+}
+
+model Professional_Service {
+  professional_id Int
+  service_id      Int
+  created_at      DateTime @default(now())
+
+  professional Person  @relation(fields: [professional_id], references: [person_id], onDelete: Cascade)
+  service      Service @relation(fields: [service_id], references: [service_id], onDelete: Cascade)
+
+  @@id([professional_id, service_id])
+  @@index([service_id])
+  @@map("Professional_Service")
 }
 
 model Resolution {

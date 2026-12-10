@@ -6,7 +6,7 @@
 /*
  * This file should be your main import to use Prisma-related types and utilities in a browser. 
  * Use it to get access to models, enums, and input types.
- * 
+ *
  * This file does not contain a `PrismaClient` class, nor several other helpers that are intended as server-side only.
  * See `client.ts` for the standard, server-side entry point.
  *
@@ -69,9 +69,19 @@ export type Package_Service = Prisma.Package_ServiceModel
 export type PackageBooking = Prisma.PackageBookingModel
 /**
  * Model Appointment
- * 
+ *
  */
 export type Appointment = Prisma.AppointmentModel
+/**
+ * Model ProfessionalAvailability
+ *
+ */
+export type ProfessionalAvailability = Prisma.ProfessionalAvailabilityModel
+/**
+ * Model Professional_Service
+ *
+ */
+export type Professional_Service = Prisma.Professional_ServiceModel
 /**
  * Model Resolution
  * 

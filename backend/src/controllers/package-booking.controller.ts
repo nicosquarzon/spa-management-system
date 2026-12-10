@@ -1,4 +1,5 @@
 import type { Request, Response } from 'express';
+import { HttpError } from '../lib/http-error.js';
 import {
   createPackageBookingSchema,
   packageBookingIdSchema,
@@ -8,6 +9,14 @@ import { packageBookingService } from '../services/package-booking.service.js';
 
 export const listPackageBookings = async (_req: Request, res: Response) => {
   res.json(await packageBookingService.findAll());
+};
+
+export const listMyActivePackageBookings = async (req: Request, res: Response) => {
+  if (req.auth?.personType !== 'patient' || req.auth.personId === null) {
+    throw new HttpError(403, 'Esta consulta está disponible solo para pacientes');
+  }
+
+  res.json(await packageBookingService.findActiveForPatient(req.auth.personId));
 };
 
 export const getPackageBooking = async (req: Request, res: Response) => {

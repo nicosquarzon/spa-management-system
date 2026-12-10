@@ -6,6 +6,7 @@ import { hashPassword, verifyPassword } from '../lib/password.js';
 import { authRepository } from '../repositories/auth.repository.js';
 import type { z } from 'zod';
 import type {
+  changePasswordSchema,
   googleRegisterSchema,
   registerSchema,
 } from '../schemas/auth.schema.js';
@@ -17,7 +18,12 @@ const createSession = (user: {
   user_id: number;
   username: string;
   group_id: number;
-  person?: { first_name: string; last_name: string } | null;
+  group: { name: string };
+  person?: {
+    person_type: string;
+    first_name: string;
+    last_name: string;
+  } | null;
 }) => {
   const displayName = [user.person?.first_name, user.person?.last_name]
     .filter(Boolean)
@@ -33,6 +39,8 @@ const createSession = (user: {
       username: user.username,
       displayName: displayName || user.username,
       group_id: user.group_id,
+      person_type: user.person?.person_type ?? null,
+      group_name: user.group.name,
     },
   };
 };
@@ -86,6 +94,23 @@ export const authService = {
     }
 
     return createSession(user);
+  },
+
+  async changePassword(
+    userId: number,
+    data: z.infer<typeof changePasswordSchema>,
+  ) {
+    const user = await authRepository.findPasswordByUserId(userId);
+
+    if (!user || !(await verifyPassword(data.current_password, user.password))) {
+      throw new HttpError(400, 'La contraseña actual no es correcta');
+    }
+
+    if (data.current_password === data.new_password) {
+      throw new HttpError(400, 'La nueva contraseña debe ser diferente');
+    }
+
+    await authRepository.updatePassword(userId, await hashPassword(data.new_password));
   },
 
   async loginWithGoogle(credential: string) {

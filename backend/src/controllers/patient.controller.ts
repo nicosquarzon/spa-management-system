@@ -5,19 +5,10 @@ import {
   updatePatientSchema,
 } from '../schemas/person.schema.js';
 import { HttpError } from '../lib/http-error.js';
+import { authenticatedPatientId } from '../lib/patient-access.js';
 import { personService } from '../services/person.service.js';
 
-const ownPatientId = (req: Request) => {
-  if (req.auth?.groupName !== 'Patient') {
-    return null;
-  }
-
-  if (req.auth.personType !== 'patient' || req.auth.personId === null) {
-    throw new HttpError(403, 'La cuenta no tiene un perfil de paciente');
-  }
-
-  return req.auth.personId;
-};
+const ownPatientId = (req: Request) => authenticatedPatientId(req.auth);
 
 const requireOwnPatient = (req: Request, personId: number) => {
   const patientId = ownPatientId(req);

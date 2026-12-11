@@ -31,6 +31,16 @@ const appointmentInclude = {
       package: true,
     },
   },
+  payments: {
+    where: { payment_method: 'MERCADOPAGO' },
+    select: {
+      payment_id: true,
+      amount: true,
+      type: true,
+      status: true,
+      checkout_url: true,
+    },
+  },
 } satisfies Prisma.AppointmentInclude;
 
 const adjustRemainingSessions = async (

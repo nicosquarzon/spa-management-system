@@ -9,6 +9,7 @@ import { authenticatedPatientId } from '../lib/patient-access.js';
 import { personService } from '../services/person.service.js';
 
 const ownPatientId = (req: Request) => authenticatedPatientId(req.auth);
+const isAdministrator = (req: Request) => /admin|administrador/i.test(req.auth?.groupName ?? '');
 
 const requireOwnPatient = (req: Request, personId: number) => {
   const patientId = ownPatientId(req);
@@ -22,17 +23,17 @@ export const listPatients = async (req: Request, res: Response) => {
   const patientId = ownPatientId(req);
 
   if (patientId !== null) {
-    res.json([await personService.findById(patientId, 'patient')]);
+    res.json([await personService.findById(patientId, 'patient', isAdministrator(req))]);
     return;
   }
 
-  res.json(await personService.findAll('patient'));
+  res.json(await personService.findAll('patient', isAdministrator(req)));
 };
 
 export const getPatient = async (req: Request, res: Response) => {
   const { id } = personIdSchema.parse(req.params);
   requireOwnPatient(req, id);
-  res.json(await personService.findById(id, 'patient'));
+  res.json(await personService.findById(id, 'patient', isAdministrator(req)));
 };
 
 export const createPatient = async (req: Request, res: Response) => {
@@ -48,7 +49,7 @@ export const updatePatient = async (req: Request, res: Response) => {
   const { id } = personIdSchema.parse(req.params);
   requireOwnPatient(req, id);
   const data = updatePatientSchema.parse(req.body);
-  res.json(await personService.update(id, 'patient', data));
+  res.json(await personService.update(id, 'patient', data, isAdministrator(req)));
 };
 
 export const deletePatient = async (req: Request, res: Response) => {

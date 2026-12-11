@@ -7,13 +7,15 @@ import {
 import { personService } from '../services/person.service.js';
 import { requireProfessionalId } from '../lib/professional-access.js';
 
-export const listProfessionals = async (_req: Request, res: Response) => {
-  res.json(await personService.findAll('professional'));
+const isAdministrator = (req: Request) => /admin|administrador/i.test(req.auth?.groupName ?? '');
+
+export const listProfessionals = async (req: Request, res: Response) => {
+  res.json(await personService.findAll('professional', isAdministrator(req)));
 };
 
 export const getProfessional = async (req: Request, res: Response) => {
   const { id } = personIdSchema.parse(req.params);
-  res.json(await personService.findById(id, 'professional'));
+  res.json(await personService.findById(id, 'professional', isAdministrator(req)));
 };
 
 export const getMyProfessionalProfile = async (req: Request, res: Response) => {
@@ -29,7 +31,7 @@ export const createProfessional = async (req: Request, res: Response) => {
 export const updateProfessional = async (req: Request, res: Response) => {
   const { id } = personIdSchema.parse(req.params);
   const data = updateProfessionalSchema.parse(req.body);
-  res.json(await personService.update(id, 'professional', data));
+  res.json(await personService.update(id, 'professional', data, isAdministrator(req)));
 };
 
 export const deleteProfessional = async (req: Request, res: Response) => {

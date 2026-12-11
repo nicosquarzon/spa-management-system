@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import MandalaIcon from '../../components/MandalaIcon.jsx'
 import LogoutConfirmation from '../../components/LogoutConfirmation.jsx'
+import { readImageAsWebp } from '../../utils/readImageAsWebp.js'
 import {
   createAvailability,
   createPackage,
@@ -93,50 +94,6 @@ const calendarBounds = (view, date) => {
 
 const localInputDateTime = (date, time) => new Date(`${date}T${time}:00`).toISOString()
 
-const readPackageImage = (file) => new Promise((resolve, reject) => {
-  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-    reject(new Error('Elegí una imagen JPG, PNG o WebP.'))
-    return
-  }
-
-  if (file.size > 10 * 1024 * 1024) {
-    reject(new Error('La imagen original debe pesar menos de 10 MB.'))
-    return
-  }
-
-  const objectUrl = URL.createObjectURL(file)
-  const image = new Image()
-  image.onload = () => {
-    const scale = Math.min(1, 1400 / Math.max(image.naturalWidth, image.naturalHeight))
-    const canvas = document.createElement('canvas')
-    canvas.width = Math.round(image.naturalWidth * scale)
-    canvas.height = Math.round(image.naturalHeight * scale)
-    const context = canvas.getContext('2d')
-
-    if (!context) {
-      URL.revokeObjectURL(objectUrl)
-      reject(new Error('El navegador no pudo procesar la imagen.'))
-      return
-    }
-
-    context.drawImage(image, 0, 0, canvas.width, canvas.height)
-    URL.revokeObjectURL(objectUrl)
-    const imageData = canvas.toDataURL('image/webp', 0.84)
-
-    if (imageData.length > 4_000_000) {
-      reject(new Error('La imagen optimizada sigue siendo demasiado pesada. Elegí otra imagen.'))
-      return
-    }
-
-    resolve(imageData)
-  }
-  image.onerror = () => {
-    URL.revokeObjectURL(objectUrl)
-    reject(new Error('No se pudo leer la imagen seleccionada.'))
-  }
-  image.src = objectUrl
-})
-
 const errorMessage = (error) => (
   error instanceof TypeError
     ? 'No se pudo conectar con el servidor. Verificá que el backend esté en funcionamiento.'
@@ -149,6 +106,8 @@ const blankService = {
   description: '',
   current_price: '',
   duration_minutes: 30,
+  requiere_advance: false,
+  advance_amount: '',
 }
 
 const blankPackage = {
@@ -384,6 +343,8 @@ function ProfessionalHomePage() {
       specialty_id: Number(serviceForm.specialty_id),
       current_price: Number(serviceForm.current_price),
       duration_minutes: Number(serviceForm.duration_minutes),
+      requiere_advance: serviceForm.requiere_advance,
+      advance_amount: serviceForm.requiere_advance ? Number(serviceForm.advance_amount) : null,
     }
 
     try {
@@ -412,6 +373,8 @@ function ProfessionalHomePage() {
       description: service.description || '',
       current_price: String(service.current_price),
       duration_minutes: service.duration_minutes,
+      requiere_advance: service.requiere_advance,
+      advance_amount: service.advance_amount == null ? '' : String(service.advance_amount),
     })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -480,7 +443,7 @@ function ProfessionalHomePage() {
     setImageProcessing(true)
     setError('')
     try {
-      const imageData = await readPackageImage(file)
+      const imageData = await readImageAsWebp(file)
       setPackageForm((current) => ({
         ...current,
         image_data: imageData,
@@ -899,6 +862,13 @@ function ProfessionalHomePage() {
                 </select></label>
                 <label>Precio<input min="0.01" onChange={(event) => setServiceForm({ ...serviceForm, current_price: event.target.value })} required step="0.01" type="number" value={serviceForm.current_price} /></label>
                 <label>Duración (minutos)<input max="480" min="1" onChange={(event) => setServiceForm({ ...serviceForm, duration_minutes: event.target.value })} required type="number" value={serviceForm.duration_minutes} /></label>
+                <label className="professional-service-advance-toggle">
+                  <input checked={serviceForm.requiere_advance} onChange={(event) => setServiceForm({ ...serviceForm, requiere_advance: event.target.checked, advance_amount: event.target.checked ? serviceForm.advance_amount : '' })} type="checkbox" />
+                  Requerir seña para reservar
+                </label>
+                {serviceForm.requiere_advance && (
+                  <label>Importe de la seña<input max={serviceForm.current_price || undefined} min="0.01" onChange={(event) => setServiceForm({ ...serviceForm, advance_amount: event.target.value })} required step="0.01" type="number" value={serviceForm.advance_amount} /></label>
+                )}
                 <label className="professional-form-wide">Descripción<textarea onChange={(event) => setServiceForm({ ...serviceForm, description: event.target.value })} rows="2" value={serviceForm.description} /></label>
                 <div className="professional-form-actions">
                   <button className="professional-primary-button" disabled={saving} type="submit">{saving ? 'Guardando…' : editingServiceId ? 'Guardar cambios' : 'Crear servicio'}</button>

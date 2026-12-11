@@ -13,7 +13,10 @@ export const permissionCodes = {
   professionals: crudPermissions('professionals'),
   packages: crudPermissions('packages'),
   appointments: crudPermissions('appointments'),
-  packageBookings: crudPermissions('package-bookings'),
+  packageBookings: {
+    ...crudPermissions('package-bookings'),
+    purchase: 'package-bookings.purchase',
+  },
   payments: crudPermissions('payments'),
   resolutions: crudPermissions('resolutions'),
   permissions: { read: 'permissions.read' },
@@ -34,4 +37,5 @@ export const patientPermissionAllowlist = [
   permissionCodes.appointments.read,
   permissionCodes.appointments.create,
   permissionCodes.appointments.update,
+  permissionCodes.packageBookings.purchase,
 ];

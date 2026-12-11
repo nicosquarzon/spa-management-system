@@ -104,6 +104,8 @@ model Service {
   description      String? @db.Text
   current_price    Decimal @db.Decimal(10, 2)
   duration_minutes Int     @default(30)
+  requiere_advance Boolean @default(false)
+  advance_amount   Decimal? @db.Decimal(10, 2)
 
   specialty    Specialty                  @relation(fields: [specialty_id], references: [specialty_id])
   appointments Appointment[]
@@ -227,11 +229,15 @@ model Payment {
   type               String
   payment_method     String
   status             String
+  preference_id      String?  @db.VarChar(191)
+  provider_payment_id String? @db.VarChar(191)
+  checkout_url       String?  @db.VarChar(2048)
   package_booking_id Int?
   appointment_id     Int?
 
   package_booking PackageBooking? @relation(fields: [package_booking_id], references: [booking_id])
   appointment     Appointment?    @relation(fields: [appointment_id], references: [appointment_id])
 
+  @@index([provider_payment_id])
   @@map("Payment")
 }

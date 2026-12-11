@@ -1,8 +1,8 @@
 import { prisma } from '../lib/prisma.js';
 import type { Prisma } from '../generated/prisma/client.js';
 
-type CreateSpecialtyData = Pick<Prisma.SpecialtyCreateInput, 'name' | 'description'>;
-type UpdateSpecialtyData = Pick<Prisma.SpecialtyUpdateInput, 'name' | 'description'>;
+type CreateSpecialtyData = Pick<Prisma.SpecialtyCreateInput, 'name' | 'description' | 'image_url'>;
+type UpdateSpecialtyData = Partial<CreateSpecialtyData>;
 
 export const specialtyRepository = {
   findAll() {

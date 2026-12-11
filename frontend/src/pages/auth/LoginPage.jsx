@@ -112,7 +112,13 @@ function LoginPage({ initialMode = 'login' }) {
     setSignedInUser(result.user.displayName || result.user.username)
     setError('')
     setGoogleError('')
-    window.location.assign('/home')
+    const specialtyId = Number(new URLSearchParams(window.location.search).get('specialty'))
+    const bookingTarget = result.user.person_type === 'patient' &&
+      Number.isSafeInteger(specialtyId) &&
+      specialtyId > 0
+      ? `/home?bookSpecialty=${specialtyId}`
+      : '/home'
+    window.location.assign(bookingTarget)
   }, [])
 
   const handleGoogleCredential = useCallback(async (credential) => {

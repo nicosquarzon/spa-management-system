@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  bookAppointment,
   changePatientPassword,
   loadAvailableSlots,
   loadBookingCatalog,
   loadPatientDashboard,
   loadServiceProfessionals,
+  startAppointmentCheckout,
+  startPackageCheckout,
   updatePatientProfile,
 } from '../../services/patient.js'
 import MandalaIcon from '../../components/MandalaIcon.jsx'
@@ -118,9 +119,18 @@ const requestError = (error) => (
     : error.message
 )
 
+const paymentReturnMessages = {
+  approved: 'Mercado Pago procesó el pago. La reserva se actualizará al recibir la confirmación.',
+  failed: 'El pago no fue aprobado. Podés volver a intentarlo desde tu agenda.',
+  pending: 'El pago quedó pendiente. La reserva se actualizará cuando Mercado Pago lo confirme.',
+}
+
 function AppointmentItem({ appointment, showYear = false }) {
   const professional = appointment.professional
   const professionalName = [professional?.first_name, professional?.last_name].filter(Boolean).join(' ')
+  const incompletePayment = appointment.payments?.find((payment) => (
+    payment.status !== 'APPROVED' && payment.checkout_url
+  ))
 
   const statusLabel = {
     PENDING: 'Pendiente',
@@ -146,6 +156,16 @@ function AppointmentItem({ appointment, showYear = false }) {
       <span className={`patient-status is-${appointment.status?.toLowerCase()}`}>
         {statusLabel}
       </span>
+      {incompletePayment && (
+        <a
+          className="patient-payment-link"
+          href={incompletePayment.checkout_url}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          Completar pago
+        </a>
+      )}
     </article>
   )
 }
@@ -168,7 +188,7 @@ function PatientAvatar({ profile, large = false }) {
   )
 }
 
-function PatientHomePage() {
+function PatientHomePage({ initialBookingSpecialtyId = null, initialPaymentResult = null }) {
   const token = window.sessionStorage.getItem('essence.accessToken')
   const [profile, setProfile] = useState(null)
   const [appointments, setAppointments] = useState([])
@@ -185,7 +205,7 @@ function PatientHomePage() {
   const [currentTime, setCurrentTime] = useState(0)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
-  const [notice, setNotice] = useState('')
+  const [notice, setNotice] = useState(() => paymentReturnMessages[initialPaymentResult] || '')
   const [bookingStep, setBookingStep] = useState('specialty')
   const [bookingSpecialties, setBookingSpecialties] = useState([])
   const [bookingServices, setBookingServices] = useState([])
@@ -194,14 +214,14 @@ function PatientHomePage() {
   const [bookingSelectedSpecialty, setBookingSelectedSpecialty] = useState(null)
   const [bookingSelectedService, setBookingSelectedService] = useState(null)
   const [bookingSelectedProfessional, setBookingSelectedProfessional] = useState(null)
-  const [bookingRangeStart, setBookingRangeStart] = useState(todayKey())
   const [bookingSelectedDate, setBookingSelectedDate] = useState(todayKey())
   const [bookingSlots, setBookingSlots] = useState([])
   const [bookingSelectedSlot, setBookingSelectedSlot] = useState(null)
+  const [bookingPaymentOption, setBookingPaymentOption] = useState('FULL')
   const [bookingLoading, setBookingLoading] = useState(false)
-  const [bookingSuccess, setBookingSuccess] = useState(null)
   const [photoProcessing, setPhotoProcessing] = useState(false)
   const [logoutConfirmation, setLogoutConfirmation] = useState(false)
+  const bookingLaunchHandled = useRef(false)
 
   useEffect(() => {
     if (!token || window.sessionStorage.getItem('essence.userType') !== 'patient') {
@@ -262,17 +282,16 @@ function PatientHomePage() {
     [appointments, currentTime],
   )
 
-  const openView = (view) => {
+  const openView = useCallback((view) => {
     setActiveView(view)
     setEditingProfile(false)
     setNotice('')
     setError('')
-  }
+  }, [])
 
-  const openBooking = async () => {
+  const openBooking = useCallback(async (specialtyId = null) => {
     openView('booking')
     setBookingLoading(true)
-    setBookingRangeStart(todayKey())
     setBookingSelectedDate(todayKey())
     setBookingStep('specialty')
     setBookingSelectedSpecialty(null)
@@ -281,19 +300,45 @@ function PatientHomePage() {
     setBookingSelectedSlot(null)
     setBookingProfessionals([])
     setBookingSlots([])
-    setBookingSuccess(null)
+    setBookingPaymentOption('FULL')
 
     try {
       const catalog = await loadBookingCatalog(token)
       setBookingSpecialties(catalog.specialties)
       setBookingServices(catalog.services)
       setBookingPackages(catalog.packages)
+      if (specialtyId !== null) {
+        const selectedSpecialtyId = Number(specialtyId)
+        const selectedSpecialty = catalog.specialties.find(
+          (specialty) => Number(specialty.specialty_id) === selectedSpecialtyId,
+        )
+        if (selectedSpecialty) {
+          setBookingSelectedSpecialty(selectedSpecialty)
+          setBookingStep('service')
+        }
+      }
     } catch (loadError) {
       setError(requestError(loadError))
     } finally {
       setBookingLoading(false)
     }
-  }
+  }, [openView, token])
+
+  useEffect(() => {
+    if (!initialPaymentResult) return
+    const currentUrl = new URL(window.location.href)
+    currentUrl.searchParams.delete('paymentResult')
+    window.history.replaceState({}, '', `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`)
+  }, [initialPaymentResult])
+
+  useEffect(() => {
+    if (!initialBookingSpecialtyId || bookingLaunchHandled.current) return
+    bookingLaunchHandled.current = true
+    const currentUrl = new URL(window.location.href)
+    currentUrl.searchParams.delete('bookSpecialty')
+    window.history.replaceState({}, '', `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`)
+    void openBooking(initialBookingSpecialtyId)
+  }, [initialBookingSpecialtyId, openBooking])
 
   const chooseBookingSpecialty = (specialty) => {
     setBookingSelectedSpecialty(specialty)
@@ -304,6 +349,7 @@ function PatientHomePage() {
 
   const chooseBookingService = async (service) => {
     setBookingSelectedService(service)
+    setBookingPaymentOption(service.requiere_advance ? 'ADVANCE' : 'FULL')
     setBookingLoading(true)
     setError('')
     try {
@@ -316,13 +362,25 @@ function PatientHomePage() {
     }
   }
 
+  const purchasePackage = async (packageId) => {
+    setBookingLoading(true)
+    setError('')
+    try {
+      const checkout = await startPackageCheckout(token, packageId)
+      window.location.assign(checkout.checkout_url)
+    } catch (checkoutError) {
+      setError(requestError(checkoutError))
+      setBookingLoading(false)
+    }
+  }
+
   const loadSlotsFor = async (
     professionalId,
-    rangeStart = bookingRangeStart,
     preferredDate = bookingSelectedDate,
   ) => {
     if (!bookingSelectedService) return
-    const rangeEnd = todayKey(addDays(new Date(`${rangeStart}T00:00:00`), 13))
+    const rangeStart = todayKey()
+    const rangeEnd = todayKey(addDays(new Date(`${rangeStart}T00:00:00`), 20))
     setBookingLoading(true)
     setBookingSelectedSlot(null)
     setError('')
@@ -353,22 +411,10 @@ function PatientHomePage() {
 
   const chooseBookingProfessional = async (professional) => {
     setBookingSelectedProfessional(professional)
-    setBookingSelectedDate(bookingRangeStart)
+    const today = todayKey()
+    setBookingSelectedDate(today)
     setBookingStep('slots')
-    await loadSlotsFor(professional.person_id, bookingRangeStart, bookingRangeStart)
-  }
-
-  const shiftBookingRange = async (amount) => {
-    const currentStart = new Date(`${bookingRangeStart}T00:00:00`)
-    const nextStart = addDays(currentStart, amount * 14)
-    const today = new Date(`${todayKey()}T00:00:00`)
-    if (nextStart < today) return
-    const nextKey = todayKey(nextStart)
-    setBookingRangeStart(nextKey)
-    setBookingSelectedDate(nextKey)
-    if (bookingSelectedProfessional) {
-      await loadSlotsFor(bookingSelectedProfessional.person_id, nextKey, nextKey)
-    }
+    await loadSlotsFor(professional.person_id, today)
   }
 
   const confirmBooking = async () => {
@@ -377,21 +423,13 @@ function PatientHomePage() {
     setError('')
     setNotice('')
     try {
-      await bookAppointment(token, {
+      const checkout = await startAppointmentCheckout(token, {
         datetime: bookingSelectedSlot.datetime,
         professional_id: bookingSelectedProfessional.person_id,
         service_id: bookingSelectedService.service_id,
+        payment_option: bookingPaymentOption,
       })
-      setBookingSuccess(bookingSelectedSlot)
-      setBookingStep('success')
-      setCurrentTime(Date.now())
-      try {
-        const dashboard = await loadPatientDashboard(token)
-        setAppointments(dashboard.appointments)
-        setPackages(dashboard.packages)
-      } catch (refreshError) {
-        setError(`El turno se reservó, pero no se pudo actualizar tu resumen: ${requestError(refreshError)}`)
-      }
+      window.location.assign(checkout.checkout_url)
     } catch (bookingError) {
       setError(requestError(bookingError))
       if (bookingError.status === 409) {
@@ -502,19 +540,22 @@ function PatientHomePage() {
   }
 
   const patientName = profile ? `${profile.first_name} ${profile.last_name}`.trim() : ''
+  const activePackages = packages.filter((booking) => booking.status === 'ACTIVE')
+  const pendingPackages = packages.filter((booking) => booking.status === 'PENDING_PAYMENT')
   const availableBookingSpecialties = bookingSpecialties.filter((specialty) => (
-    bookingServices.some((service) => service.specialty_id === specialty.specialty_id)
+    bookingServices.some((service) => Number(service.specialty_id) === Number(specialty.specialty_id))
   ))
   const servicesInSelectedSpecialty = bookingServices.filter(
-    (service) => service.specialty_id === bookingSelectedSpecialty?.specialty_id,
+    (service) => Number(service.specialty_id) === Number(bookingSelectedSpecialty?.specialty_id),
   )
   const packagesInSelectedSpecialty = bookingPackages.filter((packageData) => (
     packageData.services?.some(
-      ({ service }) => service.specialty_id === bookingSelectedSpecialty?.specialty_id,
+      ({ service }) => Number(service.specialty_id) === Number(bookingSelectedSpecialty?.specialty_id),
     )
   ))
-  const bookingDays = Array.from({ length: 14 }, (_, index) => {
-    const date = addDays(new Date(`${bookingRangeStart}T00:00:00`), index)
+  const bookingStartDate = new Date(`${todayKey()}T00:00:00`)
+  const bookingDays = Array.from({ length: 21 }, (_, index) => {
+    const date = addDays(bookingStartDate, index)
     const key = todayKey(date)
     return {
       date,
@@ -653,7 +694,7 @@ function PatientHomePage() {
               <article className="patient-stat-card">
                 <span className="patient-stat-icon"><MandalaIcon /></span>
                 <span className="patient-stat-label">Paquetes activos</span>
-                <strong>{packages.length}</strong>
+                <strong>{activePackages.length}</strong>
                 <small>para seguir disfrutando</small>
               </article>
               <article className="patient-stat-card">
@@ -690,11 +731,11 @@ function PatientHomePage() {
                     <p className="patient-section-kicker">TU CUIDADO</p>
                     <h2>Paquetes activos</h2>
                   </div>
-                  <span className="patient-count">{packages.length}</span>
+                  <span className="patient-count">{activePackages.length}</span>
                 </div>
-                {packages.length ? (
+                {activePackages.length ? (
                   <div className="patient-package-list">
-                    {packages.map((booking) => (
+                    {activePackages.map((booking) => (
                       <article className="patient-package" key={booking.booking_id}>
                         <span className="patient-package-mark"><MandalaIcon /></span>
                         <div>
@@ -706,9 +747,30 @@ function PatientHomePage() {
                     ))}
                   </div>
                 ) : (
-                  <EmptyState>No tenés paquetes activos por el momento.</EmptyState>
+                  <EmptyState>
+                    {pendingPackages.length
+                      ? 'Tu reserva de paquete se activará cuando Mercado Pago confirme el pago.'
+                      : 'No tenés paquetes activos por el momento.'}
+                  </EmptyState>
                 )}
                 <p className="patient-package-note">Tus sesiones se actualizan con cada turno realizado.</p>
+                {pendingPackages.map((booking) => {
+                  const pendingPayment = booking.payments?.find((payment) => payment.checkout_url)
+                  return (
+                    <article className="patient-package is-pending" key={booking.booking_id}>
+                      <span className="patient-package-mark"><MandalaIcon /></span>
+                      <div>
+                        <h3>{booking.package?.name || 'Paquete de tratamientos'}</h3>
+                        <p>Esperando la confirmación del pago total.</p>
+                      </div>
+                      {pendingPayment && (
+                        <a className="patient-payment-link" href={pendingPayment.checkout_url} rel="noopener noreferrer" target="_blank">
+                          Completar pago
+                        </a>
+                      )}
+                    </article>
+                  )
+                })}
               </section>
             </div>
 
@@ -795,6 +857,14 @@ function PatientHomePage() {
                             <p>{packageData.description || 'Una combinación especial de tratamientos.'}</p>
                             <span>{packageData.session_count} {packageData.session_count === 1 ? 'sesión' : 'sesiones'} · {packageData.services.map(({ service, quantity }) => `${quantity} × ${service.name}`).join(', ')}</span>
                             <strong>${Number(packageData.current_price).toLocaleString('es-AR')}</strong>
+                            <button
+                              className="patient-primary-button"
+                              disabled={bookingLoading}
+                              onClick={() => purchasePackage(packageData.package_id)}
+                              type="button"
+                            >
+                              Reservar y pagar el total
+                            </button>
                           </div>
                         </article>
                       ))}
@@ -808,23 +878,30 @@ function PatientHomePage() {
                       <h2>Servicios individuales</h2>
                     </div>
                   </div>
-                <div className="patient-booking-service-list">
-                  {servicesInSelectedSpecialty.map((service) => (
-                    <article className="patient-booking-service" key={service.service_id}>
-                      <div>
-                        <h3>{service.name}</h3>
-                        <p>{service.description || 'Un tratamiento pensado para vos.'}</p>
-                        <small>{service.duration_minutes} min</small>
-                      </div>
-                      <div className="patient-booking-service-action">
-                        <strong>${Number(service.current_price).toLocaleString('es-AR')}</strong>
-                        <button className="patient-primary-button" disabled={bookingLoading} onClick={() => chooseBookingService(service)} type="button">
-                          Elegir
-                        </button>
-                      </div>
-                    </article>
-                  ))}
-                </div>
+                {servicesInSelectedSpecialty.length ? (
+                  <div className="patient-booking-service-list">
+                    {servicesInSelectedSpecialty.map((service) => (
+                      <article className="patient-booking-service" key={service.service_id}>
+                        <div>
+                          <h3>{service.name}</h3>
+                          <p>{service.description || 'Un tratamiento pensado para vos.'}</p>
+                          <small>{service.duration_minutes} min</small>
+                          {service.requiere_advance && (
+                            <small>Seña desde ${Number(service.advance_amount).toLocaleString('es-AR')}</small>
+                          )}
+                        </div>
+                        <div className="patient-booking-service-action">
+                          <strong>${Number(service.current_price).toLocaleString('es-AR')}</strong>
+                          <button className="patient-primary-button" disabled={bookingLoading} onClick={() => chooseBookingService(service)} type="button">
+                            Elegir
+                          </button>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                ) : (
+                  <EmptyState>Esta especialidad no tiene servicios reservables en este momento. Elegí otra especialidad o consultá al centro.</EmptyState>
+                )}
                 </section>
               </section>
             )}
@@ -869,11 +946,7 @@ function PatientHomePage() {
                 <button className="patient-text-button" onClick={() => setBookingStep('professional')} type="button">← Profesionales</button>
                 <p className="patient-section-kicker">{bookingSelectedService.name} · {bookingSelectedProfessional.first_name} {bookingSelectedProfessional.last_name}</p>
                 <div className="patient-booking-week-heading">
-                  <div><h2>Elegí día y horario</h2><p>Disponibilidad de los próximos 14 días.</p></div>
-                  <div>
-                    <button aria-label="Catorce días anteriores" disabled={bookingRangeStart <= todayKey()} onClick={() => shiftBookingRange(-1)} type="button">‹</button>
-                    <button aria-label="Catorce días siguientes" onClick={() => shiftBookingRange(1)} type="button">›</button>
-                  </div>
+                  <div><h2>Elegí día y horario</h2><p>Disponibilidad de los próximos 21 días.</p></div>
                 </div>
                 {bookingLoading ? (
                   <p className="patient-empty-state" role="status">Buscando horarios disponibles...</p>
@@ -885,7 +958,6 @@ function PatientHomePage() {
                           aria-label={`${formatDate(date)}${slots.length ? `, ${slots.length} horarios disponibles` : ', sin disponibilidad'}`}
                           aria-pressed={bookingSelectedDate === key}
                           className={`patient-booking-date${bookingSelectedDate === key ? ' is-selected' : ''}${slots.length ? '' : ' is-unavailable'}`}
-                          disabled={slots.length === 0}
                           key={key}
                           onClick={() => {
                             setBookingSelectedDate(key)
@@ -920,29 +992,43 @@ function PatientHomePage() {
                           ))}
                         </div>
                       ) : (
-                        <p>No hay horarios disponibles en estos 14 días. Podés avanzar para consultar otras fechas.</p>
+                        <p>No hay turnos disponibles para esta fecha.</p>
                       )}
                     </section>
                   </>
                 )}
                 <div className="patient-form-actions">
+                  {bookingSelectedService.requiere_advance ? (
+                    <fieldset className="patient-payment-options">
+                      <legend>Elegí cuánto pagar ahora</legend>
+                      <label>
+                        <input
+                          checked={bookingPaymentOption === 'ADVANCE'}
+                          onChange={() => setBookingPaymentOption('ADVANCE')}
+                          name="booking-payment-option"
+                          type="radio"
+                        />
+                        Pagar seña: ${Number(bookingSelectedService.advance_amount).toLocaleString('es-AR')}
+                      </label>
+                      <label>
+                        <input
+                          checked={bookingPaymentOption === 'FULL'}
+                          onChange={() => setBookingPaymentOption('FULL')}
+                          name="booking-payment-option"
+                          type="radio"
+                        />
+                        Pagar el total: ${Number(bookingSelectedService.current_price).toLocaleString('es-AR')}
+                      </label>
+                    </fieldset>
+                  ) : (
+                    <p className="patient-payment-note">
+                      Se abonará el total del servicio: ${Number(bookingSelectedService.current_price).toLocaleString('es-AR')}.
+                    </p>
+                  )}
                   <button className="patient-primary-button" disabled={!bookingSelectedSlot || bookingLoading} onClick={confirmBooking} type="button">
-                    {bookingLoading ? 'Reservando...' : 'Confirmar turno'}
+                    {bookingLoading ? 'Conectando con Mercado Pago...' : 'Continuar al pago'}
                   </button>
                 </div>
-              </section>
-            )}
-
-            {bookingStep === 'success' && (
-              <section className="patient-form-card patient-booking-success">
-                <span aria-hidden="true">✓</span>
-                <p className="patient-section-kicker">TURNO SOLICITADO</p>
-                <h2>¡Tu momento ya está reservado!</h2>
-                <p>
-                  {bookingSelectedService?.name} · {bookingSelectedProfessional?.first_name} {bookingSelectedProfessional?.last_name}
-                </p>
-                {bookingSuccess && <strong>{formatDate(bookingSuccess.datetime)} · {formatTime(bookingSuccess.datetime)}</strong>}
-                <button className="patient-primary-button" onClick={() => openView('overview')} type="button">Volver a mi inicio</button>
               </section>
             )}
           </div>

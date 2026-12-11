@@ -12,6 +12,10 @@ type PaymentData = Pick<
   | 'appointment_id'
 >;
 type UpdatePaymentData = Partial<PaymentData>;
+type CheckoutDetails = Pick<
+  Prisma.PaymentUncheckedUpdateInput,
+  'preference_id' | 'checkout_url'
+>;
 
 const paymentInclude = {
   package_booking: {
@@ -52,6 +56,14 @@ export const paymentRepository = {
   },
 
   update(id: number, data: UpdatePaymentData) {
+    return prisma.payment.update({
+      where: { payment_id: id },
+      data,
+      include: paymentInclude,
+    });
+  },
+
+  updateCheckoutDetails(id: number, data: CheckoutDetails) {
     return prisma.payment.update({
       where: { payment_id: id },
       data,

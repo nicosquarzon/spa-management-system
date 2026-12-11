@@ -7,7 +7,7 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "test": "tsx --test src/lib/patient-access.test.ts src/lib/professional-access.test.ts src/lib/availability.test.ts src/schemas/appointment.schema.test.ts",
+    "test": "tsx --test src/lib/patient-access.test.ts src/lib/professional-access.test.ts src/lib/availability.test.ts src/schemas/appointment.schema.test.ts src/schemas/person.schema.test.ts src/schemas/specialty.schema.test.ts src/schemas/service.schema.test.ts src/services/mercadopago.service.test.ts",
     "db:seed": "tsx prisma/seed.ts",
     "db:seed:test": "tsx prisma/seed-test-data.ts",
     "db:seed:group-permissions": "tsx prisma/seed-group-permissions.ts"

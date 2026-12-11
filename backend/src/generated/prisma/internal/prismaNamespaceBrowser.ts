@@ -117,7 +117,8 @@ export type PermissionGroup_PermissionScalarFieldEnum = (typeof PermissionGroup_
 export const SpecialtyScalarFieldEnum = {
   specialty_id: 'specialty_id',
   name: 'name',
-  description: 'description'
+  description: 'description',
+  image_url: 'image_url'
 } as const
 
 export type SpecialtyScalarFieldEnum = (typeof SpecialtyScalarFieldEnum)[keyof typeof SpecialtyScalarFieldEnum]
@@ -161,7 +162,9 @@ export const ServiceScalarFieldEnum = {
   name: 'name',
   description: 'description',
   current_price: 'current_price',
-  duration_minutes: 'duration_minutes'
+  duration_minutes: 'duration_minutes',
+  requiere_advance: 'requiere_advance',
+  advance_amount: 'advance_amount'
 } as const
 
 export type ServiceScalarFieldEnum = (typeof ServiceScalarFieldEnum)[keyof typeof ServiceScalarFieldEnum]
@@ -253,6 +256,9 @@ export const PaymentScalarFieldEnum = {
   type: 'type',
   payment_method: 'payment_method',
   status: 'status',
+  preference_id: 'preference_id',
+  provider_payment_id: 'provider_payment_id',
+  checkout_url: 'checkout_url',
   package_booking_id: 'package_booking_id',
   appointment_id: 'appointment_id'
 } as const
@@ -294,7 +300,8 @@ export type PermissionGroupOrderByRelevanceFieldEnum = (typeof PermissionGroupOr
 
 export const SpecialtyOrderByRelevanceFieldEnum = {
   name: 'name',
-  description: 'description'
+  description: 'description',
+  image_url: 'image_url'
 } as const
 
 export type SpecialtyOrderByRelevanceFieldEnum = (typeof SpecialtyOrderByRelevanceFieldEnum)[keyof typeof SpecialtyOrderByRelevanceFieldEnum]
@@ -367,7 +374,10 @@ export type ResolutionOrderByRelevanceFieldEnum = (typeof ResolutionOrderByRelev
 export const PaymentOrderByRelevanceFieldEnum = {
   type: 'type',
   payment_method: 'payment_method',
-  status: 'status'
+  status: 'status',
+  preference_id: 'preference_id',
+  provider_payment_id: 'provider_payment_id',
+  checkout_url: 'checkout_url'
 } as const
 
 export type PaymentOrderByRelevanceFieldEnum = (typeof PaymentOrderByRelevanceFieldEnum)[keyof typeof PaymentOrderByRelevanceFieldEnum]

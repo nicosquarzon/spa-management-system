@@ -39,6 +39,16 @@ const packageBookingInclude = {
       service: true,
     },
   },
+  payments: {
+    where: { payment_method: 'MERCADOPAGO' },
+    select: {
+      payment_id: true,
+      amount: true,
+      type: true,
+      status: true,
+      checkout_url: true,
+    },
+  },
 } satisfies Prisma.PackageBookingInclude;
 
 export const packageBookingRepository = {
@@ -49,9 +59,9 @@ export const packageBookingRepository = {
     });
   },
 
-  findActiveForPatient(patientId: number) {
+  findForPatient(patientId: number) {
     return prisma.packageBooking.findMany({
-      where: { patient_id: patientId, status: 'ACTIVE' },
+      where: { patient_id: patientId, status: { in: ['ACTIVE', 'PENDING_PAYMENT'] } },
       orderBy: { booking_datetime: 'desc' },
       include: packageBookingInclude,
     });

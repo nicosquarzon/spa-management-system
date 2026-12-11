@@ -1,36 +1,11 @@
+import { useEffect, useState } from 'react'
 import './App.css'
 import LoginPage from './pages/auth/LoginPage.jsx'
 import RegisterPage from './pages/auth/RegisterPage.jsx'
 import PatientHomePage from './pages/patient/PatientHomePage.jsx'
 import ProfessionalHomePage from './pages/professional/ProfessionalHomePage.jsx'
-import RoleHomePage from './pages/RoleHomePage.jsx'
-
-const treatments = [
-  {
-    number: '01',
-    category: 'Belleza capilar',
-    title: 'Peluquería',
-    description:
-      'Cortes, color y rituales de nutrición para que tu cabello se sienta tan bien como se ve.',
-    tags: ['Corte y peinado', 'Color', 'Nutrición capilar'],
-  },
-  {
-    number: '02',
-    category: 'Cuidado personal',
-    title: 'Estética facial y corporal',
-    description:
-      'Tratamientos pensados para renovar tu piel, relajar el cuerpo y reconectar con vos.',
-    tags: ['Faciales', 'Masajes', 'Tratamientos corporales'],
-  },
-  {
-    number: '03',
-    category: 'Bienestar integral',
-    title: 'Nutrición',
-    description:
-      'Acompañamiento profesional para crear hábitos saludables, posibles y hechos a tu medida.',
-    tags: ['Consultas', 'Planes personalizados', 'Hábitos saludables'],
-  },
-]
+import AdminHomePage from './pages/admin/AdminHomePage.jsx'
+import { loadPublicCatalog } from './services/public.js'
 
 function ArrowIcon() {
   return (
@@ -93,6 +68,8 @@ function MandalaIllustration() {
 }
 
 function App() {
+  const [publicCatalog, setPublicCatalog] = useState(null)
+  const [catalogError, setCatalogError] = useState('')
   const userType = window.sessionStorage.getItem('essence.userType')
   const groupName = window.sessionStorage.getItem('essence.groupName') || ''
   const homeRole = userType === 'patient'
@@ -102,6 +79,25 @@ function App() {
       : /admin|administrador/i.test(groupName)
         ? 'admin'
         : null
+  const isPublicHome = !['/login', '/register', '/patient', '/professional', '/admin'].includes(window.location.pathname) &&
+    !(window.location.pathname === '/home' && homeRole)
+
+  useEffect(() => {
+    if (!isPublicHome) return undefined
+
+    let active = true
+    loadPublicCatalog()
+      .then((catalog) => {
+        if (active) setPublicCatalog(catalog)
+      })
+      .catch((loadError) => {
+        if (active) setCatalogError(loadError.message)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [isPublicHome])
 
   if (window.location.pathname === '/login') {
     return <LoginPage />
@@ -120,13 +116,22 @@ function App() {
   }
 
   if (window.location.pathname === '/admin') {
-    return <RoleHomePage role="admin" />
+    return <AdminHomePage />
   }
 
   if (window.location.pathname === '/home') {
-    if (homeRole === 'patient') return <PatientHomePage />
+    if (homeRole === 'patient') {
+      const initialBookingSpecialtyId = new URLSearchParams(window.location.search).get('bookSpecialty')
+      const initialPaymentResult = new URLSearchParams(window.location.search).get('paymentResult')
+      return (
+        <PatientHomePage
+          initialBookingSpecialtyId={initialBookingSpecialtyId}
+          initialPaymentResult={initialPaymentResult}
+        />
+      )
+    }
     if (homeRole === 'professional') return <ProfessionalHomePage />
-    if (homeRole === 'admin') return <RoleHomePage role="admin" />
+    if (homeRole === 'admin') return <AdminHomePage />
   }
 
   const homeHref = window.sessionStorage.getItem('essence.accessToken') ? '/home' : '#inicio'
@@ -226,35 +231,57 @@ function App() {
                   Todo lo que necesitás para <span>sentirte bien.</span>
                 </h2>
                 <p className="section-description">
-                  Un equipo que te acompaña con atención profesional y tratamientos
-                  pensados para vos.
+                  Explorá nuestras especialidades y los servicios que tenemos para vos.
                 </p>
               </div>
             </div>
 
             <div className="row g-4">
-              {treatments.map((treatment) => (
-                <div className="col-md-6 col-lg-4" key={treatment.number}>
+              {catalogError ? (
+                <p className="catalog-feedback is-error" role="alert">{catalogError}</p>
+              ) : !publicCatalog ? (
+                <p className="catalog-feedback" role="status">Cargando especialidades...</p>
+              ) : publicCatalog.specialties.length === 0 ? (
+                <p className="catalog-feedback">Todavía no hay especialidades disponibles.</p>
+              ) : publicCatalog.specialties.map((specialty, index) => {
+                const serviceTags = publicCatalog.services
+                  .filter((service) => service.specialty_id === specialty.specialty_id)
+                  .slice(0, 5)
+                const canBook = publicCatalog.bookable_specialty_ids?.includes(specialty.specialty_id)
+                return (
+                <div className="col-md-6 col-lg-4" key={specialty.specialty_id}>
                   <article className="card treatment-card h-100">
+                    {specialty.image_url && (
+                      <div className="treatment-card-image">
+                        <img alt="" src={specialty.image_url} />
+                      </div>
+                    )}
                     <div className="card-body">
                       <div className="treatment-card-top">
-                        <span className="treatment-number">{treatment.number}</span>
-                        <span className="treatment-category">{treatment.category}</span>
+                        <span className="treatment-number">{String(index + 1).padStart(2, '0')}</span>
+                        <span className="treatment-category">Especialidad</span>
                       </div>
-                      <h3>{treatment.title}</h3>
-                      <p className="treatment-description">{treatment.description}</p>
+                      <h3>{specialty.name}</h3>
+                      <p className="treatment-description">{specialty.description || `Conocé los servicios de ${specialty.name}.`}</p>
                       <div className="treatment-tags">
-                        {treatment.tags.map((tag) => (
-                          <span className="treatment-tag" key={tag}>{tag}</span>
+                        {serviceTags.map((service) => (
+                          <span className="treatment-tag" key={service.service_id}>{service.name}</span>
                         ))}
                       </div>
-                      <a className="treatment-link" href="/login">
-                        Agendar un turno <ArrowIcon />
-                      </a>
+                      {canBook ? (
+                        <a className="treatment-link" href={`/login?specialty=${specialty.specialty_id}`}>
+                          Agendar un turno <ArrowIcon />
+                        </a>
+                      ) : (
+                        <span aria-disabled="true" className="treatment-link is-disabled">
+                          Sin servicios disponibles para reservar
+                        </span>
+                      )}
                     </div>
                   </article>
                 </div>
-              ))}
+                )
+              })}
             </div>
 
             <aside className="login-callout">

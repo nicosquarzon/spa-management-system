@@ -1175,3 +1175,8 @@
     align-items: flex-start;
   }
 }
+.professional-service-advance-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}

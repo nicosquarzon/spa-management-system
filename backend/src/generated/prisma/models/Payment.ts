@@ -47,6 +47,9 @@ export type PaymentMinAggregateOutputType = {
   type: string | null
   payment_method: string | null
   status: string | null
+  preference_id: string | null
+  provider_payment_id: string | null
+  checkout_url: string | null
   package_booking_id: number | null
   appointment_id: number | null
 }
@@ -58,6 +61,9 @@ export type PaymentMaxAggregateOutputType = {
   type: string | null
   payment_method: string | null
   status: string | null
+  preference_id: string | null
+  provider_payment_id: string | null
+  checkout_url: string | null
   package_booking_id: number | null
   appointment_id: number | null
 }
@@ -69,6 +75,9 @@ export type PaymentCountAggregateOutputType = {
   type: number
   payment_method: number
   status: number
+  preference_id: number
+  provider_payment_id: number
+  checkout_url: number
   package_booking_id: number
   appointment_id: number
   _all: number
@@ -96,6 +105,9 @@ export type PaymentMinAggregateInputType = {
   type?: true
   payment_method?: true
   status?: true
+  preference_id?: true
+  provider_payment_id?: true
+  checkout_url?: true
   package_booking_id?: true
   appointment_id?: true
 }
@@ -107,6 +119,9 @@ export type PaymentMaxAggregateInputType = {
   type?: true
   payment_method?: true
   status?: true
+  preference_id?: true
+  provider_payment_id?: true
+  checkout_url?: true
   package_booking_id?: true
   appointment_id?: true
 }
@@ -118,6 +133,9 @@ export type PaymentCountAggregateInputType = {
   type?: true
   payment_method?: true
   status?: true
+  preference_id?: true
+  provider_payment_id?: true
+  checkout_url?: true
   package_booking_id?: true
   appointment_id?: true
   _all?: true
@@ -216,6 +234,9 @@ export type PaymentGroupByOutputType = {
   type: string
   payment_method: string
   status: string
+  preference_id: string | null
+  provider_payment_id: string | null
+  checkout_url: string | null
   package_booking_id: number | null
   appointment_id: number | null
   _count: PaymentCountAggregateOutputType | null
@@ -250,6 +271,9 @@ export type PaymentWhereInput = {
   type?: Prisma.StringFilter<"Payment"> | string
   payment_method?: Prisma.StringFilter<"Payment"> | string
   status?: Prisma.StringFilter<"Payment"> | string
+  preference_id?: Prisma.StringNullableFilter<"Payment"> | string | null
+  provider_payment_id?: Prisma.StringNullableFilter<"Payment"> | string | null
+  checkout_url?: Prisma.StringNullableFilter<"Payment"> | string | null
   package_booking_id?: Prisma.IntNullableFilter<"Payment"> | number | null
   appointment_id?: Prisma.IntNullableFilter<"Payment"> | number | null
   package_booking?: Prisma.XOR<Prisma.PackageBookingNullableScalarRelationFilter, Prisma.PackageBookingWhereInput> | null
@@ -263,6 +287,9 @@ export type PaymentOrderByWithRelationInput = {
   type?: Prisma.SortOrder
   payment_method?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  preference_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  provider_payment_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  checkout_url?: Prisma.SortOrderInput | Prisma.SortOrder
   package_booking_id?: Prisma.SortOrderInput | Prisma.SortOrder
   appointment_id?: Prisma.SortOrderInput | Prisma.SortOrder
   package_booking?: Prisma.PackageBookingOrderByWithRelationInput
@@ -280,6 +307,9 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   type?: Prisma.StringFilter<"Payment"> | string
   payment_method?: Prisma.StringFilter<"Payment"> | string
   status?: Prisma.StringFilter<"Payment"> | string
+  preference_id?: Prisma.StringNullableFilter<"Payment"> | string | null
+  provider_payment_id?: Prisma.StringNullableFilter<"Payment"> | string | null
+  checkout_url?: Prisma.StringNullableFilter<"Payment"> | string | null
   package_booking_id?: Prisma.IntNullableFilter<"Payment"> | number | null
   appointment_id?: Prisma.IntNullableFilter<"Payment"> | number | null
   package_booking?: Prisma.XOR<Prisma.PackageBookingNullableScalarRelationFilter, Prisma.PackageBookingWhereInput> | null
@@ -293,6 +323,9 @@ export type PaymentOrderByWithAggregationInput = {
   type?: Prisma.SortOrder
   payment_method?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  preference_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  provider_payment_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  checkout_url?: Prisma.SortOrderInput | Prisma.SortOrder
   package_booking_id?: Prisma.SortOrderInput | Prisma.SortOrder
   appointment_id?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PaymentCountOrderByAggregateInput
@@ -312,6 +345,9 @@ export type PaymentScalarWhereWithAggregatesInput = {
   type?: Prisma.StringWithAggregatesFilter<"Payment"> | string
   payment_method?: Prisma.StringWithAggregatesFilter<"Payment"> | string
   status?: Prisma.StringWithAggregatesFilter<"Payment"> | string
+  preference_id?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
+  provider_payment_id?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
+  checkout_url?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
   package_booking_id?: Prisma.IntNullableWithAggregatesFilter<"Payment"> | number | null
   appointment_id?: Prisma.IntNullableWithAggregatesFilter<"Payment"> | number | null
 }
@@ -322,6 +358,9 @@ export type PaymentCreateInput = {
   type: string
   payment_method: string
   status: string
+  preference_id?: string | null
+  provider_payment_id?: string | null
+  checkout_url?: string | null
   package_booking?: Prisma.PackageBookingCreateNestedOneWithoutPaymentsInput
   appointment?: Prisma.AppointmentCreateNestedOneWithoutPaymentsInput
 }
@@ -333,6 +372,9 @@ export type PaymentUncheckedCreateInput = {
   type: string
   payment_method: string
   status: string
+  preference_id?: string | null
+  provider_payment_id?: string | null
+  checkout_url?: string | null
   package_booking_id?: number | null
   appointment_id?: number | null
 }
@@ -343,6 +385,9 @@ export type PaymentUpdateInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   payment_method?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkout_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   package_booking?: Prisma.PackageBookingUpdateOneWithoutPaymentsNestedInput
   appointment?: Prisma.AppointmentUpdateOneWithoutPaymentsNestedInput
 }
@@ -354,6 +399,9 @@ export type PaymentUncheckedUpdateInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   payment_method?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkout_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   package_booking_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   appointment_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
@@ -365,6 +413,9 @@ export type PaymentCreateManyInput = {
   type: string
   payment_method: string
   status: string
+  preference_id?: string | null
+  provider_payment_id?: string | null
+  checkout_url?: string | null
   package_booking_id?: number | null
   appointment_id?: number | null
 }
@@ -375,6 +426,9 @@ export type PaymentUpdateManyMutationInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   payment_method?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkout_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PaymentUncheckedUpdateManyInput = {
@@ -384,6 +438,9 @@ export type PaymentUncheckedUpdateManyInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   payment_method?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkout_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   package_booking_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   appointment_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
@@ -411,6 +468,9 @@ export type PaymentCountOrderByAggregateInput = {
   type?: Prisma.SortOrder
   payment_method?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  preference_id?: Prisma.SortOrder
+  provider_payment_id?: Prisma.SortOrder
+  checkout_url?: Prisma.SortOrder
   package_booking_id?: Prisma.SortOrder
   appointment_id?: Prisma.SortOrder
 }
@@ -429,6 +489,9 @@ export type PaymentMaxOrderByAggregateInput = {
   type?: Prisma.SortOrder
   payment_method?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  preference_id?: Prisma.SortOrder
+  provider_payment_id?: Prisma.SortOrder
+  checkout_url?: Prisma.SortOrder
   package_booking_id?: Prisma.SortOrder
   appointment_id?: Prisma.SortOrder
 }
@@ -440,6 +503,9 @@ export type PaymentMinOrderByAggregateInput = {
   type?: Prisma.SortOrder
   payment_method?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  preference_id?: Prisma.SortOrder
+  provider_payment_id?: Prisma.SortOrder
+  checkout_url?: Prisma.SortOrder
   package_booking_id?: Prisma.SortOrder
   appointment_id?: Prisma.SortOrder
 }
@@ -541,6 +607,9 @@ export type PaymentCreateWithoutPackage_bookingInput = {
   type: string
   payment_method: string
   status: string
+  preference_id?: string | null
+  provider_payment_id?: string | null
+  checkout_url?: string | null
   appointment?: Prisma.AppointmentCreateNestedOneWithoutPaymentsInput
 }
 
@@ -551,6 +620,9 @@ export type PaymentUncheckedCreateWithoutPackage_bookingInput = {
   type: string
   payment_method: string
   status: string
+  preference_id?: string | null
+  provider_payment_id?: string | null
+  checkout_url?: string | null
   appointment_id?: number | null
 }
 
@@ -590,6 +662,9 @@ export type PaymentScalarWhereInput = {
   type?: Prisma.StringFilter<"Payment"> | string
   payment_method?: Prisma.StringFilter<"Payment"> | string
   status?: Prisma.StringFilter<"Payment"> | string
+  preference_id?: Prisma.StringNullableFilter<"Payment"> | string | null
+  provider_payment_id?: Prisma.StringNullableFilter<"Payment"> | string | null
+  checkout_url?: Prisma.StringNullableFilter<"Payment"> | string | null
   package_booking_id?: Prisma.IntNullableFilter<"Payment"> | number | null
   appointment_id?: Prisma.IntNullableFilter<"Payment"> | number | null
 }
@@ -600,6 +675,9 @@ export type PaymentCreateWithoutAppointmentInput = {
   type: string
   payment_method: string
   status: string
+  preference_id?: string | null
+  provider_payment_id?: string | null
+  checkout_url?: string | null
   package_booking?: Prisma.PackageBookingCreateNestedOneWithoutPaymentsInput
 }
 
@@ -610,6 +688,9 @@ export type PaymentUncheckedCreateWithoutAppointmentInput = {
   type: string
   payment_method: string
   status: string
+  preference_id?: string | null
+  provider_payment_id?: string | null
+  checkout_url?: string | null
   package_booking_id?: number | null
 }
 
@@ -646,6 +727,9 @@ export type PaymentCreateManyPackage_bookingInput = {
   type: string
   payment_method: string
   status: string
+  preference_id?: string | null
+  provider_payment_id?: string | null
+  checkout_url?: string | null
   appointment_id?: number | null
 }
 
@@ -655,6 +739,9 @@ export type PaymentUpdateWithoutPackage_bookingInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   payment_method?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkout_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointment?: Prisma.AppointmentUpdateOneWithoutPaymentsNestedInput
 }
 
@@ -665,6 +752,9 @@ export type PaymentUncheckedUpdateWithoutPackage_bookingInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   payment_method?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkout_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointment_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
@@ -675,6 +765,9 @@ export type PaymentUncheckedUpdateManyWithoutPackage_bookingInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   payment_method?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkout_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appointment_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
@@ -685,6 +778,9 @@ export type PaymentCreateManyAppointmentInput = {
   type: string
   payment_method: string
   status: string
+  preference_id?: string | null
+  provider_payment_id?: string | null
+  checkout_url?: string | null
   package_booking_id?: number | null
 }
 
@@ -694,6 +790,9 @@ export type PaymentUpdateWithoutAppointmentInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   payment_method?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkout_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   package_booking?: Prisma.PackageBookingUpdateOneWithoutPaymentsNestedInput
 }
 
@@ -704,6 +803,9 @@ export type PaymentUncheckedUpdateWithoutAppointmentInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   payment_method?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkout_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   package_booking_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
@@ -714,6 +816,9 @@ export type PaymentUncheckedUpdateManyWithoutAppointmentInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   payment_method?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  preference_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider_payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkout_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   package_booking_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
@@ -726,6 +831,9 @@ export type PaymentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   type?: boolean
   payment_method?: boolean
   status?: boolean
+  preference_id?: boolean
+  provider_payment_id?: boolean
+  checkout_url?: boolean
   package_booking_id?: boolean
   appointment_id?: boolean
   package_booking?: boolean | Prisma.Payment$package_bookingArgs<ExtArgs>
@@ -741,11 +849,14 @@ export type PaymentSelectScalar = {
   type?: boolean
   payment_method?: boolean
   status?: boolean
+  preference_id?: boolean
+  provider_payment_id?: boolean
+  checkout_url?: boolean
   package_booking_id?: boolean
   appointment_id?: boolean
 }
 
-export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"payment_id" | "datetime" | "amount" | "type" | "payment_method" | "status" | "package_booking_id" | "appointment_id", ExtArgs["result"]["payment"]>
+export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"payment_id" | "datetime" | "amount" | "type" | "payment_method" | "status" | "preference_id" | "provider_payment_id" | "checkout_url" | "package_booking_id" | "appointment_id", ExtArgs["result"]["payment"]>
 export type PaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   package_booking?: boolean | Prisma.Payment$package_bookingArgs<ExtArgs>
   appointment?: boolean | Prisma.Payment$appointmentArgs<ExtArgs>
@@ -764,6 +875,9 @@ export type $PaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     type: string
     payment_method: string
     status: string
+    preference_id: string | null
+    provider_payment_id: string | null
+    checkout_url: string | null
     package_booking_id: number | null
     appointment_id: number | null
   }, ExtArgs["result"]["payment"]>
@@ -1143,6 +1257,9 @@ export interface PaymentFieldRefs {
   readonly type: Prisma.FieldRef<"Payment", 'String'>
   readonly payment_method: Prisma.FieldRef<"Payment", 'String'>
   readonly status: Prisma.FieldRef<"Payment", 'String'>
+  readonly preference_id: Prisma.FieldRef<"Payment", 'String'>
+  readonly provider_payment_id: Prisma.FieldRef<"Payment", 'String'>
+  readonly checkout_url: Prisma.FieldRef<"Payment", 'String'>
   readonly package_booking_id: Prisma.FieldRef<"Payment", 'Int'>
   readonly appointment_id: Prisma.FieldRef<"Payment", 'Int'>
 }

@@ -16,7 +16,7 @@ export const listMyActivePackageBookings = async (req: Request, res: Response) =
     throw new HttpError(403, 'Esta consulta está disponible solo para pacientes');
   }
 
-  res.json(await packageBookingService.findActiveForPatient(req.auth.personId));
+  res.json(await packageBookingService.findForPatient(req.auth.personId));
 };
 
 export const getPackageBooking = async (req: Request, res: Response) => {

@@ -88,6 +88,9 @@ export const appointmentService = {
       if (existing.status === 'CANCELLED' || existing.status === 'COMPLETED') {
         throw new HttpError(409, 'Este turno ya no se puede cancelar');
       }
+      if (existing.payments.some((payment) => payment.status !== 'APPROVED')) {
+        throw new HttpError(409, 'No puedes cancelar un turno mientras el pago esté pendiente');
+      }
     }
 
     const professionalId = data.professional_id ?? existing.professional_id;

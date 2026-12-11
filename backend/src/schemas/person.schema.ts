@@ -17,6 +17,21 @@ const personFields = {
   specialty_id: z.number().int().positive().nullable(),
 };
 
+const createAccountSchema = z.object({
+  username: z.string().trim().min(1).max(191),
+  password: z.string().min(8).max(128),
+  group_id: z.number().int().positive(),
+}).strict();
+
+const updateAccountSchema = z.object({
+  username: z.string().trim().min(1).max(191).optional(),
+  password: z.string().min(8).max(128).optional(),
+  active: z.boolean().optional(),
+  group_id: z.number().int().positive().optional(),
+}).strict().refine((account) => Object.keys(account).length > 0, {
+  message: 'Debe proporcionar al menos un campo para actualizar la cuenta',
+});
+
 export const personIdSchema = z.object({
   id: z.coerce.number().int().positive().max(Number.MAX_SAFE_INTEGER),
 });
@@ -31,6 +46,7 @@ export const createPatientSchema = z
     address: personFields.address,
     birth_date: personFields.birth_date,
     profile_photo: personFields.profile_photo.optional(),
+    account: createAccountSchema,
   })
   .strict();
 
@@ -44,6 +60,7 @@ export const updatePatientSchema = z
     address: personFields.address.optional(),
     birth_date: personFields.birth_date.optional(),
     profile_photo: personFields.profile_photo.optional(),
+    account: updateAccountSchema.optional(),
   })
   .strict()
   .refine((patient) => Object.keys(patient).length > 0, {
@@ -61,6 +78,7 @@ export const createProfessionalSchema = z
     birth_date: personFields.birth_date,
     license_number: personFields.license_number.optional(),
     specialty_id: personFields.specialty_id.optional(),
+    account: createAccountSchema,
   })
   .strict();
 
@@ -75,6 +93,7 @@ export const updateProfessionalSchema = z
     birth_date: personFields.birth_date.optional(),
     license_number: personFields.license_number.optional(),
     specialty_id: personFields.specialty_id.optional(),
+    account: updateAccountSchema.optional(),
   })
   .strict()
   .refine((professional) => Object.keys(professional).length > 0, {

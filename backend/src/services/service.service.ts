@@ -2,6 +2,19 @@ import { HttpError } from '../lib/http-error.js';
 import { serviceRepository } from '../repositories/service.repository.js';
 import type { CreateServiceInput, UpdateServiceInput } from '../types/service.types.js';
 
+const validateAdvance = (
+  requiresAdvance: boolean,
+  advanceAmount: number | null | undefined,
+  currentPrice: number,
+) => {
+  if (requiresAdvance && (!advanceAmount || advanceAmount <= 0)) {
+    throw new HttpError(400, 'El importe de la seña debe ser mayor que cero');
+  }
+  if (requiresAdvance && advanceAmount !== undefined && advanceAmount !== null && advanceAmount > currentPrice) {
+    throw new HttpError(400, 'La seña no puede superar el precio del servicio');
+  }
+};
+
 export const serviceService = {
   async findAll(access: { professionalId?: number; patient?: boolean } = {}) {
     if (access.professionalId !== undefined) {
@@ -60,8 +73,14 @@ export const serviceService = {
   },
 
   async create(data: CreateServiceInput, professionalId?: number) {
+    validateAdvance(data.requiere_advance, data.advance_amount, data.current_price);
+    const serviceData = {
+      ...data,
+      advance_amount: data.requiere_advance ? data.advance_amount ?? null : null,
+    };
+
     if (professionalId === undefined) {
-      return serviceRepository.create(data);
+      return serviceRepository.create(serviceData);
     }
 
     const professional = await serviceRepository.findProfessional(professionalId);
@@ -69,16 +88,28 @@ export const serviceService = {
       throw new HttpError(403, 'Solo puedes crear servicios de tu especialidad');
     }
 
-    return serviceRepository.createForProfessional(data, professionalId);
+    return serviceRepository.createForProfessional(serviceData, professionalId);
   },
 
   async update(id: number, data: UpdateServiceInput, professionalId?: number) {
+    const existing = await this.findById(id, professionalId === undefined ? {} : { professionalId });
+    const requiresAdvance = data.requiere_advance ?? existing.requiere_advance;
+    const currentPrice = data.current_price ?? existing.current_price.toNumber();
+    const advanceAmount =
+      data.advance_amount === undefined
+        ? existing.advance_amount?.toNumber() ?? null
+        : data.advance_amount;
+
+    validateAdvance(requiresAdvance, advanceAmount, currentPrice);
+    const serviceData = {
+      ...data,
+      ...(data.requiere_advance === false ? { advance_amount: null } : {}),
+    };
+
     if (professionalId === undefined) {
-      await this.findById(id);
-      return serviceRepository.update(id, data);
+      return serviceRepository.update(id, serviceData);
     }
 
-    await this.findById(id, { professionalId });
     const professional = await serviceRepository.findProfessional(professionalId);
     if (!professional?.specialty_id || (
       data.specialty_id !== undefined &&
@@ -87,7 +118,7 @@ export const serviceService = {
       throw new HttpError(403, 'Solo puedes modificar servicios de tu especialidad');
     }
 
-    return serviceRepository.updateForProfessional(id, data, professionalId);
+    return serviceRepository.updateForProfessional(id, serviceData, professionalId);
   },
 
   async delete(id: number, professionalId?: number) {

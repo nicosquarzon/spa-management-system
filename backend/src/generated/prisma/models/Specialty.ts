@@ -38,18 +38,21 @@ export type SpecialtyMinAggregateOutputType = {
   specialty_id: number | null
   name: string | null
   description: string | null
+  image_url: string | null
 }
 
 export type SpecialtyMaxAggregateOutputType = {
   specialty_id: number | null
   name: string | null
   description: string | null
+  image_url: string | null
 }
 
 export type SpecialtyCountAggregateOutputType = {
   specialty_id: number
   name: number
   description: number
+  image_url: number
   _all: number
 }
 
@@ -66,18 +69,21 @@ export type SpecialtyMinAggregateInputType = {
   specialty_id?: true
   name?: true
   description?: true
+  image_url?: true
 }
 
 export type SpecialtyMaxAggregateInputType = {
   specialty_id?: true
   name?: true
   description?: true
+  image_url?: true
 }
 
 export type SpecialtyCountAggregateInputType = {
   specialty_id?: true
   name?: true
   description?: true
+  image_url?: true
   _all?: true
 }
 
@@ -171,6 +177,7 @@ export type SpecialtyGroupByOutputType = {
   specialty_id: number
   name: string
   description: string | null
+  image_url: string | null
   _count: SpecialtyCountAggregateOutputType | null
   _avg: SpecialtyAvgAggregateOutputType | null
   _sum: SpecialtySumAggregateOutputType | null
@@ -200,6 +207,7 @@ export type SpecialtyWhereInput = {
   specialty_id?: Prisma.IntFilter<"Specialty"> | number
   name?: Prisma.StringFilter<"Specialty"> | string
   description?: Prisma.StringNullableFilter<"Specialty"> | string | null
+  image_url?: Prisma.StringNullableFilter<"Specialty"> | string | null
   people?: Prisma.PersonListRelationFilter
   services?: Prisma.ServiceListRelationFilter
 }
@@ -208,6 +216,7 @@ export type SpecialtyOrderByWithRelationInput = {
   specialty_id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  image_url?: Prisma.SortOrderInput | Prisma.SortOrder
   people?: Prisma.PersonOrderByRelationAggregateInput
   services?: Prisma.ServiceOrderByRelationAggregateInput
   _relevance?: Prisma.SpecialtyOrderByRelevanceInput
@@ -220,6 +229,7 @@ export type SpecialtyWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.SpecialtyWhereInput[]
   NOT?: Prisma.SpecialtyWhereInput | Prisma.SpecialtyWhereInput[]
   description?: Prisma.StringNullableFilter<"Specialty"> | string | null
+  image_url?: Prisma.StringNullableFilter<"Specialty"> | string | null
   people?: Prisma.PersonListRelationFilter
   services?: Prisma.ServiceListRelationFilter
 }, "specialty_id" | "name">
@@ -228,6 +238,7 @@ export type SpecialtyOrderByWithAggregationInput = {
   specialty_id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  image_url?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.SpecialtyCountOrderByAggregateInput
   _avg?: Prisma.SpecialtyAvgOrderByAggregateInput
   _max?: Prisma.SpecialtyMaxOrderByAggregateInput
@@ -242,11 +253,13 @@ export type SpecialtyScalarWhereWithAggregatesInput = {
   specialty_id?: Prisma.IntWithAggregatesFilter<"Specialty"> | number
   name?: Prisma.StringWithAggregatesFilter<"Specialty"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Specialty"> | string | null
+  image_url?: Prisma.StringNullableWithAggregatesFilter<"Specialty"> | string | null
 }
 
 export type SpecialtyCreateInput = {
   name: string
   description?: string | null
+  image_url?: string | null
   people?: Prisma.PersonCreateNestedManyWithoutSpecialtyInput
   services?: Prisma.ServiceCreateNestedManyWithoutSpecialtyInput
 }
@@ -255,6 +268,7 @@ export type SpecialtyUncheckedCreateInput = {
   specialty_id?: number
   name: string
   description?: string | null
+  image_url?: string | null
   people?: Prisma.PersonUncheckedCreateNestedManyWithoutSpecialtyInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutSpecialtyInput
 }
@@ -262,6 +276,7 @@ export type SpecialtyUncheckedCreateInput = {
 export type SpecialtyUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   people?: Prisma.PersonUpdateManyWithoutSpecialtyNestedInput
   services?: Prisma.ServiceUpdateManyWithoutSpecialtyNestedInput
 }
@@ -270,6 +285,7 @@ export type SpecialtyUncheckedUpdateInput = {
   specialty_id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   people?: Prisma.PersonUncheckedUpdateManyWithoutSpecialtyNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutSpecialtyNestedInput
 }
@@ -278,17 +294,20 @@ export type SpecialtyCreateManyInput = {
   specialty_id?: number
   name: string
   description?: string | null
+  image_url?: string | null
 }
 
 export type SpecialtyUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SpecialtyUncheckedUpdateManyInput = {
   specialty_id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SpecialtyOrderByRelevanceInput = {
@@ -301,6 +320,7 @@ export type SpecialtyCountOrderByAggregateInput = {
   specialty_id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  image_url?: Prisma.SortOrder
 }
 
 export type SpecialtyAvgOrderByAggregateInput = {
@@ -311,12 +331,14 @@ export type SpecialtyMaxOrderByAggregateInput = {
   specialty_id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  image_url?: Prisma.SortOrder
 }
 
 export type SpecialtyMinOrderByAggregateInput = {
   specialty_id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  image_url?: Prisma.SortOrder
 }
 
 export type SpecialtySumOrderByAggregateInput = {
@@ -366,6 +388,7 @@ export type SpecialtyUpdateOneRequiredWithoutServicesNestedInput = {
 export type SpecialtyCreateWithoutPeopleInput = {
   name: string
   description?: string | null
+  image_url?: string | null
   services?: Prisma.ServiceCreateNestedManyWithoutSpecialtyInput
 }
 
@@ -373,6 +396,7 @@ export type SpecialtyUncheckedCreateWithoutPeopleInput = {
   specialty_id?: number
   name: string
   description?: string | null
+  image_url?: string | null
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutSpecialtyInput
 }
 
@@ -395,6 +419,7 @@ export type SpecialtyUpdateToOneWithWhereWithoutPeopleInput = {
 export type SpecialtyUpdateWithoutPeopleInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   services?: Prisma.ServiceUpdateManyWithoutSpecialtyNestedInput
 }
 
@@ -402,12 +427,14 @@ export type SpecialtyUncheckedUpdateWithoutPeopleInput = {
   specialty_id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   services?: Prisma.ServiceUncheckedUpdateManyWithoutSpecialtyNestedInput
 }
 
 export type SpecialtyCreateWithoutServicesInput = {
   name: string
   description?: string | null
+  image_url?: string | null
   people?: Prisma.PersonCreateNestedManyWithoutSpecialtyInput
 }
 
@@ -415,6 +442,7 @@ export type SpecialtyUncheckedCreateWithoutServicesInput = {
   specialty_id?: number
   name: string
   description?: string | null
+  image_url?: string | null
   people?: Prisma.PersonUncheckedCreateNestedManyWithoutSpecialtyInput
 }
 
@@ -437,6 +465,7 @@ export type SpecialtyUpdateToOneWithWhereWithoutServicesInput = {
 export type SpecialtyUpdateWithoutServicesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   people?: Prisma.PersonUpdateManyWithoutSpecialtyNestedInput
 }
 
@@ -444,6 +473,7 @@ export type SpecialtyUncheckedUpdateWithoutServicesInput = {
   specialty_id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   people?: Prisma.PersonUncheckedUpdateManyWithoutSpecialtyNestedInput
 }
 
@@ -491,6 +521,7 @@ export type SpecialtySelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   specialty_id?: boolean
   name?: boolean
   description?: boolean
+  image_url?: boolean
   people?: boolean | Prisma.Specialty$peopleArgs<ExtArgs>
   services?: boolean | Prisma.Specialty$servicesArgs<ExtArgs>
   _count?: boolean | Prisma.SpecialtyCountOutputTypeDefaultArgs<ExtArgs>
@@ -502,9 +533,10 @@ export type SpecialtySelectScalar = {
   specialty_id?: boolean
   name?: boolean
   description?: boolean
+  image_url?: boolean
 }
 
-export type SpecialtyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"specialty_id" | "name" | "description", ExtArgs["result"]["specialty"]>
+export type SpecialtyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"specialty_id" | "name" | "description" | "image_url", ExtArgs["result"]["specialty"]>
 export type SpecialtyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   people?: boolean | Prisma.Specialty$peopleArgs<ExtArgs>
   services?: boolean | Prisma.Specialty$servicesArgs<ExtArgs>
@@ -521,6 +553,7 @@ export type $SpecialtyPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     specialty_id: number
     name: string
     description: string | null
+    image_url: string | null
   }, ExtArgs["result"]["specialty"]>
   composites: {}
 }
@@ -895,6 +928,7 @@ export interface SpecialtyFieldRefs {
   readonly specialty_id: Prisma.FieldRef<"Specialty", 'Int'>
   readonly name: Prisma.FieldRef<"Specialty", 'String'>
   readonly description: Prisma.FieldRef<"Specialty", 'String'>
+  readonly image_url: Prisma.FieldRef<"Specialty", 'String'>
 }
     
 

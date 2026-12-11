@@ -31,6 +31,7 @@ export type ServiceAvgAggregateOutputType = {
   specialty_id: number | null
   current_price: runtime.Decimal | null
   duration_minutes: number | null
+  advance_amount: runtime.Decimal | null
 }
 
 export type ServiceSumAggregateOutputType = {
@@ -38,6 +39,7 @@ export type ServiceSumAggregateOutputType = {
   specialty_id: number | null
   current_price: runtime.Decimal | null
   duration_minutes: number | null
+  advance_amount: runtime.Decimal | null
 }
 
 export type ServiceMinAggregateOutputType = {
@@ -47,6 +49,8 @@ export type ServiceMinAggregateOutputType = {
   description: string | null
   current_price: runtime.Decimal | null
   duration_minutes: number | null
+  requiere_advance: boolean | null
+  advance_amount: runtime.Decimal | null
 }
 
 export type ServiceMaxAggregateOutputType = {
@@ -56,6 +60,8 @@ export type ServiceMaxAggregateOutputType = {
   description: string | null
   current_price: runtime.Decimal | null
   duration_minutes: number | null
+  requiere_advance: boolean | null
+  advance_amount: runtime.Decimal | null
 }
 
 export type ServiceCountAggregateOutputType = {
@@ -65,6 +71,8 @@ export type ServiceCountAggregateOutputType = {
   description: number
   current_price: number
   duration_minutes: number
+  requiere_advance: number
+  advance_amount: number
   _all: number
 }
 
@@ -74,6 +82,7 @@ export type ServiceAvgAggregateInputType = {
   specialty_id?: true
   current_price?: true
   duration_minutes?: true
+  advance_amount?: true
 }
 
 export type ServiceSumAggregateInputType = {
@@ -81,6 +90,7 @@ export type ServiceSumAggregateInputType = {
   specialty_id?: true
   current_price?: true
   duration_minutes?: true
+  advance_amount?: true
 }
 
 export type ServiceMinAggregateInputType = {
@@ -90,6 +100,8 @@ export type ServiceMinAggregateInputType = {
   description?: true
   current_price?: true
   duration_minutes?: true
+  requiere_advance?: true
+  advance_amount?: true
 }
 
 export type ServiceMaxAggregateInputType = {
@@ -99,6 +111,8 @@ export type ServiceMaxAggregateInputType = {
   description?: true
   current_price?: true
   duration_minutes?: true
+  requiere_advance?: true
+  advance_amount?: true
 }
 
 export type ServiceCountAggregateInputType = {
@@ -108,6 +122,8 @@ export type ServiceCountAggregateInputType = {
   description?: true
   current_price?: true
   duration_minutes?: true
+  requiere_advance?: true
+  advance_amount?: true
   _all?: true
 }
 
@@ -204,6 +220,8 @@ export type ServiceGroupByOutputType = {
   description: string | null
   current_price: runtime.Decimal
   duration_minutes: number
+  requiere_advance: boolean
+  advance_amount: runtime.Decimal | null
   _count: ServiceCountAggregateOutputType | null
   _avg: ServiceAvgAggregateOutputType | null
   _sum: ServiceSumAggregateOutputType | null
@@ -236,6 +254,8 @@ export type ServiceWhereInput = {
   description?: Prisma.StringNullableFilter<"Service"> | string | null
   current_price?: Prisma.DecimalFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFilter<"Service"> | number
+  requiere_advance?: Prisma.BoolFilter<"Service"> | boolean
+  advance_amount?: Prisma.DecimalNullableFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   specialty?: Prisma.XOR<Prisma.SpecialtyScalarRelationFilter, Prisma.SpecialtyWhereInput>
   appointments?: Prisma.AppointmentListRelationFilter
   availability?: Prisma.ProfessionalAvailabilityListRelationFilter
@@ -250,6 +270,8 @@ export type ServiceOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   current_price?: Prisma.SortOrder
   duration_minutes?: Prisma.SortOrder
+  requiere_advance?: Prisma.SortOrder
+  advance_amount?: Prisma.SortOrderInput | Prisma.SortOrder
   specialty?: Prisma.SpecialtyOrderByWithRelationInput
   appointments?: Prisma.AppointmentOrderByRelationAggregateInput
   availability?: Prisma.ProfessionalAvailabilityOrderByRelationAggregateInput
@@ -268,6 +290,8 @@ export type ServiceWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"Service"> | string | null
   current_price?: Prisma.DecimalFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFilter<"Service"> | number
+  requiere_advance?: Prisma.BoolFilter<"Service"> | boolean
+  advance_amount?: Prisma.DecimalNullableFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   specialty?: Prisma.XOR<Prisma.SpecialtyScalarRelationFilter, Prisma.SpecialtyWhereInput>
   appointments?: Prisma.AppointmentListRelationFilter
   availability?: Prisma.ProfessionalAvailabilityListRelationFilter
@@ -282,6 +306,8 @@ export type ServiceOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   current_price?: Prisma.SortOrder
   duration_minutes?: Prisma.SortOrder
+  requiere_advance?: Prisma.SortOrder
+  advance_amount?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ServiceCountOrderByAggregateInput
   _avg?: Prisma.ServiceAvgOrderByAggregateInput
   _max?: Prisma.ServiceMaxOrderByAggregateInput
@@ -299,6 +325,8 @@ export type ServiceScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
   current_price?: Prisma.DecimalWithAggregatesFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntWithAggregatesFilter<"Service"> | number
+  requiere_advance?: Prisma.BoolWithAggregatesFilter<"Service"> | boolean
+  advance_amount?: Prisma.DecimalNullableWithAggregatesFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type ServiceCreateInput = {
@@ -306,6 +334,8 @@ export type ServiceCreateInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: number
+  requiere_advance?: boolean
+  advance_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   specialty: Prisma.SpecialtyCreateNestedOneWithoutServicesInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutServiceInput
   availability?: Prisma.ProfessionalAvailabilityCreateNestedManyWithoutServiceInput
@@ -320,6 +350,8 @@ export type ServiceUncheckedCreateInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: number
+  requiere_advance?: boolean
+  advance_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutServiceInput
   availability?: Prisma.ProfessionalAvailabilityUncheckedCreateNestedManyWithoutServiceInput
   professionals?: Prisma.Professional_ServiceUncheckedCreateNestedManyWithoutServiceInput
@@ -331,6 +363,8 @@ export type ServiceUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiere_advance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advance_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   specialty?: Prisma.SpecialtyUpdateOneRequiredWithoutServicesNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutServiceNestedInput
   availability?: Prisma.ProfessionalAvailabilityUpdateManyWithoutServiceNestedInput
@@ -345,6 +379,8 @@ export type ServiceUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiere_advance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advance_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutServiceNestedInput
   availability?: Prisma.ProfessionalAvailabilityUncheckedUpdateManyWithoutServiceNestedInput
   professionals?: Prisma.Professional_ServiceUncheckedUpdateManyWithoutServiceNestedInput
@@ -358,6 +394,8 @@ export type ServiceCreateManyInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: number
+  requiere_advance?: boolean
+  advance_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type ServiceUpdateManyMutationInput = {
@@ -365,6 +403,8 @@ export type ServiceUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiere_advance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advance_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type ServiceUncheckedUpdateManyInput = {
@@ -374,6 +414,8 @@ export type ServiceUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiere_advance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advance_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type ServiceListRelationFilter = {
@@ -399,6 +441,8 @@ export type ServiceCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   current_price?: Prisma.SortOrder
   duration_minutes?: Prisma.SortOrder
+  requiere_advance?: Prisma.SortOrder
+  advance_amount?: Prisma.SortOrder
 }
 
 export type ServiceAvgOrderByAggregateInput = {
@@ -406,6 +450,7 @@ export type ServiceAvgOrderByAggregateInput = {
   specialty_id?: Prisma.SortOrder
   current_price?: Prisma.SortOrder
   duration_minutes?: Prisma.SortOrder
+  advance_amount?: Prisma.SortOrder
 }
 
 export type ServiceMaxOrderByAggregateInput = {
@@ -415,6 +460,8 @@ export type ServiceMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   current_price?: Prisma.SortOrder
   duration_minutes?: Prisma.SortOrder
+  requiere_advance?: Prisma.SortOrder
+  advance_amount?: Prisma.SortOrder
 }
 
 export type ServiceMinOrderByAggregateInput = {
@@ -424,6 +471,8 @@ export type ServiceMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   current_price?: Prisma.SortOrder
   duration_minutes?: Prisma.SortOrder
+  requiere_advance?: Prisma.SortOrder
+  advance_amount?: Prisma.SortOrder
 }
 
 export type ServiceSumOrderByAggregateInput = {
@@ -431,6 +480,7 @@ export type ServiceSumOrderByAggregateInput = {
   specialty_id?: Prisma.SortOrder
   current_price?: Prisma.SortOrder
   duration_minutes?: Prisma.SortOrder
+  advance_amount?: Prisma.SortOrder
 }
 
 export type ServiceScalarRelationFilter = {
@@ -487,6 +537,14 @@ export type ServiceUncheckedUpdateManyWithoutSpecialtyNestedInput = {
 
 export type DecimalFieldUpdateOperationsInput = {
   set?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type NullableDecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
   decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
   multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -558,6 +616,8 @@ export type ServiceCreateWithoutSpecialtyInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: number
+  requiere_advance?: boolean
+  advance_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   appointments?: Prisma.AppointmentCreateNestedManyWithoutServiceInput
   availability?: Prisma.ProfessionalAvailabilityCreateNestedManyWithoutServiceInput
   professionals?: Prisma.Professional_ServiceCreateNestedManyWithoutServiceInput
@@ -570,6 +630,8 @@ export type ServiceUncheckedCreateWithoutSpecialtyInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: number
+  requiere_advance?: boolean
+  advance_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutServiceInput
   availability?: Prisma.ProfessionalAvailabilityUncheckedCreateNestedManyWithoutServiceInput
   professionals?: Prisma.Professional_ServiceUncheckedCreateNestedManyWithoutServiceInput
@@ -612,6 +674,8 @@ export type ServiceScalarWhereInput = {
   description?: Prisma.StringNullableFilter<"Service"> | string | null
   current_price?: Prisma.DecimalFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFilter<"Service"> | number
+  requiere_advance?: Prisma.BoolFilter<"Service"> | boolean
+  advance_amount?: Prisma.DecimalNullableFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type ServiceCreateWithoutPackagesInput = {
@@ -619,6 +683,8 @@ export type ServiceCreateWithoutPackagesInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: number
+  requiere_advance?: boolean
+  advance_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   specialty: Prisma.SpecialtyCreateNestedOneWithoutServicesInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutServiceInput
   availability?: Prisma.ProfessionalAvailabilityCreateNestedManyWithoutServiceInput
@@ -632,6 +698,8 @@ export type ServiceUncheckedCreateWithoutPackagesInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: number
+  requiere_advance?: boolean
+  advance_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutServiceInput
   availability?: Prisma.ProfessionalAvailabilityUncheckedCreateNestedManyWithoutServiceInput
   professionals?: Prisma.Professional_ServiceUncheckedCreateNestedManyWithoutServiceInput
@@ -658,6 +726,8 @@ export type ServiceUpdateWithoutPackagesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiere_advance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advance_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   specialty?: Prisma.SpecialtyUpdateOneRequiredWithoutServicesNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutServiceNestedInput
   availability?: Prisma.ProfessionalAvailabilityUpdateManyWithoutServiceNestedInput
@@ -671,6 +741,8 @@ export type ServiceUncheckedUpdateWithoutPackagesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiere_advance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advance_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutServiceNestedInput
   availability?: Prisma.ProfessionalAvailabilityUncheckedUpdateManyWithoutServiceNestedInput
   professionals?: Prisma.Professional_ServiceUncheckedUpdateManyWithoutServiceNestedInput
@@ -681,6 +753,8 @@ export type ServiceCreateWithoutAppointmentsInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: number
+  requiere_advance?: boolean
+  advance_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   specialty: Prisma.SpecialtyCreateNestedOneWithoutServicesInput
   availability?: Prisma.ProfessionalAvailabilityCreateNestedManyWithoutServiceInput
   professionals?: Prisma.Professional_ServiceCreateNestedManyWithoutServiceInput
@@ -694,6 +768,8 @@ export type ServiceUncheckedCreateWithoutAppointmentsInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: number
+  requiere_advance?: boolean
+  advance_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   availability?: Prisma.ProfessionalAvailabilityUncheckedCreateNestedManyWithoutServiceInput
   professionals?: Prisma.Professional_ServiceUncheckedCreateNestedManyWithoutServiceInput
   packages?: Prisma.Package_ServiceUncheckedCreateNestedManyWithoutServiceInput
@@ -720,6 +796,8 @@ export type ServiceUpdateWithoutAppointmentsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiere_advance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advance_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   specialty?: Prisma.SpecialtyUpdateOneRequiredWithoutServicesNestedInput
   availability?: Prisma.ProfessionalAvailabilityUpdateManyWithoutServiceNestedInput
   professionals?: Prisma.Professional_ServiceUpdateManyWithoutServiceNestedInput
@@ -733,6 +811,8 @@ export type ServiceUncheckedUpdateWithoutAppointmentsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiere_advance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advance_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   availability?: Prisma.ProfessionalAvailabilityUncheckedUpdateManyWithoutServiceNestedInput
   professionals?: Prisma.Professional_ServiceUncheckedUpdateManyWithoutServiceNestedInput
   packages?: Prisma.Package_ServiceUncheckedUpdateManyWithoutServiceNestedInput
@@ -743,6 +823,8 @@ export type ServiceCreateWithoutAvailabilityInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: number
+  requiere_advance?: boolean
+  advance_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   specialty: Prisma.SpecialtyCreateNestedOneWithoutServicesInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutServiceInput
   professionals?: Prisma.Professional_ServiceCreateNestedManyWithoutServiceInput
@@ -756,6 +838,8 @@ export type ServiceUncheckedCreateWithoutAvailabilityInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: number
+  requiere_advance?: boolean
+  advance_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutServiceInput
   professionals?: Prisma.Professional_ServiceUncheckedCreateNestedManyWithoutServiceInput
   packages?: Prisma.Package_ServiceUncheckedCreateNestedManyWithoutServiceInput
@@ -782,6 +866,8 @@ export type ServiceUpdateWithoutAvailabilityInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiere_advance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advance_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   specialty?: Prisma.SpecialtyUpdateOneRequiredWithoutServicesNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutServiceNestedInput
   professionals?: Prisma.Professional_ServiceUpdateManyWithoutServiceNestedInput
@@ -795,6 +881,8 @@ export type ServiceUncheckedUpdateWithoutAvailabilityInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiere_advance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advance_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutServiceNestedInput
   professionals?: Prisma.Professional_ServiceUncheckedUpdateManyWithoutServiceNestedInput
   packages?: Prisma.Package_ServiceUncheckedUpdateManyWithoutServiceNestedInput
@@ -805,6 +893,8 @@ export type ServiceCreateWithoutProfessionalsInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: number
+  requiere_advance?: boolean
+  advance_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   specialty: Prisma.SpecialtyCreateNestedOneWithoutServicesInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutServiceInput
   availability?: Prisma.ProfessionalAvailabilityCreateNestedManyWithoutServiceInput
@@ -818,6 +908,8 @@ export type ServiceUncheckedCreateWithoutProfessionalsInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: number
+  requiere_advance?: boolean
+  advance_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutServiceInput
   availability?: Prisma.ProfessionalAvailabilityUncheckedCreateNestedManyWithoutServiceInput
   packages?: Prisma.Package_ServiceUncheckedCreateNestedManyWithoutServiceInput
@@ -844,6 +936,8 @@ export type ServiceUpdateWithoutProfessionalsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiere_advance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advance_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   specialty?: Prisma.SpecialtyUpdateOneRequiredWithoutServicesNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutServiceNestedInput
   availability?: Prisma.ProfessionalAvailabilityUpdateManyWithoutServiceNestedInput
@@ -857,6 +951,8 @@ export type ServiceUncheckedUpdateWithoutProfessionalsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiere_advance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advance_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutServiceNestedInput
   availability?: Prisma.ProfessionalAvailabilityUncheckedUpdateManyWithoutServiceNestedInput
   packages?: Prisma.Package_ServiceUncheckedUpdateManyWithoutServiceNestedInput
@@ -868,6 +964,8 @@ export type ServiceCreateManySpecialtyInput = {
   description?: string | null
   current_price: runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: number
+  requiere_advance?: boolean
+  advance_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type ServiceUpdateWithoutSpecialtyInput = {
@@ -875,6 +973,8 @@ export type ServiceUpdateWithoutSpecialtyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiere_advance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advance_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   appointments?: Prisma.AppointmentUpdateManyWithoutServiceNestedInput
   availability?: Prisma.ProfessionalAvailabilityUpdateManyWithoutServiceNestedInput
   professionals?: Prisma.Professional_ServiceUpdateManyWithoutServiceNestedInput
@@ -887,6 +987,8 @@ export type ServiceUncheckedUpdateWithoutSpecialtyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiere_advance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advance_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutServiceNestedInput
   availability?: Prisma.ProfessionalAvailabilityUncheckedUpdateManyWithoutServiceNestedInput
   professionals?: Prisma.Professional_ServiceUncheckedUpdateManyWithoutServiceNestedInput
@@ -899,6 +1001,8 @@ export type ServiceUncheckedUpdateManyWithoutSpecialtyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   current_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   duration_minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiere_advance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advance_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 
@@ -966,6 +1070,8 @@ export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   description?: boolean
   current_price?: boolean
   duration_minutes?: boolean
+  requiere_advance?: boolean
+  advance_amount?: boolean
   specialty?: boolean | Prisma.SpecialtyDefaultArgs<ExtArgs>
   appointments?: boolean | Prisma.Service$appointmentsArgs<ExtArgs>
   availability?: boolean | Prisma.Service$availabilityArgs<ExtArgs>
@@ -983,9 +1089,11 @@ export type ServiceSelectScalar = {
   description?: boolean
   current_price?: boolean
   duration_minutes?: boolean
+  requiere_advance?: boolean
+  advance_amount?: boolean
 }
 
-export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"service_id" | "specialty_id" | "name" | "description" | "current_price" | "duration_minutes", ExtArgs["result"]["service"]>
+export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"service_id" | "specialty_id" | "name" | "description" | "current_price" | "duration_minutes" | "requiere_advance" | "advance_amount", ExtArgs["result"]["service"]>
 export type ServiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   specialty?: boolean | Prisma.SpecialtyDefaultArgs<ExtArgs>
   appointments?: boolean | Prisma.Service$appointmentsArgs<ExtArgs>
@@ -1011,6 +1119,8 @@ export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     description: string | null
     current_price: runtime.Decimal
     duration_minutes: number
+    requiere_advance: boolean
+    advance_amount: runtime.Decimal | null
   }, ExtArgs["result"]["service"]>
   composites: {}
 }
@@ -1391,6 +1501,8 @@ export interface ServiceFieldRefs {
   readonly description: Prisma.FieldRef<"Service", 'String'>
   readonly current_price: Prisma.FieldRef<"Service", 'Decimal'>
   readonly duration_minutes: Prisma.FieldRef<"Service", 'Int'>
+  readonly requiere_advance: Prisma.FieldRef<"Service", 'Boolean'>
+  readonly advance_amount: Prisma.FieldRef<"Service", 'Decimal'>
 }
     
 

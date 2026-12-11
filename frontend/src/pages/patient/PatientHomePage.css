@@ -1,6 +1,6 @@
 .patient-dashboard {
   --patient-ink: #33263f;
-  --patient-muted: #62596a;
+  --patient-muted: #4b4352;
   --patient-purple: #74529a;
   --patient-lilac: #f0e9f5;
   --patient-border: #eee8f1;
@@ -309,6 +309,7 @@
 .patient-booking-panel > h2,
 .patient-booking-success h2 {
   margin: 7px 0;
+  color: var(--patient-ink);
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 25px;
   font-weight: 400;
@@ -402,6 +403,7 @@
 
 .patient-specialty-section-heading h2 {
   margin: 4px 0 0;
+  color: var(--patient-ink);
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 21px;
   font-weight: 400;
@@ -583,13 +585,13 @@
 .patient-booking-week-heading {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 15px;
   margin: 17px 0;
 }
 
 .patient-booking-week-heading h2 {
   margin: 0;
+  color: var(--patient-ink);
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 22px;
   font-weight: 400;
@@ -599,26 +601,6 @@
   margin: 5px 0 0;
   color: var(--patient-muted);
   font-size: 10px;
-}
-
-.patient-booking-week-heading > div:last-child {
-  display: flex;
-  gap: 7px;
-}
-
-.patient-booking-week-heading button {
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--patient-border);
-  border-radius: 50%;
-  color: var(--patient-purple);
-  background: #fff;
-  font-size: 19px;
-}
-
-.patient-booking-week-heading button:disabled {
-  cursor: not-allowed;
-  opacity: 0.4;
 }
 
 .patient-booking-date-strip {
@@ -694,13 +676,23 @@
   color: var(--patient-muted);
 }
 
-.patient-booking-date.is-unavailable > strong,
-.patient-booking-date:disabled > strong {
+.patient-booking-date.is-unavailable > strong {
   color: var(--patient-muted);
 }
 
-.patient-booking-date:focus-visible,
-.patient-booking-week-heading button:focus-visible {
+.patient-booking-date.is-unavailable.is-selected {
+  border-color: var(--patient-purple);
+  color: var(--patient-ink);
+  background: #e7deed;
+}
+
+.patient-booking-date.is-unavailable.is-selected > span,
+.patient-booking-date.is-unavailable.is-selected > strong,
+.patient-booking-date.is-unavailable.is-selected > small {
+  color: var(--patient-ink);
+}
+
+.patient-booking-date:focus-visible {
   outline: 2px solid #9774b5;
   outline-offset: 3px;
 }
@@ -1432,14 +1424,14 @@
     gap: 2px;
     padding: 4px 2px;
     border-radius: 11px;
-    color: #62596a;
+    color: var(--patient-muted);
     font-size: 8px;
     text-align: center;
   }
 
   .patient-navigation button > span:first-child {
     width: auto;
-    color: #6a5d77;
+    color: var(--patient-muted);
     font-size: 18px;
     line-height: 1;
   }
@@ -1857,11 +1849,6 @@
       font-size: 13px;
     }
 
-    .patient-booking-week-heading button {
-      width: 44px;
-      height: 44px;
-    }
-
     .patient-booking-date-strip {
       gap: 10px;
     }
@@ -1982,4 +1969,34 @@
   .patient-profile-detail.is-wide {
     grid-column: auto;
   }
+}
+.patient-payment-link {
+  color: #5b4538;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.patient-payment-options {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.patient-booking-panel .patient-form-actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.patient-payment-options legend {
+  color: #51443b;
+  font-weight: 700;
+}
+
+.patient-payment-options label,
+.patient-payment-note {
+  color: #51443b;
+}
+
+.patient-package.is-pending {
+  border-style: dashed;
 }

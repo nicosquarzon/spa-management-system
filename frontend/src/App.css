@@ -478,6 +478,18 @@ a {
   box-shadow: 0 15px 34px rgba(67, 45, 86, 0.08);
 }
 
+.treatment-card-image {
+  height: 170px;
+  overflow: hidden;
+  background: #f3eef7;
+}
+
+.treatment-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .treatment-card .card-body {
   display: flex;
   flex-direction: column;
@@ -552,8 +564,25 @@ a {
   font-weight: 700;
 }
 
+.treatment-link.is-disabled {
+  color: var(--spa-muted);
+  cursor: not-allowed;
+}
+
 .treatment-link:hover {
   color: #563973;
+}
+
+.catalog-feedback {
+  width: 100%;
+  margin: 0;
+  padding: 18px 12px;
+  color: var(--spa-muted);
+  font-size: 13px;
+}
+
+.catalog-feedback.is-error {
+  color: #923d51;
 }
 
 .login-callout {

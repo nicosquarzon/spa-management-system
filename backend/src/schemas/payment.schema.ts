@@ -5,11 +5,27 @@ const paymentFields = {
   datetime: z.iso.datetime({ offset: true }).transform((datetime) => new Date(datetime)),
   amount: priceSchema,
   type: z.enum(['DEPOSIT', 'BALANCE', 'FULL']),
-  payment_method: z.enum(['CASH', 'TRANSFER', 'CARD']),
+  payment_method: z.enum(['CASH', 'TRANSFER', 'CARD', 'MERCADOPAGO']),
   status: z.enum(['APPROVED', 'DENIED', 'PENDING']),
   package_booking_id: z.number().int().positive(),
   appointment_id: z.number().int().positive(),
 };
+
+export const appointmentCheckoutSchema = z
+  .object({
+    datetime: z.iso.datetime({ offset: true }).transform((datetime) => new Date(datetime)),
+    professional_id: z.number().int().positive(),
+    service_id: z.number().int().positive(),
+    notes: z.string().nullable().optional(),
+    payment_option: z.enum(['ADVANCE', 'FULL']).default('FULL'),
+  })
+  .strict();
+
+export const packageCheckoutSchema = z
+  .object({
+    package_id: z.number().int().positive(),
+  })
+  .strict();
 
 const hasExactlyOneReference = (
   packageBookingId: number | null | undefined,

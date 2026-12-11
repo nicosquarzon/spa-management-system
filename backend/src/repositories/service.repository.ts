@@ -4,7 +4,13 @@ import { HttpError } from '../lib/http-error.js';
 
 type ServiceData = Pick<
   Prisma.ServiceUncheckedCreateInput,
-  'specialty_id' | 'name' | 'description' | 'current_price' | 'duration_minutes'
+  | 'specialty_id'
+  | 'name'
+  | 'description'
+  | 'current_price'
+  | 'duration_minutes'
+  | 'requiere_advance'
+  | 'advance_amount'
 >;
 type UpdateServiceData = Partial<ServiceData>;
 

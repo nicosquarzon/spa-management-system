@@ -29,8 +29,8 @@ export const packageBookingService = {
     return packageBookingRepository.findAll();
   },
 
-  findActiveForPatient(patientId: number) {
-    return packageBookingRepository.findActiveForPatient(patientId);
+  findForPatient(patientId: number) {
+    return packageBookingRepository.findForPatient(patientId);
   },
 
   async findById(id: number) {

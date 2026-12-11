@@ -4,7 +4,7 @@ import { amountSchema } from './common.schema.js';
 const packageBookingFields = {
   booking_datetime: z.iso.datetime({ offset: true }).transform((datetime) => new Date(datetime)),
   agreed_price: amountSchema,
-  status: z.enum(['ACTIVE', 'COMPLETED', 'CANCELLED']),
+  status: z.enum(['ACTIVE', 'PENDING_PAYMENT', 'COMPLETED', 'CANCELLED']),
   patient_id: z.number().int().positive(),
   package_id: z.number().int().positive(),
 };

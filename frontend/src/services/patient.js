@@ -88,9 +88,16 @@ export function loadAvailableSlots(token, filters) {
   return request(`/appointments/available?${params.toString()}`, token)
 }
 
-export function bookAppointment(token, data) {
-  return request('/appointments', token, {
+export function startAppointmentCheckout(token, data) {
+  return request('/payments/checkout/appointment', token, {
     method: 'POST',
     body: JSON.stringify(data),
+  })
+}
+
+export function startPackageCheckout(token, packageId) {
+  return request('/payments/checkout/package', token, {
+    method: 'POST',
+    body: JSON.stringify({ package_id: packageId }),
   })
 }

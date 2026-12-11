@@ -3,9 +3,8 @@ import { HttpError } from './http-error.js';
 
 const imageDataPattern = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$/;
 const maxImageBytes = 3 * 1024 * 1024;
-const packageImageFolder = 'essence/packages';
 
-export const uploadPackageImage = async (imageData: string) => {
+const uploadImage = async (imageData: string, folder: string) => {
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
   const apiKey = process.env.CLOUDINARY_API_KEY;
   const apiSecret = process.env.CLOUDINARY_API_SECRET;
@@ -28,12 +27,12 @@ export const uploadPackageImage = async (imageData: string) => {
 
   const timestamp = Math.floor(Date.now() / 1000);
   const signature = createHash('sha1')
-    .update(`folder=${packageImageFolder}&timestamp=${timestamp}${apiSecret}`)
+    .update(`folder=${folder}&timestamp=${timestamp}${apiSecret}`)
     .digest('hex');
   const formData = new URLSearchParams({
     api_key: apiKey,
     file: imageData,
-    folder: packageImageFolder,
+    folder,
     signature,
     timestamp: String(timestamp),
   });
@@ -63,3 +62,9 @@ export const uploadPackageImage = async (imageData: string) => {
 
   return result.secure_url;
 };
+
+export const uploadPackageImage = (imageData: string) =>
+  uploadImage(imageData, 'essence/packages');
+
+export const uploadSpecialtyImage = (imageData: string) =>
+  uploadImage(imageData, 'essence/specialties');

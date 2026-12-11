@@ -1,4 +1,5 @@
 import { HttpError } from '../lib/http-error.js';
+import { uploadSpecialtyImage } from '../lib/cloudinary.js';
 import { specialtyRepository } from '../repositories/specialty.repository.js';
 import type { CreateSpecialtyInput, UpdateSpecialtyInput } from '../types/specialty.types.js';
 
@@ -17,13 +18,23 @@ export const specialtyService = {
     return specialty;
   },
 
-  create(data: CreateSpecialtyInput) {
-    return specialtyRepository.create(data);
+  async create(data: CreateSpecialtyInput) {
+    const { image_data, ...specialty } = data;
+    return specialtyRepository.create({
+      ...specialty,
+      image_url: image_data ? await uploadSpecialtyImage(image_data) : null,
+    });
   },
 
   async update(id: number, data: UpdateSpecialtyInput) {
     await this.findById(id);
-    return specialtyRepository.update(id, data);
+    const { image_data, ...specialty } = data;
+    return specialtyRepository.update(id, {
+      ...specialty,
+      ...(image_data === undefined
+        ? {}
+        : { image_url: image_data === null ? null : await uploadSpecialtyImage(image_data) }),
+    });
   },
 
   async delete(id: number) {

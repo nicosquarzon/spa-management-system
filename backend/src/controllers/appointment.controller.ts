@@ -3,7 +3,6 @@ import {
   appointmentSearchSchema,
   appointmentIdSchema,
   createAppointmentSchema,
-  createPatientAppointmentSchema,
   updateAppointmentSchema,
   updatePatientAppointmentSchema,
 } from '../schemas/appointment.schema.js';
@@ -51,9 +50,7 @@ export const createAppointment = async (req: Request, res: Response) => {
   const patientId = authenticatedPatientId(req.auth) ?? undefined;
 
   if (patientId !== undefined) {
-    const data = createPatientAppointmentSchema.parse(req.body);
-    res.status(201).json(await appointmentService.createForPatient(patientId, data));
-    return;
+    throw new HttpError(403, 'Los turnos deben reservarse mediante el checkout de Mercado Pago');
   }
 
   const data = createAppointmentSchema.parse(req.body);
